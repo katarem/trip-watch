@@ -1326,6 +1326,31 @@ def launch_flow():
         check("pantalla virtual" in attempt("launched a headed browser without having a XServer running"),
               "sin pantalla virtual, el error lo explica")
         check(attempt("se ha roto") == "se ha roto", "otro fallo de Chrome no se tapa con el de Chromium")
+
+        class FakePlaywright:
+            chromium = FakeChromium("se ha roto")
+            started = stopped = 0
+
+            def start(self):
+                FakePlaywright.started += 1
+                return self
+
+            def stop(self):
+                FakePlaywright.stopped += 1
+
+        real, browser.sync_playwright = browser.sync_playwright, FakePlaywright
+        try:
+            fetcher = browser.BrowserFetch("prueba")
+            messages = []
+            for _ in range(2):
+                try:
+                    fetcher.page_for("https://web.example/")
+                except RuntimeError as exc:
+                    messages.append(str(exc))
+        finally:
+            browser.sync_playwright = real
+        check(messages == ["se ha roto"] * 2 and FakePlaywright.started == FakePlaywright.stopped == 2,
+              "si Chrome no arranca, patchright se cierra y el siguiente intento da el mismo error")
     finally:
         if previous is not None:
             os.environ["FW_CHROMIUM"] = previous

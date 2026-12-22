@@ -4,6 +4,7 @@
 
 ### Corregido
 - **Chrome no se abría tras reiniciar el contenedor** (`docker restart`, reinicio del servidor…): la pantalla virtual (Xvfb) encontraba el cerrojo del arranque anterior y no arrancaba, y fallaban los proveedores que necesitan Chrome (Air Europa, Iberia Express y cualquiera con un bloqueo).
+- Si Chrome no arranca, el siguiente intento ya no falla con «Playwright Sync API inside the asyncio loop»: patchright se cierra.
 - El error de Chrome ya no se tapa con un «Executable doesn't exist… chromium»: si Google Chrome está instalado y falla, se ve su motivo, y si es la pantalla virtual, qué hacer.
 
 ## 2.0.0 — 2026-10-15

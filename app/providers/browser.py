@@ -135,7 +135,14 @@ class BrowserFetch:
         from .. import db
         settings = db.get_settings()
         self._pw = sync_playwright().start()
-        self._browser = launch(self._pw, settings, self.trace)
+        try:
+            self._browser = launch(self._pw, settings, self.trace)
+        except Exception:
+            # Sin esto, patchright seguiría en marcha en el hilo y el siguiente intento fallaría con otro error
+            # («Sync API inside the asyncio loop») que taparía este.
+            self._pw.stop()
+            self._pw = None
+            raise
         state = self._state_path()
         self._ctx = self._browser.new_context(
             locale="es-ES", timezone_id=settings.get("timezone") or "Europe/Madrid", no_viewport=True,
