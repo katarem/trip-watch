@@ -1,6 +1,6 @@
 # Cambios
 
-## 2.1.0 — 2026-10-15
+## 2.1.0 — 2026-12-22
 
 **Alojamiento y viajeros.** Un viaje puede vigilar también el alojamiento (o solo el alojamiento, para una escapada sin transporte) y sabe cuántos viajáis, con vuestras edades y descuentos.
 
@@ -17,6 +17,13 @@
 
 ### Pendiente
 - Todavía no hay proveedores de alojamiento en el catálogo: Booking y Airbnb no tienen API pública y se añadirán cuando se puedan verificar contra la web real. Hasta entonces, un administrador puede escribir el suyo en **Proveedores**.
+
+## 2.0.1 — 2026-12-22
+
+### Corregido
+- **Chrome no se abría tras reiniciar el contenedor** (`docker restart`, reinicio del servidor…): la pantalla virtual (Xvfb) encontraba el cerrojo del arranque anterior y no arrancaba, y fallaban los proveedores que necesitan Chrome (Air Europa, Iberia Express y cualquiera con un bloqueo).
+- Si Chrome no arranca, el siguiente intento ya no falla con «Playwright Sync API inside the asyncio loop»: patchright se cierra.
+- El error de Chrome ya no se tapa con un «Executable doesn't exist… chromium»: si Google Chrome está instalado y falla, se ve su motivo, y si es la pantalla virtual, qué hacer.
 
 ## 2.0.0 — 2026-10-15
 

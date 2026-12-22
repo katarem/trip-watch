@@ -1468,6 +1468,60 @@ def notify_flow():
           "calendario: sin precios no hay imagen; niveles por cuartil")
 
 
+def launch_flow():
+    """`browser.launch`: solo recurre a Chromium si falta Google Chrome; cualquier otro fallo suyo se ve tal cual."""
+    class FakeChromium:
+        def __init__(self, failure):
+            self.failure, self.chromium = failure, self
+
+        def launch(self, channel=None, **kw):
+            if channel == "chrome":
+                raise RuntimeError(self.failure)
+            return "chromium"
+
+    def attempt(failure):
+        try:
+            return browser.launch(FakeChromium(failure), {"headless": "1"})
+        except Exception as exc:  # noqa: BLE001 - se comprueba el mensaje
+            return str(exc)
+
+    previous = os.environ.pop("FW_CHROMIUM", None)
+    try:
+        check(attempt("Chromium distribution 'chrome' is not found at /opt/google/chrome/chrome") == "chromium",
+              "sin Google Chrome instalado se usa Chromium")
+        check("pantalla virtual" in attempt("launched a headed browser without having a XServer running"),
+              "sin pantalla virtual, el error lo explica")
+        check(attempt("se ha roto") == "se ha roto", "otro fallo de Chrome no se tapa con el de Chromium")
+
+        class FakePlaywright:
+            chromium = FakeChromium("se ha roto")
+            started = stopped = 0
+
+            def start(self):
+                FakePlaywright.started += 1
+                return self
+
+            def stop(self):
+                FakePlaywright.stopped += 1
+
+        real, browser.sync_playwright = browser.sync_playwright, FakePlaywright
+        try:
+            fetcher = browser.BrowserFetch("prueba")
+            messages = []
+            for _ in range(2):
+                try:
+                    fetcher.page_for("https://web.example/")
+                except RuntimeError as exc:
+                    messages.append(str(exc))
+        finally:
+            browser.sync_playwright = real
+        check(messages == ["se ha roto"] * 2 and FakePlaywright.started == FakePlaywright.stopped == 2,
+              "si Chrome no arranca, patchright se cierra y el siguiente intento da el mismo error")
+    finally:
+        if previous is not None:
+            os.environ["FW_CHROMIUM"] = previous
+
+
 def main():
     with TestClient(app) as raw:
         client = Api(raw)
@@ -1607,6 +1661,8 @@ def main():
         users_flow(client, admin_id)
         with db.connect() as con:
             check(db.get_trip(con, tid) is not None, "el viaje sigue ahí tras las demás pruebas")
+
+    launch_flow()
 
     # --- extractor genérico
     out = {}
