@@ -84,7 +84,15 @@ def launch(pw, settings: dict, trace=None):
         return pw.chromium.launch(executable_path=exe, args=["--no-sandbox"], **kw)
     try:
         return pw.chromium.launch(channel="chrome", **kw)
-    except Exception:  # noqa: BLE001 - sin Google Chrome instalado: el Chromium de patchright
+    except Exception as exc:  # noqa: BLE001 - patchright no tiene una excepción propia para cada caso
+        text = str(exc)
+        if "XServer" in text:
+            raise BrowserError(f"la pantalla virtual ({os.getenv('DISPLAY')}) no responde, así que Chrome no puede "
+                               "abrirse con ventana. Recrea el contenedor (docker compose up -d --force-recreate) o "
+                               "activa «Modo sin ventana» en Ajustes") from exc
+        if "is not found at" not in text:
+            raise  # Chrome está instalado y ha fallado por otra cosa: no taparla con el error de Chromium
+        # Sin Google Chrome instalado: el Chromium de patchright.
         log.info("Google Chrome no está instalado: se usa Chromium")
         return pw.chromium.launch(**kw)
 

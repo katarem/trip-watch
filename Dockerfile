@@ -40,4 +40,5 @@ EXPOSE 8000
 ENV DISPLAY=:99
 # La pantalla virtual en segundo plano y, con exec, uvicorn como proceso principal (recibe las señales de parada).
 # Un único worker: el planificador vive dentro del proceso.
-CMD ["sh", "-c", "Xvfb :99 -screen 0 1920x1080x24 -nolisten tcp >/dev/null 2>&1 & exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1"]
+# Al reiniciar el contenedor, /tmp conserva el cerrojo de la pantalla anterior y Xvfb no arrancaría: se borra antes.
+CMD ["sh", "-c", "rm -f /tmp/.X99-lock /tmp/.X11-unix/X99; Xvfb :99 -screen 0 1920x1080x24 -nolisten tcp >/dev/null 2>&1 & exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1"]
