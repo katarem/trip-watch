@@ -71,7 +71,7 @@ Para añadir otro tipo de canal (Slack, correo…), añade una entrada a `KINDS`
 
 ## Versiones e imagen Docker
 
-La versión vive en `app/__init__.py` (`__version__`, hoy **2.0.0**; se ve en el pie del panel) y los cambios se anotan en [CHANGELOG.md](CHANGELOG.md).
+La versión vive en `app/__init__.py` (`__version__`, hoy **2.0.1**; se ve en el pie del panel) y los cambios se anotan en [CHANGELOG.md](CHANGELOG.md).
 
 El CI (`.github/workflows/docker.yml`) ejecuta el test de humo, comprueba que las migraciones están al día, pasa el lint, los tests y las pruebas en navegador del panel, y publica la imagen en **ghcr.io/katarem/trip-watch** (`linux/amd64`):
 
