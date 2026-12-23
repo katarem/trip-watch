@@ -1,5 +1,5 @@
 #flight-watcher:proveedores v1 separador=%%fw%%
-# 6 proveedores exportados el 2026-10-13 desde Trip Watch 1.9.0.
+# 7 proveedores exportados el 2026-12-23 desde Trip Watch 2.1.0.
 # Cada bloque: una línea con el separador y los datos en JSON, y debajo el script de Python tal cual.
 %%fw%% {"key": "vueling", "kind": "flight", "label": "Vueling", "color": "#e8a800", "coverage": "probe", "max_routes": null, "health_origin": "SVQ", "health_destination": "TFN", "link_template": "https://tickets.vueling.com/booking?o={origin}&d={destination}&dd={date}&adt=1&chd=0&inf=0&c=es-ES&cur=EUR", "notes": "Calendario de ~1 año en una petición. Verificado contra la web real el 2026-09-30. Bloquea las IP de centros de datos: ejecutar desde una IP residencial. Residentes en islas/Ceuta: añade &dt=1 a la plantilla de enlace.", "min_interval": 1.5, "stealth": 0}
 """Vueling.
@@ -700,3 +700,245 @@ def _calendar_month(api, origin, destination, query_day, flag):
             currency = (d.get("currency") or {}).get("code") or "EUR"
             out.append((date.fromisoformat(d["date"][:10]), round(price, 2), currency))
     return out
+%%fw%% {"key": "airbnb", "kind": "hotel", "label": "Airbnb", "color": "#ff385c", "coverage": "universal", "max_routes": null, "health_origin": "Puerto de la Cruz", "health_destination": "", "link_template": "https://www.airbnb.es/s/{destination}/homes?checkin={date}&checkout={checkout}&adults={adults}&children={children}", "notes": "Búsqueda interna de su web (GraphQL StaysSearch, como pyairbnb): casas, pisos y habitaciones con el precio total de la estancia. Verificado contra la web real el 2026-12-23 (Puerto de la Cruz, 3 noches, 2 adultos) con «Huella de Chrome»; si Airbnb bloquea, prueba «Siempre Chrome».", "min_interval": 3.0, "stealth": 1}
+"""Airbnb: casas, pisos y habitaciones. No tiene API pública: se usa la búsqueda interna de su web (la consulta
+persistida de GraphQL `StaysSearch`), la misma que pide la página de resultados.
+
+- La clave de la web (`X-Airbnb-Api-Key`) sale de la portada de airbnb.es (`"api_config":{"key":…}`; si la portada
+  es el formulario que lleva a otro dominio, se sigue); si no se encuentra, la pública de siempre.
+- El identificador de la consulta (`sha256Hash`) cambia cuando Airbnb despliega: se saca de su JavaScript (portada →
+  `asyncRequire` → módulo de `StaysSearchRoute`), como hace pyairbnb, y se guarda unas horas. Si Airbnb lo rechaza,
+  se vuelve a sacar una vez.
+- El destino va en texto (`query`), como si se escribiera en el buscador. Se pide en inglés y en euros, para leer bien
+  los tipos de alojamiento y los importes. En la UE Airbnb da el precio total (`displayPriceStyle` TOTAL_ONLY): en la
+  línea principal («€276 for 3 nights», o el precio con descuento) o solo en el desglose (`explanationData`).
+- Verificado contra la web real el 2026-12-23 (Puerto de la Cruz, 3 noches, 2 adultos, desde un centro de datos).
+- Filtros que entiende la búsqueda: alojamiento entero, cancelación gratuita, servicios y dormitorios (las
+  «habitaciones» del viaje). El tipo, la nota y el resto los filtra Trip Watch con lo que diga cada anuncio.
+"""
+import base64
+
+SITE = "https://www.airbnb.es"
+LINKS = SITE
+STATIC = "https://a0.muscache.com/airbnb/static/packages/web/"
+#: Clave pública de la web de Airbnb (la de siempre), por si la portada no la trae.
+FALLBACK_KEY = "d306zoyjsyarp7ifhu67rjxn52tv0t20"
+#: Identificador de `StaysSearch` conocido, por si no se puede sacar del JavaScript.
+FALLBACK_OPERATION = "9f945886dcc032b9ef4ba770d9132eb0aa78053296b5405483944c229617b00b"
+#: Páginas de resultados por búsqueda (50 anuncios cada una, por relevancia: no vienen ordenados por precio).
+PAGES = 2
+#: Horas que vale la clave y el identificador sacados de la web.
+CONFIG_HOURS = 6
+#: Nuestros servicios (app/stays.py) en los identificadores de Airbnb.
+AMENITIES = {"wifi": 4, "ac": 5, "pool": 7, "kitchen": 8, "parking": 9, "pets": 12}
+TREATMENTS = ["feed_map_decouple_m11_treatment", "stays_search_rehydration_treatment_desktop",
+              "stays_search_rehydration_treatment_moweb", "selective_query_feed_map_homepage_desktop_treatment",
+              "selective_query_feed_map_homepage_moweb_treatment"]
+#: Tipo de anuncio (el principio de su título en inglés, «Apartment in …») en nuestros tipos; el orden importa.
+TYPES = [
+    ("aparthotel", "aparthotel"), ("hostel", "hostel"), ("hotel", "hotel"), ("bed and breakfast", "guesthouse"),
+    ("guesthouse", "guesthouse"), ("guest house", "guesthouse"), ("camp", "camping"), ("tent", "camping"),
+    ("farm", "rural"), ("cottage", "rural"), ("cabin", "rural"), ("casa particular", "rural"),
+    ("country", "rural"), ("apartment", "apartment"), ("condo", "apartment"), ("loft", "apartment"),
+    ("flat", "apartment"), ("rental unit", "apartment"), ("guest suite", "apartment"), ("villa", "house"), ("chalet", "house"),
+    ("bungalow", "house"), ("townhouse", "house"), ("home", "house"), ("house", "house"),
+]
+
+_config = {}
+
+
+def _fetch_config(api):
+    """Clave y identificador de `StaysSearch` sacados de la web (o los conocidos, si no se encuentran)."""
+    home = api.request("GET", SITE + "/", timeout=40)
+    html = home.text if home is not None else ""
+    handoff = re.search(r'<form[^>]+action="([^"]+/domain_switch/handoff)"', html)
+    payload = re.search(r'name="payload"[^>]+value="([^"]+)"', html)
+    if handoff and payload:  # «Redirigiendo a …»: el formulario que la web envía sola
+        home = api.request("POST", handoff.group(1), data={"version": "1", "payload": payload.group(1)}, timeout=40)
+        html = home.text if home is not None else ""
+    found_key = re.search(r'"api_config":\{"key":"([^"]+)"', html)
+    key = found_key.group(1) if found_key else FALLBACK_KEY
+    operation = None
+    bundle = re.search(r"https://a0\.muscache\.com/airbnb/static/packages/web/[^/]+/frontend/airmetro/browser/"
+                       r"asyncRequire\.[^\"']+\.js", html)
+    if bundle:
+        js = api.request("GET", bundle.group(0), timeout=40)
+        text = js.text if js is not None else ""
+        module = re.search(r"(?:common|[a-z]{2}(?:-[A-Za-z]{2,4})?)/frontend/stays-search/routes/StaysSearchRoute/"
+                           r"StaysSearchRoute\.prepare\.[^\"']+\.js", text)
+        if module:
+            paths = re.findall(r"(?:common|[a-z]{2}(?:-[A-Za-z]{2,4})?)/[^\"'\\\s<>]+?\.js", text)
+            start = paths.index(module.group(0)) if module.group(0) in paths else 0
+            candidates = [module.group(0)] + [p for p in paths[start:start + 12] if p != module.group(0)]
+            for path in candidates:
+                code = api.request("GET", STATIC + path, timeout=40)
+                found = re.search(r"StaysSearch['\"][\s\S]{0,2000}?(?:operationId|sha256Hash)['\"]?\s*:\s*['\"]"
+                                  r"([0-9a-f]{64})", code.text if code is not None else "") \
+                    or re.search(r"StaysSearch/([0-9a-f]{64})", code.text if code is not None else "")
+                if found:
+                    operation = found.group(1)
+                    break
+    api.log("clave de la web:", "de la portada" if found_key else "la conocida (no está en la portada)",
+            "· StaysSearch:", (operation or FALLBACK_OPERATION)[:12] + "…",
+            "(del JavaScript)" if operation else "(el conocido: no se encontró en el JavaScript)")
+    return {"key": key, "operation": operation or FALLBACK_OPERATION, "at": datetime.now()}
+
+
+def _get_config(api, fresh=False):
+    cfg = _config.get("cfg")
+    if fresh or not cfg or datetime.now() - cfg["at"] > timedelta(hours=CONFIG_HOURS):
+        cfg = _config["cfg"] = _fetch_config(api)
+    return cfg
+
+
+def _raw_params(destination, checkin, checkout, nights, guests, filters):
+    params = {
+        "query": [destination], "refinementPaths": ["/homes"], "tabId": ["home_tab"], "channel": ["EXPLORE"],
+        "datePickerType": ["calendar"], "itemsPerGrid": ["50"], "priceFilterInputType": ["0"],
+        "screenSize": ["large"], "version": ["1.8.3"], "cdnCacheSafe": ["false"], "searchByMap": ["false"],
+        "checkin": [checkin.isoformat()], "checkout": [checkout.isoformat()], "priceFilterNumNights": [str(nights)],
+        "adults": [str(max(1, guests.adults))],
+    }
+    order = []
+    if guests.children:
+        params["children"] = [str(len(guests.children))]
+    if guests.infants:
+        params["infants"] = [str(guests.infants)]
+    if filters.entire:
+        params["room_types"] = ["Entire home/apt"]
+        order.append("room_types:Entire home/apt")
+    if filters.free_cancel:
+        params["flexible_cancellation"] = ["true"]
+        order.append("flexible_cancellation:true")
+    amenities = [str(AMENITIES[a]) for a in filters.amenities if a in AMENITIES]
+    if amenities:
+        params["amenities"] = amenities
+        order += [f"amenities:{a}" for a in amenities]
+    if filters.rooms > 1:
+        params["min_bedrooms"] = [str(filters.rooms)]
+        order.append(f"min_bedrooms:{filters.rooms}")
+    raw = [{"filterName": k, "filterValues": v} for k, v in params.items()]
+    raw += [{"filterName": "selected_filter_order", "filterValues": [o]} for o in order]
+    return raw
+
+
+def _search(api, cfg, raw, cursor):
+    request = {"cursor": cursor, "requestedPageType": "STAYS_SEARCH", "metadataOnly": False,
+               "source": "structured_search_input_header", "searchType": "filter_change",
+               "treatmentFlags": TREATMENTS, "rawParams": raw}
+    body = {
+        "operationName": "StaysSearch",
+        "extensions": {"persistedQuery": {"version": 1, "sha256Hash": cfg["operation"]}},
+        "variables": {"skipExtendedSearchParams": False, "includeMapResults": False, "isLeanTreatment": False,
+                      "aiSearchEnabled": False, "staysMapSearchRequestV2": request,
+                      "staysSearchRequest": {**request, "maxMapItems": 0}},
+    }
+    return api.post_json(f"{SITE}/api/v3/StaysSearch/{cfg['operation']}", body, timeout=40,
+                         headers={"X-Airbnb-Api-Key": cfg["key"]}, operationName="StaysSearch", locale="en",
+                         currency="EUR")
+
+
+def _stale(data):
+    """¿Ha rechazado Airbnb el identificador de la consulta (despliegue nuevo)?"""
+    errors = json.dumps((data or {}).get("errors") or "")
+    return "PersistedQueryNotFound" in errors or "persisted" in errors.lower()
+
+
+def _money(text):
+    """Importe de un texto en inglés: «€1,234.56 total» → 1234.56."""
+    m = re.search(r"\d[\d,]*(?:\.\d+)?", (text or "").replace("\xa0", " "))
+    return float(m.group(0).replace(",", "")) if m else None
+
+
+def _per_night(qualifier):
+    """¿Es un precio por noche? («night», «per night», «/ night»; no «for 3 nights» ni «total»)."""
+    text = (qualifier or "").lower().strip()
+    return bool(re.fullmatch(r"(?:/|per|a)?\s*night", text))
+
+
+def _explained(price):
+    """Total del desglose (`explanationData`): la línea «Total» si la hay; si no, la suma de las líneas."""
+    lines = [item for group in ((price.get("explanationData") or {}).get("priceDetails") or [])
+             for item in (group.get("items") or [])]
+    for item in lines:
+        if (item.get("description") or "").lower().startswith("total"):
+            return _money(item.get("priceString"))
+    amounts = [_money(item.get("priceString")) for item in lines]
+    amounts = [a for a in amounts if a is not None]
+    return round(sum(amounts), 2) if amounts else None
+
+
+def _total(price, nights):
+    """Precio de toda la estancia (todas las noches y viajeros) del bloque `structuredDisplayPrice`."""
+    primary, secondary = price.get("primaryLine") or {}, price.get("secondaryLine") or {}
+    for text in (secondary.get("price"), primary.get("accessibilityLabel"), secondary.get("accessibilityLabel")):
+        if text and "total" in text.lower():
+            return _money(text)
+    amount = _money(primary.get("discountedPrice") or primary.get("price"))
+    if amount is None:  # la línea principal no trae importe: el del desglose
+        return _explained(price)
+    return amount * nights if _per_night(primary.get("qualifier")) else amount
+
+
+def _kind(title):
+    """(tipo, entero) a partir del título del anuncio («Room in villa in …», «Apartment in …»)."""
+    text = (title or "").lower()
+    room = text.startswith(("room in", "private room", "shared room", "hotel room"))
+    for word, kind in TYPES:
+        if word in text:
+            return kind, (False if room else None if kind in ("hotel", "hostel", "guesthouse") else True)
+    return "", (False if room else None)
+
+
+def _listing_id(raw):
+    try:
+        return re.search(r"(\d+)$", base64.b64decode(raw).decode("utf-8")).group(1)
+    except Exception:  # noqa: BLE001 - un identificador raro no tumba la búsqueda
+        return ""
+
+
+def _offer(result, checkin, checkout, nights, guests):
+    price = _total(result.get("structuredDisplayPrice") or {}, nights)
+    if not price:
+        return None
+    listing = result.get("demandStayListing") or {}
+    name = ((listing.get("description") or {}).get("name") or {}).get("localizedStringWithTranslationPreference")
+    title = result.get("title") or ""
+    kind, entire = _kind(title)
+    rating = re.match(r"\s*(\d+(?:[.,]\d+)?)", result.get("avgRatingLocalized") or "")
+    room = _listing_id(listing.get("id") or "")
+    url = ""
+    if room:
+        url = (f"{LINKS}/rooms/{room}?check_in={checkin.isoformat()}&check_out={checkout.isoformat()}"
+               f"&adults={max(1, guests.adults)}&children={len(guests.children)}&infants={guests.infants}")
+    return StayOffer(price, name=(name or title)[:200], type=kind, entire=entire, url=url,
+                     rating=round(float(rating.group(1).replace(",", ".")) * 2, 1) if rating else None)
+
+
+def fetch_stay(api, destination, checkin, nights, guests, filters):
+    """Anuncios de Airbnb en `destination` para esas fechas y viajeros, con el precio total de la estancia."""
+    checkout = checkin + timedelta(days=nights)
+    raw = _raw_params(destination, checkin, checkout, nights, guests, filters)
+    cfg = _get_config(api)
+    offers, cursor = [], ""
+    for page in range(PAGES):
+        data = _search(api, cfg, raw, cursor)
+        if _stale(data) and page == 0:
+            api.log("Airbnb no reconoce la consulta: saco otra vez el identificador de su JavaScript")
+            cfg = _get_config(api, fresh=True)
+            data = _search(api, cfg, raw, cursor)
+        if data is None:
+            return offers
+        if data.get("errors") and not data.get("data"):
+            raise ProviderError("Airbnb respondió con un error: " + json.dumps(data["errors"])[:300])
+        results = (((data.get("data") or {}).get("presentation") or {}).get("staysSearch") or {}).get("results") or {}
+        found = [o for o in (_offer(r, checkin, checkout, nights, guests) for r in results.get("searchResults") or []
+                             if r.get("__typename") == "StaySearchResult") if o]
+        api.log(f"página {page + 1}: {len(found)} anuncios con precio")
+        offers += found
+        pages = results.get("paginationInfo") or {}
+        cursors = pages.get("pageCursors") or []
+        cursor = pages.get("nextPageCursor") or (cursors[page + 1] if len(cursors) > page + 1 else "")
+        if not cursor:
+            break
+    return offers

@@ -4,7 +4,8 @@ Sustituye el navegador y los proveedores por datos simulados y comprueba de extr
 guardado de precios, reglas de aviso, enlaces con fecha, mensajes, la API del panel (sesión, permisos,
 vigilancias, gráficas, canales, usuarios, ajustes), lugares y cobertura de rutas, escalas y monedas, la
 revalidación semanal, los proveedores (incluidos, scripts, prueba con consola, exportar e importar paquetes y
-prueba de acceso), los viajes de ida y vuelta y que el servidor entrega el panel compilado.
+prueba de acceso), los viajes de ida y vuelta, el alojamiento y los viajeros (2.1) y que el servidor entrega el panel
+compilado.
 """
 import base64
 import os
@@ -30,7 +31,7 @@ os.environ["WEB_DIR"] = str(WEB)
 from fastapi.testclient import TestClient  # noqa: E402
 from sqlalchemy import text  # noqa: E402
 
-from app import checker, config, coverage, db, fx, health, images, notify, places, trips  # noqa: E402
+from app import checker, config, coverage, db, fx, health, images, notify, party, places, stays, trips  # noqa: E402
 from app.main import app  # noqa: E402
 from app.providers import PROVIDERS, DayPrice, link_for  # noqa: E402
 from app.providers.base import Provider  # noqa: E402
@@ -620,8 +621,10 @@ def providers_flow(admin: Api, admin_id: int, admin_chan: int):
     check(fx.parse(xml) == {"date": "2026-10-09", "rates": {"USD": 1.1012, "HUF": 398.5}}, "lectura del XML del BCE")
     check(fx.to_eur(110, "USD") == 100 and fx.to_eur(5, "EUR") == 5, "conversión a euros")
 
-# Web simulada para los proveedores propios: {url: (estado, cuerpo JSON)}; el resto responde 404.
+# Web simulada para los proveedores propios: {url: (estado, cuerpo JSON o texto)}; el resto responde 404.
 HTTP: dict = {}
+#: Peticiones que ha recibido FakeHttp: (método, url, params, cuerpo JSON, cabeceras).
+CALLS: list = []
 
 
 #: `timeout` con el que se hizo cada petición de FakeHttp.
@@ -638,8 +641,9 @@ class FakeHttp:
     def __exit__(self, *_):
         return False
 
-    def request(self, method, url, timeout=None, params=None, json=None):
+    def request(self, method, url, timeout=None, params=None, json=None, headers=None):
         WAITS.append(timeout)
+        CALLS.append((method, url, params, json, headers))
         answer = HTTP.get(url, (404, {"error": "no existe"}))
         if isinstance(answer, list):  # respuestas sucesivas; la última se repite
             answer = answer.pop(0) if len(answer) > 1 else answer[0]
@@ -651,9 +655,13 @@ class FakeHttp:
             pass
         r = Resp()
         r.url, r.status_code, r.ok = url, status, status < 400
-        r.headers = {"content-type": "application/json"}
-        r.text = __import__("json").dumps(body)
-        r.json = lambda: body
+        if isinstance(body, str):  # una página o un JavaScript
+            r.headers, r.text = {"content-type": "text/html"}, body
+            r.json = lambda: __import__("json").loads(body)
+        else:
+            r.headers = {"content-type": "application/json"}
+            r.text = __import__("json").dumps(body)
+            r.json = lambda: body
         return r
 
 
@@ -883,7 +891,8 @@ def scripts_flow(admin: Api, admin_chan: int):
     next_day = (date.fromisoformat(days[1]) + timedelta(days=1)).isoformat()
     check(res["n_prices"] == 2 and res["sample"][1] == {"day": days[1], "price": 15, "currency": "GBP", "origin": "SVQ",
                                                         "destination": "TFN", "stops": 0, "departs_at": f"{days[1]}T22:40",
-                                                        "arrives_at": f"{next_day}T00:15"}
+                                                        "arrives_at": f"{next_day}T00:15", "nights": None,
+                                                        "offer": None}
           and res["sample"][0]["departs_at"] is None, "prueba del borrador: precios con sus horas (sin los días a 0)")
     con_text = console_text(events)
     check("http: GET https://api.prueba.test/rutas/SVQ" in con_text and "ok:   ← 200 en" in con_text
@@ -1094,10 +1103,10 @@ def bundle_flow(admin: Api):
     # --- el catálogo: un solo paquete con todos; se lee, sus scripts cargan y el panel ofrece su enlace de GitHub
     loaded = []
     for p in bundle.loads(bundle.CATALOG.read_text("utf-8")):
-        scripted.load(p["key"], p["code"], p["coverage"])
+        scripted.load(p["key"], p["code"], p["coverage"], kind=p.get("kind") or "flight")
         loaded.append(p["key"])
     offered = [c["url"] for c in admin.get("/providers").json()["catalogs"]]
-    check(loaded == ["vueling", "ryanair", "wizzair", "aireuropa", "iberiaexpress", "binter"]
+    check(loaded == ["vueling", "ryanair", "wizzair", "aireuropa", "iberiaexpress", "binter", "airbnb"]
           and offered == [bundle.CATALOG_URL + "providers.fwp"] and sorted(p.name for p in bundle.CATALOG_DIR.glob("*.fwp")) == ["providers.fwp"],
           "catálogo: providers.fwp tiene todos los proveedores, sus scripts cargan y el panel lo ofrece")
     check(bundle.raw_url("https://github.com/katarem/flight-watcher/blob/main/app/providers/catalog/sin-verificar.fwp")
@@ -1122,7 +1131,8 @@ def bundle_flow(admin: Api):
     prev = r.json()
     check(r.status_code == 200 and prev["source"] == bundle.CATALOG_URL + "providers.fwp"
           and [(p["key"], p["status"], p["errors"]) for p in prev["providers"]]
-          == [("vueling", "same", []), ("ryanair", "same", []), ("wizzair", "new", []), ("aireuropa", "new", []), ("iberiaexpress", "new", []), ("binter", "new", [])]
+          == [("vueling", "same", []), ("ryanair", "same", []), ("wizzair", "new", []), ("aireuropa", "new", []),
+              ("iberiaexpress", "new", []), ("binter", "new", []), ("airbnb", "new", [])]
           and "def fetch_route" in prev["providers"][2]["code"], "vista previa de un enlace: qué trae y qué haría")
     bad = admin.post("/providers/import/preview", {"url": "https://ejemplo.test/nada.fwp"})
     check(bad.status_code == 422 and "no existe" in errors(bad), "un enlace que no existe")
@@ -1162,6 +1172,256 @@ def bundle_flow(admin: Api):
           "importar sustituye a uno con la misma clave")
     admin.post("/providers/import", {"url": bundle.CATALOG_URL + "incluidos.fwp", "keys": ["ryanair"], "password": "clave-de-prueba-1"})
     check(PROVIDERS["ryanair"].label == "Ryanair", "volver a importar el original (con el enlace antiguo del catálogo)")
+
+
+def stays_flow(admin: Api, admin_chan: int):
+    """2.1: viajeros (plazas, descuentos, precio por persona) y estancias (proveedores de alojamiento, filtros, viajes
+    de solo estancia y con transporte, qué combinaciones se consultan en cada ronda)."""
+    d = {n: (TODAY + timedelta(days=n)).isoformat() for n in range(0, 15)}
+    r = admin.post("/providers/import", {"text": fakes.CASAS, "keys": ["casas"], "password": "clave-de-prueba-1"})
+    check(r.status_code == 200 and PROVIDERS["casas"].kind == "hotel" and PROVIDERS["casas"].coverage == "universal",
+          "importar un proveedor de alojamiento")
+    meta = admin.get("/meta").json()
+    check({k["key"]: k for k in meta["kinds"]}["hotel"]["available"] and "hotel" in {p["kind"] for p in meta["providers"]}
+          and {t["key"] for t in meta["stay_options"]["types"]} >= {"hotel", "hostal", "apartment"}
+          and {x["key"] for x in meta["party_options"]["regions"]} == {"canarias", "baleares", "ceuta", "melilla"},
+          "/meta: el alojamiento, sus filtros y las opciones de los viajeros")
+
+    # --- validación
+    stay = {"destination": "Puerto de la Cruz", "providers": ["casas"],
+            "filters": {"types": ["hotel", "apartment"], "min_rating": "8"}}
+    group = {"travelers": [{"age": None}, {"age": None, "resident": "canarias"}, {"age": 8}], "large_family": ""}
+    bad = admin.post("/trips", {"name": "x"})
+    check(bad.status_code == 422 and "tramo de ida, la estancia o los dos" in errors(bad), "un viaje necesita ida o estancia")
+    bad = admin.post("/trips", {"return": leg("TCI", "SVQ", ["vueling"]), "stay": stay})
+    check("necesita también la ida" in errors(bad), "no hay vuelta sin ida")
+    bad = admin.post("/trips", {"stay": {"destination": "x", "providers": ["vueling"], "filters": {"types": ["cueva"]}}})
+    check("Indica el destino" in errors(bad) and "solo se pueden elegir webs de alojamiento" in errors(bad)
+          and "Tipo de alojamiento desconocido" in errors(bad), "validación de la estancia")
+    bad = admin.post("/trips", {"stay": stay, "party": {"travelers": [{"age": 5}, {"age": 9, "resident": "marte"}]}})
+    check("al menos un adulto" in errors(bad) and "Residencia desconocida en el viajero 2" in errors(bad),
+          "validación de los viajeros")
+    bad = admin.post("/trips", {"stay": stay, "party": {"travelers": [{"age": "20"}], "large_family": "enorme"}})
+    check("edad del viajero 1" in errors(bad) and "familia numerosa" in errors(bad), "edades de 0 a 17 (o adulto)")
+    bad = admin.post("/trips", {"stay": stay, "party": {"travelers": [{}] * 10}})
+    check("Como mucho 9 viajeros" in errors(bad), "como mucho 9 viajeros")
+    bad = admin.post("/trips", {"outbound": leg("SVQ", "TCI", ["casas"])})
+    check("Solo se pueden elegir webs de vuelos" in errors(bad), "una web de alojamiento no vale para un vuelo")
+
+    # --- viaje de solo estancia: entradas de +5 a +7, de 2 a 3 noches, 2 adultos y un niño
+    SENT.clear()
+    r = admin.post("/trips", {"stay": stay, "party": group, "min_nights": 2, "max_nights": 3, "date_from": d[5],
+                              "date_to": d[7], "max_per_person": "63", "channel_ids": [admin_chan]})
+    t = r.json()["trip"]
+    check(r.status_code == 201 and t["outbound"] is None and t["return"] is None and t["kind"] == "hotel"
+          and t["stay"]["destination"] == "Puerto de la Cruz" and t["stay"]["filters"]["types"] == ["hotel", "apartment"]
+          and t["stay"]["filters"]["min_rating"] == 8 and t["name"] == "Estancia en Puerto de la Cruz"
+          and t["party"]["size"] == 3 and t["party"]["label"] == "2 adultos y 1 niño (8 años) · 1 residente en Canarias"
+          and t["max_per_person"] == 63, "crear un viaje de solo estancia con sus viajeros")
+    stay_id = t["stay"]["id"]
+    checker.run_checks(trip_id=t["id"], trigger="manual")
+    with db.connect() as con:
+        queried = db.stay_checked(con, stay_id, "casas")
+    check(len(queried) == 6 and set(queried) == {(d[n], k) for n in (5, 6, 7) for k in (2, 3)},
+          "se consultan las entradas de la ventana con cada número de noches")
+    detail = admin.get(f"/trips/{t['id']}").json()
+    q = {x["out_date"]: x for x in detail["quotes"]}
+    first = q[d[5]]
+    # Por noche y viajero: hostal 20 € (fuera por el tipo), apartamento 25 € (fuera por la nota), hotel 30 € (+1 €/día).
+    check(set(q) == {d[5], d[6], d[7]} and first["total"] == 180 and first["nights"] == 2 and first["ret_date"] == d[7]
+          and first["out"] is None and first["ret"] is None and first["stay"]["offer"]["name"] == "Hotel Playa"
+          and first["stay"]["link"] == "https://casas.test/hotel-playa" and first["per_person"] == 60
+          and first["deal"] == "fixed" and q[d[7]]["total"] == 192 and q[d[7]]["deal"] is None,
+          "la estancia más barata que cumple los filtros, con el total y el precio por persona")
+    msgs = ["\n".join(m[0]) for m in SENT if "🧳" in m[0][0]]
+    check(len(msgs) == 1 and "🏨 Puerto de la Cruz" in msgs[0] and "Hotel Playa (hotel, 4★, 8,6)" in msgs[0]
+          and "desayuno" in msgs[0] and "60 €/persona" in msgs[0] and "2 adultos y 1 niño" in msgs[0]
+          and "192 €" not in msgs[0] and "Vuelta" not in msgs[0], "aviso de solo estancia con el alojamiento y por persona")
+    leg_detail = admin.get(f"/watches/{stay_id}").json()
+    check(leg_detail["role"] == "stay" and leg_detail["watch"]["filters"]["min_rating"] == 8
+          and leg_detail["watch"]["origin_place"] is None and leg_detail["prices"][0]["nights"] == 2
+          and leg_detail["prices"][0]["offer"]["name"] == "Hotel Playa" and len(leg_detail["prices"]) == 6,
+          "detalle de la estancia: una fila por entrada y noches, con el alojamiento")
+    charts = admin.get(f"/watches/{stay_id}/charts").json()
+    check(charts["by_flight_date"]["labels"] == [d[5], d[6], d[7]] and charts["by_flight_date"]["series"]["casas"][0] == 180,
+          "gráfica de la estancia: el más barato de cada entrada")
+
+    # --- qué se consulta en cada ronda: primero lo nunca consultado, después lo más antiguo
+    trip_row = {"date_from": d[5], "date_to": d[7], "min_nights": 2, "max_nights": 3}
+    checked = {(d[5], 2): "2026-01-02", (d[5], 3): "2026-01-01"}
+    picked = stays.plan(trip_row, TODAY, None, None, checked, limit=5)
+    check(picked[:4] == [(TODAY + timedelta(days=n), k) for n, k in ((6, 2), (6, 3), (7, 2), (7, 3))]
+          and picked[4] == (TODAY + timedelta(days=5), 3), "rotación: lo nunca consultado y después lo más antiguo")
+    out_days = {d[10]: {"price": 100}, d[11]: {"price": 20}}
+    ret_days = {d[12]: {"price": 10}, d[13]: {"price": 500}}
+    picked = stays.plan({**trip_row, "date_from": None, "date_to": None, "min_nights": 1, "max_nights": 2},
+                        TODAY, out_days, ret_days, {})
+    check(picked == [(TODAY + timedelta(days=11), 1), (TODAY + timedelta(days=10), 2), (TODAY + timedelta(days=11), 2)],
+          "con transporte: solo las fechas con ida y vuelta, de la más barata a la más cara")
+    with db.connect() as con:
+        con.execute(text("DELETE FROM stay_queries"))
+    real = stays.MAX_QUERIES
+    stays.MAX_QUERIES = 4
+    try:
+        checker.run_checks(trip_id=t["id"], trigger="manual")
+        with db.connect() as con:
+            check(len(db.stay_checked(con, stay_id, "casas")) == 4, "como mucho MAX_QUERIES combinaciones por ronda")
+    finally:
+        stays.MAX_QUERIES = real
+
+    # --- vuelos para varios viajeros: la web que no los admite da el de un adulto (× plazas, estimado)
+    SENT.clear()
+    svq_tci, tci_svq = leg("SVQ", "TCI", ["vueling", "ryanair"]), leg("TCI", "SVQ", ["vueling", "ryanair"])
+    two = {"travelers": [{"age": None}, {"age": None}]}
+    full = admin.post("/trips", {"outbound": svq_tci, "return": tci_svq, "stay": {**stay, "filters": {}},
+                                 "party": two, "min_nights": 1, "max_nights": 2, "channel_ids": [admin_chan],
+                                 "max_total": "300"}).json()["trip"]
+    check(full["name"] == "SVQ ⇄ TCI · Puerto de la Cruz" and full["stay"] and full["return"],
+          "un viaje con ida, vuelta y estancia")
+    checker.run_checks(trip_id=full["id"], trigger="manual")
+    quotes = {x["out_date"]: x for x in admin.get(f"/trips/{full['id']}").json()["quotes"]}
+    best = quotes[d[10]]
+    # Ida y vuelta: 55, 30 y 70 € por adulto los días +10, +11 y +12 (× 2); alojamiento: el hostal (sin filtros),
+    # 20 € por noche y viajero.
+    check(best["out"]["price"] == 110 and best["out"]["estimated"] and best["ret"]["price"] == 60
+          and best["stay"]["price"] == 40 and best["total"] == 210 and best["nights"] == 1 and best["per_person"] == 105
+          and best["stay"]["offer"]["name"] == "Hostal Centro", "total = ida + vuelta + alojamiento, para los dos")
+    msgs = ["\n".join(m[0]) for m in SENT if "🧳" in m[0][0]]
+    check(len(msgs) == 1 and "[Alojamiento: Casas de prueba 40 € · Hostal Centro" in msgs[0]
+          and "[Ida: Vueling 110 € (SVQ→TFN)]" in msgs[0] and "transporte estimado" in msgs[0]
+          and "105 €/persona" in msgs[0], "aviso con el desglose de transporte y alojamiento")
+    with db.connect() as con:
+        link = trips.stays_by_combo(con, db.get_settings(), db.get_trip(con, full["id"]),
+                                    db.trip_legs(con, full["id"])["stay"], trips.local_now(db.get_settings()))[(d[10], 1)]["link"]
+    check(link == f"https://casas.test/buscar?q=Puerto%20de%20la%20Cruz&entrada={d[10]}&salida={d[11]}&adultos=2",
+          "sin enlace propio de la oferta, la plantilla del proveedor con entrada, salida y viajeros")
+
+    # --- una web que admite viajeros da el precio de todos (sin estimar)
+    check(PROVIDERS["buscador"].party_aware and not PROVIDERS["vueling"].party_aware, "qué webs admiten viajeros")
+    bus = oneway(admin, ["buscador"], origin="MAD", destination="BCN", max_stops=None).json()["trip"]
+    admin.put(f"/trips/{bus['id']}", {"outbound": leg("MAD", "BCN", ["buscador"], max_stops=None), "party": two})
+    checker.run_checks(trip_id=bus["id"], trigger="manual")
+    with db.connect() as con:
+        snap = db.latest_snapshot(con, bus["outbound"]["id"], "buscador")
+    check(snap[0]["price"] == 140 and not snap[0]["estimated"], "el Buscador recibe los viajeros: precio de los dos")
+
+    # --- editar: quitar la estancia la borra (con su histórico); añadirla a un viaje de solo ida
+    r = admin.put(f"/trips/{full['id']}", {"outbound": svq_tci, "return": tci_svq, "party": two, "min_nights": 1,
+                                           "max_nights": 2})
+    with db.connect() as con:
+        check(r.json()["trip"]["stay"] is None and db.get_watch(con, full["stay"]["id"]) is None,
+              "quitar el alojamiento borra la estancia")
+    r = admin.put(f"/trips/{bus['id']}", {"outbound": leg("MAD", "BCN", ["buscador"], max_stops=None), "stay": stay,
+                                          "min_nights": 2, "max_nights": 2})
+    check(r.status_code == 200 and r.json()["trip"]["stay"]["destination"] == "Puerto de la Cruz"
+          and r.json()["trip"]["party"]["size"] == 1, "añadir alojamiento a un viaje de solo ida (y volver a un viajero)")
+    with db.connect() as con:
+        check(db.get_trip(con, bus["id"])["party"] is None, "un adulto sin descuentos no se guarda (es el de por defecto)")
+
+    # --- la estancia en la prueba de acceso y en la prueba del editor
+    res = {x["key"]: x for x in admin.post("/providers/health", {"providers": ["casas"]}).json()["results"]}["casas"]
+    check(res["status"] == "ok" and res["route"] == "Puerto de la Cruz" and res["steps"][0]["name"] == "Alojamientos (una búsqueda)"
+          and "3 alojamientos" in res["steps"][0]["detail"], "prueba de acceso de un proveedor de alojamiento")
+    casas = admin.get("/providers/casas").json()["provider"]
+    _r, result, events = run_test(admin, {**casas, "origin": "Ningún sitio", "password": "clave-de-prueba-1"})
+    check(result["status"] == "empty" and result["route"] == "Ningún sitio" and "Define fetch_stay" in console_text(events)
+          and "script: busco Ningún sitio" in console_text(events),
+          "prueba del editor de un alojamiento: sin resultados en un destino desconocido")
+    _r, result, _e = run_test(admin, {**casas, "password": "clave-de-prueba-1"})
+    check(result["status"] == "ok" and result["sample"][0]["offer"]["name"] and result["sample"][0]["nights"] == 2,
+          "prueba del editor de un alojamiento: muestra de ofertas")
+    bad = admin.put("/providers/casas", {**casas, "health_origin": ""})
+    check(bad.status_code == 422 and "destino de prueba" in errors(bad), "un alojamiento necesita su destino de prueba")
+    check("fetch_stay" in admin.get("/providers").json()["templates"]["hotel"], "plantilla del editor para alojamiento")
+    check(party.load(None).simple and party.load('{"travelers": [{"age": 1}, {}]}').seats == 1,
+          "un bebé no ocupa plaza")
+
+
+def airbnb_flow():
+    """El script de Airbnb del catálogo contra una web simulada: saca la clave y el identificador de la consulta de su
+    JavaScript, arma la búsqueda con los viajeros y los filtros, lee precios, tipos y notas, pagina y, si Airbnb ya no
+    reconoce la consulta, vuelve a sacar el identificador."""
+    import base64 as b64
+    scripted.ScriptedProvider.new_session = lambda self: FakeHttp()
+    row = next(p for p in bundle.loads(bundle.CATALOG.read_text("utf-8")) if p["key"] == "airbnb")
+    prov = scripted.ScriptedProvider({"key": "airbnb", **bundle.values(row), "enabled": 1})
+    prov.min_interval = prov.jitter = 0
+    op = "a" * 64
+    static = "https://a0.muscache.com/airbnb/static/packages/web/"
+    module = "es/frontend/stays-search/routes/StaysSearchRoute/StaysSearchRoute.prepare.def456.js"
+
+    def listing(n, title, name, price, rating=None, typename="StaySearchResult"):
+        return {"__typename": typename, "title": title, "avgRatingLocalized": rating,
+                "demandStayListing": {"id": b64.b64encode(f"DemandStayListing:{n}".encode()).decode(),
+                                      "description": {"name": {"localizedStringWithTranslationPreference": name}}},
+                "structuredDisplayPrice": price}
+
+    def page(results, cursors=None):
+        # Como la web real (2026-12-23): la paginación en `pageCursors` (el primero es la propia página).
+        return (200, {"data": {"presentation": {"staysSearch": {"results": {
+            "searchResults": results, "paginationInfo": {"pageCursors": cursors or []}}}}}})
+
+    first = page([
+        listing(111, "Apartment in Puerto de la Cruz", "Piso con vistas",
+                {"primaryLine": {"__typename": "QualifiedDisplayPriceLine", "price": "€420",
+                                 "qualifier": "for 3 nights"}}, "4.85 (120)"),
+        listing(222, "Hotel in Puerto de la Cruz", "Hotel Marino",  # el total, solo en el desglose
+                {"primaryLine": {"__typename": "OrderedDisplayPriceLine"}, "explanationData": {"priceDetails": [
+                    {"items": [{"description": "3 nights x €371.50", "priceString": "€1,114.50"},
+                               {"description": "Cleaning fee", "priceString": "€120.00"}]},
+                    {"content": "Precio rebajado"}]}}),
+        listing(333, "Room in villa in Puerto de la Cruz", "Habitación en villa",
+                {"primaryLine": {"price": "€50", "qualifier": "night"}}, "New"),
+        listing(444, "Cabin in La Orotava", "Cabaña", {"primaryLine": {}}),  # sin precio: fuera
+        {"__typename": "ExploreSectionWrapper"},
+    ], cursors=["c1", "c2"])
+    second = page([listing(555, "Rental unit in Puerto de la Cruz", "Estudio Sol",
+                           {"primaryLine": {"discountedPrice": "€600", "originalPrice": "€700",
+                                            "qualifier": "for 3 nights"}})], cursors=["c1", "c2"])
+    home = ('<script>{"api_config":{"key":"clave-de-la-web"}}</script><script src="https://a0.muscache.com/airbnb/'
+            'static/packages/web/es/frontend/airmetro/browser/asyncRequire.abc123.js"></script>')
+    HTTP.update({
+        "https://www.airbnb.es/": (200, home),
+        static + "es/frontend/airmetro/browser/asyncRequire.abc123.js": (200, f'["common/x.js","{module}"]'),
+        static + module: (200, f'{{name:"StaysSearch",type:"query",operationId:"{op}"}}'),
+        f"https://www.airbnb.es/api/v3/StaysSearch/{op}": [
+            (200, {"errors": [{"message": "PersistedQueryNotFound"}]}), first, second],
+    })
+    CALLS.clear()
+    guests = party.Party((party.Traveler(), party.Traveler(), party.Traveler(8), party.Traveler(1)))
+    filters = stays.StayFilters(rooms=2, entire=True, free_cancel=True, amenities=("pool", "wifi"))
+    checkin = TODAY + timedelta(days=20)
+    offers = prov.fetch_stays("Puerto de la Cruz", checkin, 3, guests, filters)
+    got = [(o.name, o.price, o.type, o.entire, o.rating) for o in offers]
+    check(got == [("Piso con vistas", 420, "apartment", True, 9.7), ("Hotel Marino", 1234.5, "hotel", None, None),
+                  ("Habitación en villa", 150, "house", False, None), ("Estudio Sol", 600, "apartment", True, None)],
+          "Airbnb: precio total (de la línea principal, del desglose o por noche × noches), tipo, entero y nota sobre 10")
+    check(offers[0].url == f"https://www.airbnb.es/rooms/111?check_in={checkin}&check_out={checkin + timedelta(days=3)}"
+          "&adults=2&children=1&infants=1", "Airbnb: enlace al anuncio con las fechas y los viajeros")
+    searches = [c for c in CALLS if "/api/v3/StaysSearch/" in c[1]]
+    raw = {f["filterName"]: f["filterValues"] for f in searches[0][3]["variables"]["staysSearchRequest"]["rawParams"]
+           if f["filterName"] != "selected_filter_order"}
+    check(len(searches) == 3 and searches[0][4]["X-Airbnb-Api-Key"] == "clave-de-la-web"
+          and searches[0][2] == {"operationName": "StaysSearch", "locale": "en", "currency": "EUR"}
+          and searches[0][3]["extensions"]["persistedQuery"]["sha256Hash"] == op
+          and raw["query"] == ["Puerto de la Cruz"] and raw["checkin"] == [checkin.isoformat()]
+          and raw["priceFilterNumNights"] == ["3"] and raw["adults"] == ["2"] and raw["children"] == ["1"]
+          and raw["infants"] == ["1"] and raw["room_types"] == ["Entire home/apt"]
+          and raw["flexible_cancellation"] == ["true"] and raw["amenities"] == ["7", "4"]
+          and raw["min_bedrooms"] == ["2"],
+          "Airbnb: la búsqueda lleva la clave, el destino, las fechas, los viajeros y los filtros que entiende")
+    check(searches[2][3]["variables"]["staysSearchRequest"]["cursor"] == "c2"
+          and sum(c[1] == "https://www.airbnb.es/" for c in CALLS) == 2,
+          "Airbnb: pagina con el cursor y, si no reconoce la consulta, vuelve a sacar el identificador")
+    # Sin clave ni JavaScript en la portada: la clave y el identificador conocidos.
+    prov.ns["_config"].clear()
+    HTTP["https://www.airbnb.es/"] = (200, "<html></html>")
+    fallback = "https://www.airbnb.es/api/v3/StaysSearch/" + prov.ns["FALLBACK_OPERATION"]
+    HTTP[fallback] = page([])
+    CALLS.clear()
+    check(prov.fetch_stays("Puerto de la Cruz", checkin, 2, guests, stays.DEFAULT) == []
+          and CALLS[-1][1] == fallback and CALLS[-1][4]["X-Airbnb-Api-Key"] == prov.ns["FALLBACK_KEY"],
+          "Airbnb: sin clave en la portada, la pública de siempre y el identificador conocido")
 
 
 def kinds_flow(admin: Api):
@@ -1221,8 +1481,9 @@ def kinds_flow(admin: Api):
         check(bad.status_code == 422 and "Solo se pueden elegir webs de vuelos" in errors(bad), "un viaje de vuelos no usa un proveedor de trenes")
         bad = admin.post("/providers", {**body, "key": "otro", "health_origin": "TFN"})
         check(bad.status_code == 422 and "tipo estación" in errors(bad), "la ruta de prueba es de lugares de su transporte")
-        check("llegan en la 2.1" in errors(admin.post("/providers", {**body, "key": "hotel_x", "kind": "hotel"})),
-              "aún no hay proveedores de alojamiento")
+        bad = admin.post("/providers", {**body, "key": "hotel_x", "kind": "hotel", "health_origin": "Tenerife"})
+        check(bad.status_code == 422 and "Falta definir `fetch_stay`" in errors(bad),
+              "un proveedor de alojamiento tiene su propio contrato (fetch_stay)")
         text_fwp = admin.get("/providers/export", params={"keys": "renfe_prueba"}).text
         check('"kind": "train"' in text_fwp and bundle.loads(text_fwp)[0]["kind"] == "train", "el .fwp guarda el tipo")
         old = bundle.loads(text_fwp.replace('"kind": "train", ', ""))
@@ -1491,6 +1752,8 @@ def main():
         tid = trips_flow(client, admin_chan)
         providers_flow(client, admin_id, admin_chan)
         scripts_flow(client, admin_chan)
+        stays_flow(client, admin_chan)
+        airbnb_flow()
         users_flow(client, admin_id)
         with db.connect() as con:
             check(db.get_trip(con, tid) is not None, "el viaje sigue ahí tras las demás pruebas")
