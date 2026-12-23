@@ -1356,29 +1356,35 @@ def airbnb_flow():
                                       "description": {"name": {"localizedStringWithTranslationPreference": name}}},
                 "structuredDisplayPrice": price}
 
-    def page(results, cursor=None):
+    def page(results, cursors=None):
+        # Como la web real (2026-12-23): la paginación en `pageCursors` (el primero es la propia página).
         return (200, {"data": {"presentation": {"staysSearch": {"results": {
-            "searchResults": results, "paginationInfo": {"nextPageCursor": cursor}}}}}})
+            "searchResults": results, "paginationInfo": {"pageCursors": cursors or []}}}}}})
 
     first = page([
         listing(111, "Apartment in Puerto de la Cruz", "Piso con vistas",
-                {"primaryLine": {"price": "€150", "qualifier": "night"}, "secondaryLine": {"price": "€420 total"}},
-                "4.85 (120)"),
-        listing(222, "Hotel in Puerto de la Cruz", "Hotel Marino",
-                {"primaryLine": {"discountedPrice": "€1,234.50", "accessibilityLabel": "€1,234.50 total"}}),
+                {"primaryLine": {"__typename": "QualifiedDisplayPriceLine", "price": "€420",
+                                 "qualifier": "for 3 nights"}}, "4.85 (120)"),
+        listing(222, "Hotel in Puerto de la Cruz", "Hotel Marino",  # el total, solo en el desglose
+                {"primaryLine": {"__typename": "OrderedDisplayPriceLine"}, "explanationData": {"priceDetails": [
+                    {"items": [{"description": "3 nights x €371.50", "priceString": "€1,114.50"},
+                               {"description": "Cleaning fee", "priceString": "€120.00"}]},
+                    {"content": "Precio rebajado"}]}}),
         listing(333, "Room in villa in Puerto de la Cruz", "Habitación en villa",
                 {"primaryLine": {"price": "€50", "qualifier": "night"}}, "New"),
         listing(444, "Cabin in La Orotava", "Cabaña", {"primaryLine": {}}),  # sin precio: fuera
         {"__typename": "ExploreSectionWrapper"},
-    ], cursor="c2")
-    second = page([listing(555, "Villa in Puerto de la Cruz", "Villa Sol", {"primaryLine": {"price": "€600 total"}})])
+    ], cursors=["c1", "c2"])
+    second = page([listing(555, "Rental unit in Puerto de la Cruz", "Estudio Sol",
+                           {"primaryLine": {"discountedPrice": "€600", "originalPrice": "€700",
+                                            "qualifier": "for 3 nights"}})], cursors=["c1", "c2"])
     home = ('<script>{"api_config":{"key":"clave-de-la-web"}}</script><script src="https://a0.muscache.com/airbnb/'
             'static/packages/web/es/frontend/airmetro/browser/asyncRequire.abc123.js"></script>')
     HTTP.update({
-        "https://www.airbnb.com/": (200, home),
+        "https://www.airbnb.es/": (200, home),
         static + "es/frontend/airmetro/browser/asyncRequire.abc123.js": (200, f'["common/x.js","{module}"]'),
         static + module: (200, f'{{name:"StaysSearch",type:"query",operationId:"{op}"}}'),
-        f"https://www.airbnb.com/api/v3/StaysSearch/{op}": [
+        f"https://www.airbnb.es/api/v3/StaysSearch/{op}": [
             (200, {"errors": [{"message": "PersistedQueryNotFound"}]}), first, second],
     })
     CALLS.clear()
@@ -1388,8 +1394,8 @@ def airbnb_flow():
     offers = prov.fetch_stays("Puerto de la Cruz", checkin, 3, guests, filters)
     got = [(o.name, o.price, o.type, o.entire, o.rating) for o in offers]
     check(got == [("Piso con vistas", 420, "apartment", True, 9.7), ("Hotel Marino", 1234.5, "hotel", None, None),
-                  ("Habitación en villa", 150, "house", False, None), ("Villa Sol", 600, "house", True, None)],
-          "Airbnb: precio total de la estancia (o por noche × noches), tipo, alojamiento entero y nota sobre 10")
+                  ("Habitación en villa", 150, "house", False, None), ("Estudio Sol", 600, "apartment", True, None)],
+          "Airbnb: precio total (de la línea principal, del desglose o por noche × noches), tipo, entero y nota sobre 10")
     check(offers[0].url == f"https://www.airbnb.es/rooms/111?check_in={checkin}&check_out={checkin + timedelta(days=3)}"
           "&adults=2&children=1&infants=1", "Airbnb: enlace al anuncio con las fechas y los viajeros")
     searches = [c for c in CALLS if "/api/v3/StaysSearch/" in c[1]]
@@ -1405,12 +1411,12 @@ def airbnb_flow():
           and raw["min_bedrooms"] == ["2"],
           "Airbnb: la búsqueda lleva la clave, el destino, las fechas, los viajeros y los filtros que entiende")
     check(searches[2][3]["variables"]["staysSearchRequest"]["cursor"] == "c2"
-          and sum(c[1] == "https://www.airbnb.com/" for c in CALLS) == 2,
+          and sum(c[1] == "https://www.airbnb.es/" for c in CALLS) == 2,
           "Airbnb: pagina con el cursor y, si no reconoce la consulta, vuelve a sacar el identificador")
     # Sin clave ni JavaScript en la portada: la clave y el identificador conocidos.
     prov.ns["_config"].clear()
-    HTTP["https://www.airbnb.com/"] = (200, "<html></html>")
-    fallback = "https://www.airbnb.com/api/v3/StaysSearch/" + prov.ns["FALLBACK_OPERATION"]
+    HTTP["https://www.airbnb.es/"] = (200, "<html></html>")
+    fallback = "https://www.airbnb.es/api/v3/StaysSearch/" + prov.ns["FALLBACK_OPERATION"]
     HTTP[fallback] = page([])
     CALLS.clear()
     check(prov.fetch_stays("Puerto de la Cruz", checkin, 2, guests, stays.DEFAULT) == []

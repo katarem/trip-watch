@@ -15,10 +15,7 @@
 - Para no disparar los bloqueos, cada ronda consulta como mucho **40 combinaciones de entrada y noches por web**: con transporte, las de las fechas de ida más baratas; sin él, las de la ventana. Primero las que nunca se han consultado y después las más antiguas.
 - Migración `0010`: `watches.filters` (y el destino admite 120 caracteres), `prices.nights`/`offer`/`estimated`, `trips.party`/`max_per_person`, `trip_quotes.stay_price` (y `out_price` sin valor en los de solo alojamiento) y la tabla `stay_queries`.
 
-- **Airbnb** en el catálogo (proveedor de alojamiento): casas, pisos y habitaciones con el precio total de la estancia, desde la búsqueda interna de su web (la clave y la consulta salen de su propia página, así que aguanta sus despliegues). Pasa a Airbnb los viajeros, el alojamiento entero, la cancelación gratuita, los servicios y los dormitorios. Va con «Huella de Chrome».
-
-### Pendiente
-- **Airbnb, sin verificar todavía contra la web real**: impórtalo desde el catálogo y pruébalo en **Proveedores** desde tu servidor.
+- **Airbnb** en el catálogo (proveedor de alojamiento): casas, pisos y habitaciones con el precio total de la estancia, desde la búsqueda interna de su web (la clave y la consulta salen de su propia página, así que aguanta sus despliegues). Pasa a Airbnb los viajeros, el alojamiento entero, la cancelación gratuita, los servicios y los dormitorios. Va con «Huella de Chrome». Verificado contra la web real (Puerto de la Cruz: 80 anuncios por búsqueda, con el total que muestra la web). Impórtalo desde el catálogo en **Proveedores**.
 
 ## 2.0.1 — 2026-12-22
 

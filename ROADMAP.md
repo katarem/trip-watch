@@ -107,7 +107,7 @@ Sobre el modelo de la 2.0 la estancia entra como un tramo más del viaje (`role`
 - [x] Contrato de script para alojamiento (`fetch_stay` → `StayOffer`), su prueba de acceso y su editor
 - [ ] Un agregador que cubra muchos alojamientos con un solo proveedor (Trivago); en vuelos cada aerolínea es el suyo (p. ej. Iberia Express)
 - [ ] Booking (estudiar viabilidad: su API es solo para afiliados)
-- [ ] Airbnb: en el catálogo, con la búsqueda interna de su web (`StaysSearch`); falta verificarlo contra la web real
+- [x] Airbnb: en el catálogo, con la búsqueda interna de su web (`StaysSearch`), verificado contra la web real el 2026-12-23
 - [ ] Más webs de alojamiento sin API (decisión del usuario, 2026-12-22: nada de APIs con claves de prueba): Trivago (hoteles de muchas webs), HomeToGo y Holidu (alquiler vacacional; Holidu tiene Clubrural y CasasRurales.net)
 - [ ] Pasar `passengers` (residente, familia numerosa) en los scripts de vuelos del catálogo que lo admitan (Binter, Vueling, Iberia Express…)
 
