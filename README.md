@@ -301,7 +301,7 @@ def fetch_stay(api, destination, checkin, nights, guests, filters):
 - `destination` es el texto que escribe el usuario; `guests`, los viajeros; `filters`, los filtros de la estancia (`rooms`, `types`, `entire`, `min_rating`, `min_stars`, `boards`, `free_cancel`, `amenities`): aplica en la búsqueda los que la web permita.
 - Cada `StayOffer` lleva el **precio total** (todas las noches, todos los viajeros) y lo que diga la web: tipo y régimen con las claves de `app/stays.py`, nota sobre 10, estrellas, si es un alojamiento entero, servicios y su enlace. Lo que falte se deja sin poner y pasa los filtros.
 - Su ruta de prueba es un **destino de prueba**; la prueba busca dentro de un mes, 2 noches, para 2 adultos. La plantilla de enlace (si la oferta no trae el suyo) admite `{destination} {date} {checkout} {nights} {adults} {children} {rooms}`.
-- Booking y Airbnb no tienen API pública: sus proveedores llegarán al catálogo cuando se puedan verificar contra la web real.
+- En el catálogo está **Airbnb** (búsqueda interna de su web, sin clave de API), aún sin verificar contra la web real. Booking, con su anti-bot, queda para más adelante.
 
 ### Importar y exportar
 
@@ -361,7 +361,7 @@ Pruebas de Python (necesitan además `pip install httpx`): `python -m tests.smok
 ## Limitaciones conocidas
 
 - Un viaje tiene como mucho tres tramos (ida, vuelta y alojamiento), con la ida y la vuelta del mismo transporte. El alojamiento entra el día de la ida aunque el vuelo llegue de madrugada.
-- Aún no hay proveedores de alojamiento en el catálogo (Booking y Airbnb no tienen API pública y hay que verificarlos contra la web real).
+- El único proveedor de alojamiento del catálogo, Airbnb, está sin verificar contra la web real.
 - Los viajes no tienen en cuenta horarios: cuentan noches por fecha de vuelo (las horas se guardan cuando la web las da, para poder usarlas más adelante).
 - Los precios del calendario son «desde» y no incluyen equipaje facturado.
 - La regla «habitual» compara con la mediana de la ruta, no con la de esa misma fecha.

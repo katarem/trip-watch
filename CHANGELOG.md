@@ -15,8 +15,10 @@
 - Para no disparar los bloqueos, cada ronda consulta como mucho **40 combinaciones de entrada y noches por web**: con transporte, las de las fechas de ida más baratas; sin él, las de la ventana. Primero las que nunca se han consultado y después las más antiguas.
 - Migración `0010`: `watches.filters` (y el destino admite 120 caracteres), `prices.nights`/`offer`/`estimated`, `trips.party`/`max_per_person`, `trip_quotes.stay_price` (y `out_price` sin valor en los de solo alojamiento) y la tabla `stay_queries`.
 
+- **Airbnb** en el catálogo (proveedor de alojamiento): casas, pisos y habitaciones con el precio total de la estancia, desde la búsqueda interna de su web (la clave y la consulta salen de su propia página, así que aguanta sus despliegues). Pasa a Airbnb los viajeros, el alojamiento entero, la cancelación gratuita, los servicios y los dormitorios. Va con «Huella de Chrome».
+
 ### Pendiente
-- Todavía no hay proveedores de alojamiento en el catálogo: Booking y Airbnb no tienen API pública y se añadirán cuando se puedan verificar contra la web real. Hasta entonces, un administrador puede escribir el suyo en **Proveedores**.
+- **Airbnb, sin verificar todavía contra la web real**: impórtalo desde el catálogo y pruébalo en **Proveedores** desde tu servidor.
 
 ## 2.0.1 — 2026-12-22
 

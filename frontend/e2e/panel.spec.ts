@@ -419,8 +419,9 @@ test.describe('proveedores', () => {
     await page.getByRole('button', { name: 'Catálogo de Trip Watch' }).click()
     const found = page.getByRole('region', { name: /Qué trae/ })
     await expect(found.getByRole('checkbox', { name: /Wizz Air/ })).toBeVisible()
-    // Del catálogo son nuevos Air Europa, Iberia Express y Binter (los demás ya están): vienen marcados y aquí no se quieren.
-    for (const name of [/Air Europa/, /Iberia Express/, /Binter/]) {
+    // Del catálogo son nuevos Air Europa, Iberia Express, Binter y Airbnb (los demás ya están): vienen marcados y aquí no
+    // se quieren.
+    for (const name of [/Air Europa/, /Iberia Express/, /Binter/, /Airbnb/]) {
       await expect(found.getByRole('checkbox', { name })).toBeChecked()
       await found.getByRole('checkbox', { name }).click()
     }
