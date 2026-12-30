@@ -1,5 +1,5 @@
 #flight-watcher:proveedores v1 separador=%%fw%%
-# 7 proveedores exportados el 2026-12-30 desde Trip Watch 2.1.0.
+# 11 proveedores exportados el 2026-12-30 desde Trip Watch 3.0.0.
 # Cada bloque: una línea con el separador y los datos en JSON, y debajo el script de Python tal cual.
 %%fw%% {"key": "vueling", "kind": "flight", "label": "Vueling", "color": "#e8a800", "coverage": "probe", "max_routes": null, "health_origin": "SVQ", "health_destination": "TFN", "link_template": "https://tickets.vueling.com/booking?o={origin}&d={destination}&dd={date}&adt=1&chd=0&inf=0&c=es-ES&cur=EUR", "notes": "Calendario de ~1 año en una petición. Verificado contra la web real el 2026-09-30. Bloquea las IP de centros de datos: ejecutar desde una IP residencial. Residentes en islas/Ceuta: añade &dt=1 a la plantilla de enlace.", "min_interval": 1.5, "stealth": 0}
 """Vueling.
@@ -1038,3 +1038,377 @@ def fetch_stay(api, destination, checkin, nights, guests, filters):
         if not cursor:
             break
     return offers
+%%fw%% {"key": "fredolsen", "kind": "ship", "label": "Fred. Olsen Express", "color": "#c8102e", "coverage": "probe", "max_routes": null, "health_origin": "ESTCI", "health_destination": "ESAGA", "link_template": "https://www.fredolsen.es/es", "notes": "Ferris entre las islas Canarias y a Huelva, con horas, tarifa de residente (si todos lo son), familia numerosa, coche y moto. Verificado contra la web real el 2026-12-30. Una petición por día: consulta los primeros 45 días de la ventana del viaje.", "min_interval": 0.7, "stealth": 0}
+"""Fred. Olsen Express: ferris entre las islas Canarias y a Huelva (verificado contra la web real el 2026-12-30,
+Tenerife→Gran Canaria, con residentes, menores, bebé, coche y moto).
+
+Las APIs JSON de su motor de reservas (compra.fredolsen.es), sin navegador ni medidas anti-bot:
+
+- `GET /action/init` abre una sesión anónima (cookies).
+- Días con salidas entre dos islas: `POST /api2/search/availabilityDates`.
+- Precios: `POST /api2/search/save` guarda la búsqueda (islas, viajeros, vehículo) en la sesión y
+  `POST /api2/availability/schedule/get` da las salidas de **un día** entre las dos islas, con sus horas y el precio
+  total de la tarifa más barata. La cobertura «probe» mira ahí tres días del mes que viene.
+
+Viajeros: con la tarifa de residente solo si **todos** residen en Canarias (si no, sale el precio sin ese descuento), y
+con la de familia numerosa. El coche se busca como un turismo corriente (la web exige marca y modelo).
+
+Como es una petición por día, solo consulta los primeros MAX_DAYS días de la ventana de fechas del viaje: cuanto más
+la acotes, mejor. Las salidas de un día son las de todos los puertos de las dos islas, así que se guardan un rato para
+no repetir la consulta con cada puerto.
+"""
+import threading
+import time
+
+SITE = "https://compra.fredolsen.es"
+#: Isla de cada puerto en su web. Nuestro código es `ES` + el suyo.
+ISLANDS = {"LPA": 1, "AGA": 1, "QFU": 2, "MJB": 2, "PRO": 2, "QLY": 3, "ACE": 3, "CRT": 4, "TCI": 4, "SPC": 5,
+           "GMR": 6, "PSA": 6, "VGR": 6, "VDE": 7, "HUV": 10}
+#: Días que se consultan como mucho en cada ronda.
+MAX_DAYS = 45
+CACHE_SECONDS = 30 * 60
+VEHICLES = {"car": {"vehiculo": "T", "marcaVehiculo": "SEAT", "modeloVehiculo": "IBIZA", "longitudVehiculo": 4.5,
+                    "alturaVehiculo": 1.5},
+            "motorbike": {"vehiculo": "M"}}
+
+_lock = threading.Lock()
+_days = {}
+
+
+def port(code):
+    own = code[2:] if code.startswith("ES") else ""
+    return own if own in ISLANDS else None
+
+
+def post(api, path, body):
+    data = api.post_json(SITE + path, body, timeout=60)
+    if not isinstance(data, dict):
+        raise ProviderError("Fred. Olsen: respuesta con un formato inesperado (¿ha cambiado?)")
+    if data.get("error"):
+        text = re.sub(r"<[^>]+>", "", data.get("message") or "")
+        raise ProviderError(f"Fred. Olsen: {text[:150]} {str(data.get('details') or '')[:100]}".strip())
+    return data.get("result")
+
+
+def sailing_days(api, a, b, month):
+    """Días con salidas entre las islas de los dos puertos (la web no distingue el puerto)."""
+    found = post(api, "/api2/search/availabilityDates", {
+        "year": month.year, "month": month.month, "originDockId": a, "destinationDockId": b,
+        "originLocationId": str(ISLANDS[a]), "destinationLocationId": str(ISLANDS[b]), "isCargo": False})
+    return {date.fromisoformat(d["date"][:10]) for d in (found or {}).get("dates") or [] if d.get("hasDepartures")}
+
+
+def probe(api, origin, destination):
+    """Si hay salidas con precio entre esos dos puertos en tres días repartidos por el mes que viene."""
+    a, b = port(origin), port(destination)
+    if not a or not b or ISLANDS[a] == ISLANDS[b]:
+        return False
+    first = add_months(date.today().replace(day=1), 1)
+    days = sorted(d for d in sailing_days(api, a, b, first) if d >= first)
+    sample = sorted({days[0], days[len(days) // 3], days[2 * len(days) // 3]}) if days else []
+    return any(sold(d, a, b) for _, found in departures(api, a, b, sample, None) for d in found)
+
+
+def sold(d, a, b):
+    """Si la salida es de ese puerto a ese otro y tiene precio."""
+    return d["departureHarbourID"] == a and d["arrivalHarbourID"] == b and bool((d.get("fare") or {}).get("amount"))
+
+
+def search(a, b, day, passengers):
+    """La búsqueda como la manda su web, y si va con tarifa de residente."""
+    people = passengers.travelers if passengers else [None]
+    ages = [p.age if p else None for p in people]
+    types = ["A" if n is None or n >= 12 else "N" if n >= 4 else "I" for n in ages]
+    resident = bool(passengers) and all(p.resident == "canarias" for p in people)
+    family = {"general": "G", "special": "E"}.get(passengers.large_family if passengers else "", "")
+    vehicle = VEHICLES.get(passengers.vehicle if passengers else "")
+    return {
+        "esCarga": False, "idaConCarga": False, "vueltaConCarga": False,
+        "origen": ISLANDS[a], "puertoOrigen": "", "destino": ISLANDS[b], "puertoDestino": "",
+        "fechaIda": f"{day.isoformat()}T12:00:00.000Z", "fechaVuelta": None,
+        "vehiculo": vehicle and {"numVehiculos": 1, "matricula": "", "longitudVehiculo": 0, "alturaVehiculo": 0,
+                                 "taraVehiculo": 0, "marcaVehiculo": "", "modeloVehiculo": "",
+                                 "vehiculoConRemolque": False, "over2Meters": False, **vehicle},
+        "bonificaciones": {"residente": resident, "fnGeneral": family == "G", "fnEspecial": family == "E",
+                           "tim": False, "timType": "", "descuentoGC": False},
+        "detallePasajeros": {
+            "adultos": types.count("A"), "ninos": types.count("N"), "bebes": types.count("I"), "mayores": 0,
+            "jovenes": 0, "pasajeros": [{"order": str(i), "type": t, "description": "", "descuentoGC": False,
+                                         "fnType": family, "subventions": []} for i, t in enumerate(types, 1)]},
+    }, resident
+
+
+def departures(api, a, b, days, passengers):
+    """Las salidas de cada día entre las dos islas, para esos viajeros."""
+    if not days:
+        return
+    info, resident = search(a, b, days[0], passengers)
+    group = json.dumps([info["vehiculo"], info["bonificaciones"], info["detallePasajeros"]])
+    saved = False
+    for day in days:
+        key = (ISLANDS[a], ISLANDS[b], day, group)
+        with _lock:
+            hit = _days.get(key)
+        if hit and time.monotonic() - hit[0] < CACHE_SECONDS:
+            yield day, hit[1]
+            continue
+        if not saved:
+            api.request("GET", SITE + "/action/init")
+            if not post(api, "/api2/search/save", {"SearchInfo": info}):
+                raise ProviderError("Fred. Olsen: no acepta la búsqueda (¿ha cambiado?)")
+            saved = True
+        data = post(api, "/api2/availability/schedule/get", {
+            "IsOneWay": True, "Day": f"{day.isoformat()}T00:00:00", "TransferDate": None, "IsResident": resident,
+            "NumDays": None, "RoundTripDays": None, "IsFirstLoad": False})
+        found = ((data or {}).get("schedule") or {}).get("departures") or []
+        with _lock:
+            for old in [k for k, v in _days.items() if time.monotonic() - v[0] >= CACHE_SECONDS]:
+                del _days[old]
+            _days[key] = (time.monotonic(), found)
+        yield day, found
+
+
+def fetch_route(api, origin, destination, start, max_months, max_stops=None, passengers=None, window=None):
+    a, b = port(origin), port(destination)
+    if not a or not b or ISLANDS[a] == ISLANDS[b]:
+        return {}
+    since, until = window or (None, None)
+    lo = max(start, since) if since else start
+    hi = min(add_months(start, max_months) - timedelta(days=1), until or date.max, lo + timedelta(days=MAX_DAYS - 1))
+    days, month = set(), lo.replace(day=1)
+    while month <= hi:
+        days |= sailing_days(api, a, b, month)
+        month = add_months(month, 1)
+    out = {}
+    for day, found in departures(api, a, b, sorted(d for d in days if lo <= d <= hi), passengers):
+        for d in found:
+            stops = 1 if d.get("isCombined") or d.get("isStopOver") else 0
+            if not sold(d, a, b) or d["departureTime"][:10] != day.isoformat():
+                continue
+            if max_stops is not None and stops > max_stops:
+                continue
+            price = float(d["fare"]["amount"])
+            if day not in out or price < out[day].price:
+                out[day] = DayPrice(day, price, stops=stops, departure=d["departureTime"][:16],
+                                    arrival=d["arrivalTime"][:16])
+    return out
+%%fw%% {"key": "renfe", "kind": "train", "label": "Renfe", "color": "#8a1a72", "coverage": "probe", "max_routes": null, "health_origin": "51003", "health_destination": "60000", "link_template": "https://www.renfe.com/es/es", "notes": "AVE, Avlo, Alvia…: el precio más barato de cada día, sin horas ni descuentos. Verificado contra la web real el 2026-12-30. Solo las rutas de su calendario de precios (las de alta velocidad y larga distancia más vendidas).", "min_interval": 0.7, "stealth": 0}
+"""Renfe: AVE, Avlo, Alvia… (verificado contra la web real el 2026-12-30, Sevilla→Madrid, Madrid→Barcelona).
+
+Precios: el calendario de precios del buscador de venta.renfe.com
+(`POST wsrestcorp.renfe.es/api/wsrviajeros/vhi_priceCalendar`), sin navegador ni medidas anti-bot. Da el precio más
+barato de cada día («desde»), sin horas ni tren; admite un mes por petición (con más, responde 404).
+
+Cobertura «probe»: el mismo calendario. Responde 404 a las rutas que no están en él: Renfe solo publica así las de alta
+velocidad y larga distancia más vendidas; muchas de media distancia y transbordos no salen aunque se vendan.
+
+Los códigos son los de estación de Renfe (60000 = Madrid-Puerta de Atocha).
+"""
+
+URL = "https://wsrestcorp.renfe.es/api/wsrviajeros/vhi_priceCalendar"
+#: Días por petición (el máximo que acepta es un mes).
+STEP = 30
+
+
+def calendar(api, origin, destination, lo, hi):
+    """Días con su precio, o None si la ruta no está en el calendario."""
+    data = api.post_json(URL, {"originId": origin, "destinyId": destination, "initDate": lo.isoformat(),
+                               "endDate": hi.isoformat(), "salesChannel": {"codApp": "VLP"}})
+    if data is None:
+        return None
+    if not isinstance(data, dict) or not isinstance(data.get("journeysPriceCalendar"), list):
+        raise ProviderError("Renfe: el calendario tiene un formato inesperado (¿ha cambiado?)")
+    return data["journeysPriceCalendar"]
+
+
+def probe(api, origin, destination):
+    today = date.today()
+    return calendar(api, origin, destination, today + timedelta(days=1), today + timedelta(days=STEP)) is not None
+
+
+def fetch_route(api, origin, destination, start, max_months):
+    out, end, lo = {}, add_months(start, max_months), start
+    while lo < end:
+        hi = min(lo + timedelta(days=STEP - 1), end - timedelta(days=1))
+        days = calendar(api, origin, destination, lo, hi)
+        if days is None:
+            break
+        for d in days:
+            if d.get("minPriceAvailable") and d.get("minPrice"):
+                # El calendario no dice si el tren es directo.
+                day = date.fromisoformat(d["date"][:10])
+                out[day] = DayPrice(day, float(d["minPrice"]), stops=None)
+        lo = hi + timedelta(days=1)
+    return out
+%%fw%% {"key": "ouigo", "kind": "train", "label": "Ouigo", "color": "#e6007e", "coverage": "network", "max_routes": null, "health_origin": "60000", "health_destination": "51003", "link_template": "https://ventas.ouigo.com/es-ES", "notes": "Casi un año en una petición, para todos los viajeros (niños y bebés con su tarifa), sin horas. Verificado contra la web real el 2026-12-30.", "min_interval": 0.7, "stealth": 0}
+"""Ouigo España (verificado contra la web real el 2026-12-30, Madrid→Sevilla).
+
+Las APIs JSON de su web de venta (ventas.ouigo.com), sin navegador ni medidas anti-bot:
+
+- Cobertura «network»: `GET /api/Data/GetStations`, cada estación con sus conexiones.
+- Precios: `POST /api/Calendar/prices`, el más barato de cada día de casi un año en una petición, para todos los
+  viajeros. Sin horas.
+
+El calendario pide el token anónimo que saca la propia web con las credenciales de su cliente, las mismas para
+cualquier visitante: el script las lee del JavaScript de la web (`VITE__API_USERNAME`…), así que aguanta sus cambios.
+
+Sus códigos son `71` + el de Renfe (7160000 = Madrid-Puerta de Atocha). «MT1» (todo Madrid) no se usa.
+"""
+import threading
+import time
+
+SITE = "https://ventas.ouigo.com"
+API = "https://mdw01.api-es.ouigo.com/api"
+
+_lock = threading.Lock()
+_cache = {}
+
+
+def cached(name, max_age, load):
+    with _lock:
+        hit = _cache.get(name)
+        if hit and time.monotonic() - hit[0] < max_age:
+            return hit[1]
+    value = load()
+    with _lock:
+        _cache[name] = (time.monotonic(), value)
+    return value
+
+
+def credentials(api):
+    """Usuario y clave del cliente web, de su JavaScript."""
+    def load():
+        page = api.request("GET", SITE + "/es-ES")
+        script = re.search(r'src="(/assets/index-[^"]+\.js)"', page.text if page is not None else "")
+        code = api.request("GET", SITE + script[1], timeout=60) if script else None
+        found = dict(re.findall(r'VITE__(API_USERNAME|API_PASSWORD):"([^"]+)"', code.text if code is not None else ""))
+        if len(found) < 2:
+            raise ProviderError("Ouigo: no encuentro la configuración de su web (¿ha cambiado?)")
+        return {"username": found["API_USERNAME"], "password": found["API_PASSWORD"]}
+    return cached("credentials", 24 * 3600, load)
+
+
+def token(api):
+    def load():
+        data = api.post_json(API + "/Token/login", credentials(api))
+        if not isinstance(data, dict) or not data.get("token"):
+            raise ProviderError("Ouigo: no da token (¿ha cambiado su web?)")
+        return data["token"]
+    return cached("token", 15 * 60, load)
+
+
+def network(api, origin):
+    def load():
+        data = api.get_json(API + "/Data/GetStations")
+        if not isinstance(data, list):
+            raise ProviderError("Ouigo: la lista de estaciones tiene un formato inesperado (¿ha cambiado?)")
+        return {s["_u_i_c_station_code"]: s.get("connected_stations") or [] for s in data}
+    found = cached("stations", 3600, load).get("71" + origin, [])
+    return [c[2:] for c in found if re.fullmatch(r"71\d{5}", c)]
+
+
+def travelers(passengers):
+    """Los viajeros con sus tipos: general (desde 14 años), niño (4 a 13) y bebé (menos de 4)."""
+    ages = [t.age for t in passengers.travelers] if passengers else [None]
+    kinds = ["A" if a is None or a >= 14 else "C" if a >= 4 else "B" for a in ages]
+    return [{"type": k, "disability_type": "NH", "discount_cards": []} for k in kinds]
+
+
+def fetch_route(api, origin, destination, start, max_months, passengers=None):
+    end = add_months(start, max_months) - timedelta(days=1)
+    data = api.post_json(API + "/Calendar/prices", {
+        "direction": "outbound", "origin": "71" + origin, "destination": "71" + destination,
+        "begin": start.isoformat(), "end": end.isoformat(), "passengers": travelers(passengers),
+    }, headers={"Authorization": "Bearer " + token(api)}, timeout=60)
+    if data is None:
+        return {}
+    if not isinstance(data, list):
+        raise ProviderError("Ouigo: el calendario tiene un formato inesperado (¿ha cambiado?)")
+    return {date.fromisoformat(d["date"][:10]): float(d["price"]) for d in data if d.get("price")}
+%%fw%% {"key": "flixbus", "kind": "bus", "label": "FlixBus", "color": "#73d700", "coverage": "network", "max_routes": null, "health_origin": "B13508", "health_destination": "B13938", "link_template": "https://www.flixbus.es/", "notes": "Buses por España y Europa, con horas y transbordos. Verificado contra la web real el 2026-12-30. Una petición por día: consulta los primeros 60 días de la ventana del viaje.", "min_interval": 0.7, "stealth": 0}
+"""FlixBus (verificado contra la web real el 2026-12-30, Madrid→Barcelona y Madrid→Lisboa).
+
+Con las APIs JSON públicas de su buscador, sin navegador ni medidas anti-bot:
+
+- Ciudades: `GET /cms/cities` (su número y su identificador). Nuestro código es `B` + el número.
+- Cobertura «network»: `GET /cms/cities/{id}/reachable`, las ciudades a las que se llega (también con transbordo).
+- Precios: `GET /search/service/v4/search`, los viajes de **un día** por petición, con sus horas y sus tramos. Trae
+  también los de otras compañías que vende.
+
+Como es una petición por día, solo consulta los primeros MAX_DAYS días de la ventana de fechas del viaje: cuanto más
+la acotes, mejor.
+"""
+import threading
+import time
+
+API = "https://global.api.flixbus.com"
+#: Días que se consultan como mucho en cada ronda.
+MAX_DAYS = 60
+
+_lock = threading.Lock()
+_cache = {}
+
+
+def cities(api):
+    """{número: identificador} de todas las ciudades (se guarda un día)."""
+    with _lock:
+        hit = _cache.get("cities")
+    if hit and time.monotonic() - hit[0] < 24 * 3600:
+        return hit[1]
+    out, offset = {}, 0
+    while True:
+        data = api.get_json(API + "/cms/cities", language="es", limit=1000, offset=offset)
+        page = (data or {}).get("result")
+        if not isinstance(page, list):
+            raise ProviderError("FlixBus: la lista de ciudades tiene un formato inesperado (¿ha cambiado?)")
+        out.update({c["id"]: c["uuid"] for c in page if c.get("uuid")})
+        offset += 1000
+        if len(page) < 1000 or offset > 20000:
+            break
+    with _lock:
+        _cache["cities"] = (time.monotonic(), out)
+    return out
+
+
+def city(api, code):
+    return cities(api).get(int(code[1:])) if re.fullmatch(r"B\d+", code) else None
+
+
+def network(api, origin):
+    uuid = city(api, origin)
+    if not uuid:
+        return []
+    data = api.get_json(f"{API}/cms/cities/{uuid}/reachable", language="es", limit=3000)
+    return [f"B{c['id']:04d}" for c in (data or {}).get("result") or [] if c.get("id")]
+
+
+def products(passengers):
+    """Todos con billete de adulto (si hay descuento para niños, no se aplica)."""
+    return json.dumps({"adult": passengers.size if passengers else 1})
+
+
+def fetch_route(api, origin, destination, start, max_months, max_stops=None, passengers=None, window=None):
+    a, b = city(api, origin), city(api, destination)
+    if not a or not b:
+        return {}
+    since, until = window or (None, None)
+    lo = max(start, since) if since else start
+    hi = min(add_months(start, max_months) - timedelta(days=1), until or date.max, lo + timedelta(days=MAX_DAYS - 1))
+    out = {}
+    while lo <= hi:
+        data = api.get_json(API + "/search/service/v4/search", from_city_id=a, to_city_id=b,
+                            departure_date=lo.strftime("%d.%m.%Y"), products=products(passengers), currency="EUR",
+                            locale="es", search_by="cities", include_after_midnight_rides=0)
+        for trip in (data or {}).get("trips") or []:
+            for ride in (trip.get("results") or {}).values():
+                price = (ride.get("price") or {}).get("total")
+                changes = max(0, len(ride.get("legs") or [1]) - 1)
+                leaves, arrives = ride["departure"]["date"][:16], ride["arrival"]["date"][:16]
+                if ride.get("status") != "available" or not price or leaves[:10] != lo.isoformat():
+                    continue
+                if max_stops is not None and changes > max_stops:
+                    continue
+                if lo not in out or price < out[lo].price:
+                    out[lo] = DayPrice(lo, float(price), stops=changes, departure=leaves, arrival=arrives)
+        lo += timedelta(days=1)
+    return out

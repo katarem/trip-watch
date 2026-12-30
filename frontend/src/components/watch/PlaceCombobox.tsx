@@ -5,6 +5,7 @@ import type { KindKey, Place } from '@/api/types'
 import { Badge } from '@/components/ui/card'
 import { Spinner } from '@/components/ui/feedback'
 import { cn } from '@/lib/cn'
+import { useKind } from '@/lib/kinds'
 
 const KIND_ICON = { airport: Plane, station: TrainFront, port: Ship, stop: Bus, city: Building2, country: Globe2, group: MapPin }
 /** Lugares de cada transporte: no se marcan con su tipo en la lista (es lo esperado). */
@@ -41,6 +42,7 @@ export function PlaceCombobox({ label, place, code, onChange, placeholder, kind 
   hint?: string
 }) {
   const id = useId()
+  const nodeLabel = useKind(kind).node_label
   const listId = `${id}-lista`
   const hintId = `${id}-ayuda`
   const [text, setText] = useState(place?.label ?? code)
@@ -148,7 +150,7 @@ export function PlaceCombobox({ label, place, code, onChange, placeholder, kind 
         )}
       </div>
       <p id={hintId} className="text-xs text-muted">
-        {place ? `${place.kind_label}: ${place.detail}` : hint ?? 'Aeropuerto, ciudad, país o grupo (p. ej. Sevilla, TCI, Canarias).'}
+        {place ? `${place.kind_label}: ${place.detail}` : hint ?? `Una ciudad, ${nodeLabel}, país o grupo${kind === 'flight' ? ' (p. ej. Sevilla, TCI, Canarias)' : ''}.`}
       </p>
     </div>
   )

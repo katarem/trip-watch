@@ -1,1 +1,3586 @@
 code,name,city,city_code,country,keywords
+B0088,Berlín,Berlín,,DE,berlin
+B0089,Zúrich,Zúrich,,CH,zuerich
+B0090,Constanza,Constanza,,DE,konstanz
+B0091,Meersburg,Meersburg,,DE,meersburg
+B0092,Friburgo (Brisgovia),Friburgo (Brisgovia),,DE,freiburg
+B0093,Friedrichshafen,Friedrichshafen,,DE,friedrichshafen
+B0094,Múnich,Múnich,,DE,muenchen
+B0095,Titisee-Neustadt,Titisee-Neustadt,,DE,titisee
+B0096,Fráncfort del Meno,Fráncfort del Meno,,DE,frankfurt
+B0097,Darmstadt,Darmstadt,,DE,darmstadt
+B0098,Heidelberg,Heidelberg,,DE,heidelberg
+B0099,Rust (Parque Europa),Rust (Parque Europa),,DE,europa park
+B0100,Lörrach,Lörrach,,DE,loerrach
+B0101,Stuttgart,Stuttgart,,DE,stuttgart
+B0103,Mannheim,Mannheim,,DE,mannheim
+B0104,Núremberg,Núremberg,,DE,nuernberg
+B0105,Kehl,Kehl,,DE,kehl
+B0106,Estrasburgo,Estrasburgo,,FR,strasbourg
+B0107,Colonia,Colonia,,DE,cologne
+B0108,Düsseldorf,Düsseldorf,,DE,duesseldorf
+B0109,Karlsruhe,Karlsruhe,,DE,karlsruhe
+B0110,Heilbronn,Heilbronn,,DE,heilbronn neckarsulm
+B0111,Würzburg,Würzburg,,DE,wuerzburg
+B0112,Zella-Mehlis (Suhl/Oberhof),Zella-Mehlis (Suhl/Oberhof),,DE,zella mehlis suhl oberhof
+B0113,Leipzig,Leipzig,,DE,leipzig
+B0116,Alsfeld,Alsfeld,,DE,alsfeld
+B0118,Hamburgo,Hamburgo,,DE,hamburg
+B0120,Aeropuerto de Fráncfort (FRA),Aeropuerto de Fráncfort (FRA),,DE,frankfurt airport
+B0123,Brunswick,Brunswick,,DE,braunschweig
+B0124,Bayreuth,Bayreuth,,DE,bayreuth
+B0125,Münchberg,Münchberg,,DE,muenchberg
+B0128,Göttingen,Göttingen,,DE,goettingen
+B0129,Hildesheim,Hildesheim,,DE,hildesheim
+B0131,Dortmund,Dortmund,,DE,dortmund
+B0132,Bochum,Bochum,,DE,bochum
+B0134,Essen,Essen,,DE,essen
+B0135,Coblenza,Coblenza,,DE,koblenz
+B0137,Augsburgo,Augsburgo,,DE,augsburg
+B0138,Bünde,Bünde,,DE,buende
+B0139,Rostock,Rostock,,DE,rostock
+B0140,Warnemünde,Warnemünde,,DE,warnemuende
+B0142,Lindau,Lindau,,DE,lindau
+B0146,Hannover,Hannover,,DE,hannover
+B0149,Bamberg,Bamberg,,DE,bamberg
+B0150,Erlangen,Erlangen,,DE,erlangen
+B0151,Magdeburgo,Magdeburgo,,DE,magdeburg
+B0152,"Halle (Saale), Saale","Halle (Saale), Saale",,DE,halle saale
+B0158,Reutlingen,Reutlingen,,DE,reutlingen
+B0159,Tübingen,Tübingen,,DE,tuebingen
+B0168,Oldenburg,Oldenburg,,DE,oldenburg
+B0169,Bremen,Bremen,,DE,bremen
+B0170,Chemnitz,Chemnitz,,DE,chemnitz
+B0171,Wuppertal,Wuppertal,,DE,wuppertal
+B0172,Luxemburgo,Luxemburgo,,LU,luxembourg
+B0173,Trier,Trier,,DE,trier
+B0174,"Kaiserslautern, Alemania","Kaiserslautern, Alemania",,DE,kaiserslautern
+B0200,Duisburgo,Duisburgo,,DE,duisburg
+B0203,Oberhausen,Oberhausen,,DE,oberhausen
+B0217,Mönchengladbach,Mönchengladbach,,DE,moenchengladbach
+B0243,Aquisgrán,Aquisgrán,,DE,aachen
+B0255,Ansbach,Ansbach,,DE,ansbach
+B0258,Aschaffenburg,Aschaffenburg,,DE,aschaffenburg
+B0279,Bad Oeynhausen,Bad Oeynhausen,,DE,bad oeynhausen
+B0282,Bad Säckingen,Bad Säckingen,,DE,bad sackingen
+B0286,Bad Segeberg,Bad Segeberg,,DE,bad segeberg
+B0288,Bad Vilbel,Bad Vilbel,,DE,bad vilbel
+B0291,Baden-Baden,Baden-Baden,,DE,baden baden
+B0292,Füssen,Füssen,,DE,fuessen
+B0302,Bielefeld,Bielefeld,,DE,bielefeld
+B0307,Bocholt,Bocholt,,DE,bocholt
+B0309,Bonn,Bonn,,DE,bonn
+B0312,Borken,Borken,,DE,borken
+B0339,Cloppenburg,Cloppenburg,,DE,cloppenburg
+B0340,Cottbus,Cottbus,,DE,cottbus
+B0355,Dresde,Dresde,,DE,dresden
+B0359,Eggenstein-Leopoldshafen,Eggenstein-Leopoldshafen,,DE,eggenstein leopoldshafen
+B0361,Eisenach,Eisenach,,DE,eisenach
+B0362,Friburgo (Suiza),Friburgo (Suiza),,CH,fribourg
+B0363,Emden,Emden,,DE,emden
+B0372,Erfurt,Erfurt,,DE,erfurt
+B0382,Flensburg,Flensburg,,DE,flensburg
+B0387,Freudenstadt,Freudenstadt,,DE,freudenstadt
+B0407,Gießen,Gießen,,DE,giessen
+B0417,Greifswald,Greifswald,,DE,greifswald
+B0429,Gütersloh,Gütersloh,,DE,gutersloh
+B0432,Hagenow,Hagenow,,DE,hagenow
+B0436,Hamm,Hamm,,DE,hamm
+B0437,Hanau,Hanau,,DE,hanau
+B0444,Heidenheim,Heidenheim,,DE,heidenheim
+B0471,Homburg,Homburg,,DE,homburg
+B0479,Ingolstadt,Ingolstadt,,DE,ingolstadt
+B0484,Jena,Jena,,DE,jena
+B0491,Kassel,Kassel,,DE,kassel
+B0495,Kempten,Kempten,,DE,kempten
+B0498,Kiel,Kiel,,DE,kiel
+B0509,Krefeld,Krefeld,,DE,krefeld
+B0522,Landau,Landau,,DE,landau
+B0530,Leer,Leer,,DE,leer
+B0534,Lennestadt,Lennestadt,,DE,lennestadt
+B0536,Leutkirch,Leutkirch,,DE,leutkirch
+B0537,Leverkusen,Leverkusen,,DE,leverkusen
+B0541,Linz,Linz,,AT,linz
+B0547,Lübeck,Lübeck,,DE,luebeck
+B0554,Maguncia,Maguncia,,DE,mainz
+B0557,Marktredwitz,Marktredwitz,,DE,marktredwitz
+B0568,Memmingen,Memmingen,,DE,memmingen
+B0574,Metzingen,Metzingen,,DE,metzingen
+B0585,Aeropuerto de Múnich,Aeropuerto de Múnich,,DE,muenchen flughafen
+B0587,Münster,Münster,,DE,muenster
+B0588,Neckarsulm,Neckarsulm,,DE,neckarsulm
+B0599,Neuenkirchen (Dithmarschen),Neuenkirchen (Dithmarschen),,DE,neuenkirchen dithmarschen
+B0617,Offenburg,Offenburg,,DE,offenburg
+B0618,Öhringen,Öhringen,,DE,ohringen
+B0621,Osnabrück,Osnabrück,,DE,osnabrueck
+B0626,Paderborn,Paderborn,,DE,paderborn
+B0628,Pasau,Pasau,,DE,passau
+B0632,Pforzheim,Pforzheim,,DE,pforzheim
+B0635,Pirmasens,Pirmasens,,DE,pirmasens
+B0641,"Potsdam, Brandeburgo, Alemania","Potsdam, Brandeburgo, Alemania",,DE,potsdam
+B0646,Radolfzell,Radolfzell,,DE,radolfzell
+B0651,Ravensburg,Ravensburg,,DE,ravensburg
+B0653,Regensburg,Regensburg,,DE,regensburg
+B0669,Rosenheim,Rosenheim,,DE,rosenheim
+B0674,Saarbrücken,Saarbrücken,,DE,saarbruecken
+B0676,Salzgitter,Salzgitter,,DE,salzgitter
+B0680,Vianen,Vianen,,NL,vianen
+B0683,Schwabach,Schwabach,,DE,schwabach
+B0689,Schweinfurt,Schweinfurt,,DE,schweinfurt
+B0690,Schwerin,Schwerin,,DE,schwerin
+B0694,Siegen,Siegen,,DE,siegen
+B0723,Tauberbischofsheim,Tauberbischofsheim,,DE,tauberbischofsheim
+B0730,Überlingen,Überlingen,,DE,ueberlingen
+B0733,Ulm,Ulm,,DE,ulm
+B0740,Vechta,Vechta,,DE,vechta
+B0747,Villingen-Schwenningen,Villingen-Schwenningen,,DE,villingen schwenningen
+B0757,Warendorf,Warendorf,,DE,warendorf
+B0763,Weimar,Weimar,,DE,weimar
+B0773,Wertheim,Wertheim,,DE,wertheim
+B0777,Weyhe,Weyhe,,DE,weyhe
+B0779,Wiesbaden,Wiesbaden,,DE,wiesbaden
+B0788,Wittlich,Wittlich,,DE,wittlich
+B0790,Wolfsburgo,Wolfsburgo,,DE,wolfsburg
+B0795,Zweibrücken,Zweibrücken,,DE,zweibruecken
+B0796,Zwickau,Zwickau,,DE,zwickau
+B0811,Oberstdorf,Oberstdorf,,DE,oberstdorf
+B0921,Delmenhorst,Delmenhorst,,DE,delmenhorst
+B0971,Garmisch-Partenkirchen,Garmisch-Partenkirchen,,DE,garmisch partenkirchen
+B0991,Seefeld,Seefeld,,AT,seefeld
+B1001,Innsbruck,Innsbruck,,AT,innsbruck
+B1021,Bregenz,Bregenz,,AT,bregenz
+B1044,Bautzen,Bautzen,,DE,bautzen
+B1064,Malmö,Malmö,,SE,malmoe
+B1084,Gera,Gera,,DE,gera
+B1104,Hof,Hof,,DE,hof
+B1114,Limburg (Lahn),Limburg (Lahn),,DE,limburg lahn
+B1144,Gelsenkirchen,Gelsenkirchen,,DE,gelsenkirchen
+B1194,Milán,Milán,MIL,IT,milan
+B1204,Binz,Binz,,DE,binz
+B1214,Stralsund,Stralsund,,DE,stralsund
+B1224,Bergen auf Rügen,Bergen auf Rügen,,DE,bergen ruegen
+B1244,Baabe,Baabe,,DE,baabe
+B1254,Sellin,Sellin,,DE,sellin
+B1264,Göhren,Göhren,,DE,goehren
+B1314,Arnhem,Arnhem,,NL,arnhem
+B1324,Utrecht,Utrecht,,NL,utrecht
+B1334,Ámsterdam,Ámsterdam,,NL,amsterdam
+B1344,Isselburg,Isselburg,,DE,isselburg
+B1354,Simbach,Simbach,,DE,simbach
+B1374,Praga,Praga,,CZ,prague
+B1394,Viena,Viena,,AT,wien
+B1404,Groninga,Groninga,,NL,groningen
+B1414,Uplengen,Uplengen,,DE,uplengen remels
+B1454,Marburg,Marburg,,DE,marburg
+B1484,Lugano,Lugano,,CH,Lugano
+B1494,Chur,Chur,,CH,chur
+B1504,Basilea,Basilea,,CH,basel weil am rhein
+B1514,Dornbirn,Dornbirn,,AT,dornbirn
+B1524,Bellinzona,Bellinzona,,CH,bellinzona
+B1534,Plauen,Plauen,,DE,plauen
+B1544,Schleiz,Schleiz,,DE,schleiz
+B1554,Salzburgo,Salzburgo,,AT,salzburg
+B1564,Wangen,Wangen,,DE,wangen
+B1574,Himmelkron,Himmelkron,,DE,himmelkron
+B1575,Nagykanizsa,Nagykanizsa,,HU,nagykanizsa
+B1605,Graz,Graz,,AT,graz
+B1615,Merano,Merano,,IT,meran
+B1625,Marling (Marlengo),Marling (Marlengo),,IT,marling
+B1645,Lana,Lana,,IT,lana
+B1675,Bolzano,Bolzano,,IT,bozen
+B1685,Klausen (Chiusa),Klausen (Chiusa),,IT,klausen
+B1705,Sterzing (Vipiteno),Sterzing (Vipiteno),,IT,sterzing
+B1745,Bratislava,Bratislava,,SK,bratislava
+B1765,Breslavia,Breslavia,,PL,wroclaw
+B1775,Bydgoszcz,Bydgoszcz,,PL,bydgoszcz
+B1785,Bruselas,Bruselas,,BE,brussels
+B1795,Budapest,Budapest,,HU,budapest
+B1805,České Budějovice,České Budějovice,,CZ,ceske budejovice
+B1815,Gdańsk,Gdańsk,,PL,gdansk
+B1825,La Haya,La Haya,,NL,den haag
+B1835,Enschede,Enschede,,NL,enschede
+B1845,Florencia,Florencia,,IT,florence
+B1855,Frankfurt Hahn,Frankfurt Hahn,,DE,frankfurt hahn
+B1865,Gedser,Gedser,,DK,gedser
+B1875,"Győr, Hungría","Győr, Hungría",,HU,gyoer
+B1885,Katowice,Katowice,,PL,katowice
+B1895,Klagenfurt,Klagenfurt,,AT,klagenfurt
+B1905,Copenhague,Copenhague,,DK,copenhagen
+B1915,Cracovia,Cracovia,,PL,krakow
+B1925,Liubliana,Liubliana,,SI,ljubljana
+B1935,Lieja,Lieja,,BE,liege
+B1945,Maastricht,Maastricht,,NL,maastricht
+B1955,Maribor,Maribor,,SI,maribor
+B1965,Metz,Metz,,FR,metz
+B1985,Neuss,Neuss,,DE,neuss
+B1995,Opole,Opole,,PL,opole
+B2005,Padua,Padua,,IT,padua
+B2015,París,París,PAR,FR,paris
+B2025,Pilsen,Pilsen,,CZ,pilsen
+B2035,Poznań,Poznań,,PL,poznan
+B2045,Puttgarden,Puttgarden,,DE,puttgarden
+B2055,Recklinghausen,Recklinghausen,,DE,recklinghausen
+B2075,Roma,Roma,ROM,IT,rome
+B2095,Singen,Singen,,DE,singen
+B2105,San Galo,San Galo,,CH,st gallen
+B2115,Sankt Pölten,Sankt Pölten,,AT,st poelten
+B2125,Szczecin,Szczecin,,PL,szczecin
+B2145,Trieste,Trieste,,IT,trieste
+B2155,Venecia,Venecia,,IT,venice
+B2165,Verona,Verona,,IT,verona
+B2185,Wels,Wels,,AT,wels
+B2195,Wismar,Wismar,,DE,wismar
+B2205,Zagreb,Zagreb,,HR,zagreb
+B2215,Lila,Lila,,FR,lille
+B2238,Anklam,Anklam,,DE,anklam
+B2438,Markdorf,Markdorf,,DE,markdorf
+B2448,Engen,Engen,,DE,engen
+B2468,Amberes,Amberes,,BE,antwerpen
+B2548,Rotterdam,Rotterdam,,NL,rotterdam
+B2598,Rødbyhavn,Rødbyhavn,,DK,rodbyhavn
+B2608,Reims,Reims,,FR,reims
+B2618,Turín,Turín,,IT,torino
+B2738,Gante,Gante,,BE,gent
+B2858,Gelnhausen,Gelnhausen,,DE,gelnhausen
+B2918,Brescia,Brescia,,IT,brescia
+B2928,Soltau,Soltau,,DE,soltau
+B2988,Aeropuerto de Viena,Aeropuerto de Viena,,AT,wien flughafen
+B2998,Bolonia,Bolonia,,IT,bologna
+B3008,Rimini,Rimini,,IT,rimini
+B3018,Ancona,Ancona,,IT,ancona
+B3028,Pescara,Pescara,,IT,pescara
+B3038,Foggia,Foggia,,IT,foggia
+B3048,Bari,Bari,,IT,bari
+B3068,Zschopau,Zschopau,,DE,Zschopau
+B3088,Marienberg,Marienberg,,DE,Marienberg
+B3118,Génova,Génova,,IT,genoa
+B3128,Piacenza,Piacenza,,IT,Piacenza
+B3138,Clermont-Ferrand,Clermont-Ferrand,,FR,clermont ferrand
+B3148,Lausana,Lausana,,CH,lausanne
+B3158,Berna,Berna,,CH,bern
+B3238,Bayona,Bayona,,FR,bayonne
+B3258,Béziers,Béziers,,FR,beziers
+B3268,Biarritz,Biarritz,,FR,biarritz
+B3278,Böblingen,Böblingen,,DE,boeblingen
+B3288,Burdeos,Burdeos,,FR,bordeaux
+B3298,Ginebra,Ginebra,,CH,geneve
+B3308,Breda,Breda,,NL,breda
+B3318,Brujas,Brujas,,BE,bruges
+B3338,Chambéry,Chambéry,,FR,chambery
+B3348,Charleroi,Charleroi,,BE,charleroi
+B3358,Colmar,Colmar,,FR,colmar
+B3378,Delft,Delft,,NL,delft
+B3398,Dijon,Dijon,,FR,dijon
+B3408,Görlitz,Görlitz,,DE,goerlitz
+B3478,La Rochelle,La Rochelle,,FR,la rochelle
+B3488,Lovaina,Lovaina,,BE,loewen
+B3498,Lyon,Lyon,,FR,lyon
+B3508,Marsella,Marsella,,FR,marseille
+B3528,Mittenwald,Mittenwald,,DE,mittenwald
+B3538,Mons,Mons,,BE,mons
+B3548,Montpellier,Montpellier,,FR,montpellier
+B3558,Namur,Namur,,BE,namur
+B3568,Nantes,Nantes,,FR,nantes
+B3578,Nimega,Nimega,,NL,nijmegen
+B3608,Pau,Pau,,FR,pau
+B3618,Perpignan,Perpignan,,FR,perpignan
+B3628,Poitiers,Poitiers,,FR,poitiers
+B3638,Rennes,Rennes,,FR,rennes
+B3668,Roermond,Roermond,,NL,roermond
+B3708,Saint-Jean-de-Luz,Saint-Jean-de-Luz,,FR,saint jean de luz
+B3718,Tilburg,Tilburg,,NL,tilburg
+B3728,Toulouse,Toulouse,,FR,toulouse
+B3738,Trento,Trento,,IT,trient
+B3748,Wendlingen,Wendlingen,,DE,wendlingen
+B3768,Winterthur,Winterthur,,CH,winterthur
+B3778,Aichach,Aichach,,DE,aichach
+B3798,Estocolmo,Estocolmo,STO,SE,stockholm
+B3808,Bourges,Bourges,,FR,bourges
+B3838,Nîmes,Nîmes,,FR,nimes
+B3848,Londres,Londres,LON,GB,london
+B3868,Aime,Aime,,FR,aime la plagne
+B3878,Aix-en-Provenza,Aix-en-Provenza,,FR,aix en Provence
+B3888,Albertville,Albertville,,FR,albertville
+B3898,Amiens,Amiens,,FR,amiens
+B3908,Angers,Angers,,FR,angers
+B3918,Angulema,Angulema,,FR,angouleme
+B3928,Annecy,Annecy,,FR,annecy
+B3938,Antibes,Antibes,,FR,antibes
+B3958,Arras,Arras,,FR,arras
+B3978,Auxerre,Auxerre,,FR,auxerre
+B3988,Grenoble,Grenoble,,FR,grenoble
+B3998,Mulhouse,Mulhouse,,FR,mulhouse
+B4008,Carcasona,Carcasona,,FR,carcassonne
+B4018,Aviñón,Aviñón,,FR,avignon
+B4028,Avranches,Avranches,,FR,avranches
+B4058,Belfort,Belfort,,FR,belfort
+B4068,Besanzón,Besanzón,,FR,besancon
+B4088,Bourg-en-Bresse,Bourg-en-Bresse,,FR,bourg en bresse
+B4098,Bourg-Saint-Maurice,Bourg-Saint-Maurice,,FR,bourg saint maurice
+B4118,Brest,Brest,,FR,brest
+B4138,Caen,Caen,,FR,caen
+B4178,Cannes,Cannes,,FR,cannes
+B4188,Châlons-en-Champagne,Châlons-en-Champagne,,FR,chalons en champagne
+B4198,Chalon-sur-Saône,Chalon-sur-Saône,,FR,chalon sur saone
+B4258,Deauville,Deauville,,FR,deauville
+B4268,Dieppe,Dieppe,,FR,dieppe
+B4308,Dunkerque,Dunkerque,,FR,dunkerque
+B4328,Épinal,Épinal,,FR,epinal
+B4338,Étretat,Étretat,,FR,etretat
+B4348,Fécamp,Fécamp,,FR,fecamp
+B4398,Honfleur,Honfleur,,FR,honfleur
+B4428,Laval,Laval,,FR,laval
+B4438,Le Havre,Le Havre,,FR,le havre
+B4448,Le Mans,Le Mans,,FR,le mans
+B4458,Lens,Lens,,FR,lens
+B4468,Limoges,Limoges,,FR,limoges
+B4478,Lorient,Lorient,,FR,Lorient
+B4488,Lourdes,Lourdes,,FR,lourdes
+B4498,Mâcon,Mâcon,,FR,macon
+B4538,El Monte Saint-Michel,El Monte Saint-Michel,,FR,mont saint michel
+B4548,Montargis,Montargis,,FR,montargis
+B4558,Montauban,Montauban,,FR,montauban
+B4568,Montbéliard,Montbéliard,,FR,montbeliard
+B4598,Moulins,Moulins,,FR,moulins
+B4608,Moûtiers,Moûtiers,,FR,moutiers
+B4618,Nancy,Nancy,,FR,nancy
+B4628,Narbona,Narbona,,FR,narbonne
+B4638,Nevers,Nevers,,FR,nevers
+B4658,Noyelles-Godault,Noyelles-Godault,,FR,noyelles godault
+B4668,Orléans,Orléans,,FR,orleans
+B4688,Périgueux,Périgueux,,FR,perigueux
+B4718,Quimper,Quimper,,FR,quimper
+B4738,Ruan,Ruan,,FR,rouen
+B4748,Saint-Malo,Saint-Malo,,FR,saint malo
+B4768,Saint-Brieuc,Saint-Brieuc,,FR,saint brieuc
+B4778,Saint-Dizier,Saint-Dizier,,FR,saint dizier
+B4798,Saintes,Saintes,,FR,saintes
+B4808,Saint-Étienne,Saint-Étienne,,FR,saint etienne
+B4878,Tarbes,Tarbes,,FR,tarbes
+B4888,Thionville,Thionville,,FR,thionville
+B4908,Tolón,Tolón,,FR,toulon
+B4928,Tours,Tours,,FR,tours
+B4938,Troyes,Troyes,,FR,troyes
+B4948,Val d'Isère,Val d'Isère,,FR,val d Isere
+B4958,"Valence, Francia","Valence, Francia",,FR,valence france
+B4968,Valenciennes,Valenciennes,,FR,valenciennes
+B4988,Vannes,Vannes,,FR,Vannes
+B5018,Brive-la-Gaillarde,Brive-la-Gaillarde,,FR,brive la gaillarde
+B5028,Neuenburg del Rin,Neuenburg del Rin,,DE,neuenburg am rhein
+B5038,Den Bosch ('s-Hertogenbosch),Den Bosch ('s-Hertogenbosch),,NL,s hertogenbosch
+B5078,Eindhoven,Eindhoven,,NL,eindhoven
+B5148,Venlo,Venlo,,NL,venlo
+B5178,Barcelona,Barcelona,,ES,barcelona
+B5188,Bilbao,Bilbao,,ES,bilbao
+B5228,Gerona,Gerona,,ES,girona
+B5238,Lloret de Mar,Lloret de Mar,,ES,lloret de mar
+B5258,Salou,Salou,,ES,salou
+B5268,San Sebastián,San Sebastián,,ES,san sebastian
+B5278,Tarragona,Tarragona,,ES,tarragona
+B5318,Kolding,Kolding,,DK,kolding
+B5328,Vejle,Vejle,,DK,vejle
+B5338,Aarhus,Aarhus,,DK,aarhus
+B5348,Sofía,Sofía,,BG,sofia
+B5358,Karlovy Vary,Karlovy Vary,,CZ,karlovy vary
+B5368,Cheb,Cheb,,CZ,cheb
+B5398,Bischofsgrün,Bischofsgrün,,DE,bischofsgruen
+B5408,Nápoles,Nápoles,,IT,naples
+B5418,Ferrara,Ferrara,,IT,ferrara
+B5428,Novara,Novara,,IT,novara
+B5438,Bérgamo,Bérgamo,,IT,bergamo
+B5448,Reggio Emilia,Reggio Emilia,,IT,reggio emilia
+B5458,Grosseto,Grosseto,,IT,grosseto
+B5468,Livorno,Livorno,,IT,livorno
+B5478,Pisa,Pisa,,IT,pisa
+B5488,Brindisi,Brindisi,,IT,brindisi
+B5498,Lecce,Lecce,,IT,lecce
+B5508,Módena,Módena,,IT,modena
+B5528,Westendorf,Westendorf,,AT,westendorf
+B5538,Brixen im Thale,Brixen im Thale,,AT,brixen im thale
+B5558,Kitzbühel,Kitzbühel,,AT,kitzbuehel
+B5638,St. Anton,St. Anton,,AT,st anton
+B5738,Zell am See,Zell am See,,AT,zell am see
+B5848,Forbach,Forbach,,FR,forbach
+B5868,Alessandria,Alessandria,,IT,alessandria
+B5898,Terneuzen,Terneuzen,,NL,terneuzen
+B5928,Pardubice,Pardubice,,CZ,pardubice
+B5948,Olomouc,Olomouc,,CZ,olomouc
+B6038,Ostrava,Ostrava,,CZ,ostrau
+B6118,Žilina,Žilina,,SK,zilina
+B6138,Ružomberok,Ružomberok,,SK,ruzomberok
+B6148,Liptovský Mikuláš,Liptovský Mikuláš,,SK,liptovsky mikulas
+B6168,Poprad,Poprad,,SK,poprad
+B6178,Spišská Nová Ves,Spišská Nová Ves,,SK,spisska nova ves
+B6188,Prešov,Prešov,,SK,presov
+B6208,Košice,Košice,,SK,kosice
+B6248,Jihlava,Jihlava,,CZ,Jihlava
+B6258,Znojmo,Znojmo,,CZ,Znojmo
+B6288,Parma,Parma,,IT,parma
+B6298,Siena,Siena,,IT,siena
+B6318,Arad,Arad,,RO,arad
+B6328,Banja Luka,Banja Luka,,BA,banja luka
+B6338,Biograd,Biograd,,HR,biograd
+B6348,Gradiška,Gradiška,,BA,gradiska
+B6358,Brașov,Brașov,,RO,brasov
+B6378,Bucarest,Bucarest,BUH,RO,bucharest
+B6388,Crikvenica,Crikvenica,,HR,crikvenica
+B6398,Deva,Deva,,RO,deva
+B6408,Făgăraş,Făgăraş,,RO,fagaras
+B6418,Karlovac,Karlovac,,HR,karlovac
+B6428,Laktaši,Laktaši,,BA,laktasi
+B6438,Lugoj,Lugoj,,RO,lugoj
+B6458,Opatija,Opatija,,HR,opatija
+B6468,Ploieşti,Ploieşti,,RO,ploiesti
+B6478,Rijeka,Rijeka,,HR,rijeka
+B6488,Sebeș,Sebeș,,RO,sebes
+B6498,Šibenik,Šibenik,,HR,sibenik
+B6508,Sibiu,Sibiu,,RO,sibiu
+B6518,Timișoara,Timișoara,,RO,timisoara
+B6528,Trogir,Trogir,,HR,trogir
+B6538,Zadar,Zadar,,HR,zadar
+B6548,Wiener Neustadt,Wiener Neustadt,,AT,wiener neustadt
+B6558,Split,Split,,HR,split
+B6588,Tignes,Tignes,,FR,tignes
+B6608,Niza,Niza,,FR,nice
+B6638,Gotemburgo,Gotemburgo,,SE,goeteborg
+B6648,Borås,Borås,,SE,boras
+B6668,Halmstad,Halmstad,,SE,halmstad
+B6678,Helsingborg,Helsingborg,,SE,helsingborg
+B6688,Jönköping,Jönköping,,SE,joenkoeping
+B6698,Karlstad,Karlstad,,SE,karlstad
+B6708,Linköping,Linköping,,SE,linkoping
+B6718,Lund,Lund,,SE,lund
+B6728,Norrköping,Norrköping,,SE,norrkoeping
+B6738,Örebro,Örebro,,SE,oerebro
+B6748,Södertälje,Södertälje,,SE,soedertaelje
+B6768,Uppsala,Uppsala,,SE,uppsala
+B6778,Västerås,Västerås,,SE,vaesteras
+B6788,Växjö,Växjö,,SE,Vaexjoe
+B6818,Kalmar,Kalmar,,SE,kalmar
+B6858,Kungälv,Kungälv,,SE,kungaelv
+B6878,Nyköping,Nyköping,,SE,nykoeping
+B6898,Uddevalla,Uddevalla,,SE,uddevalla
+B6918,Västervik,Västervik,,SE,vaestervik
+B6978,Ljungby,Ljungby,,SE,ljungby
+B7028,Värnamo,Värnamo,,SE,vaernamo
+B7048,Horsens,Horsens,,DK,horsens
+B7068,Randers,Randers,,DK,randers
+B7078,Aalborg,Aalborg,,DK,aalborg
+B7138,Odense,Odense,,DK,odense
+B7188,Herning,Herning,,DK,herning
+B7228,Viborg,Viborg,,DK,viborg
+B7238,Oslo,Oslo,,NO,oslo
+B7248,Sarpsborg,Sarpsborg,,NO,sarpsborg
+B7268,Moss,Moss,,NO,moss
+B7298,Drammen Bangeløkka,Drammen Bangeløkka,,NO,drammen bangelokka
+B7318,Arendal (terminal de autobuses Harebakken),Arendal (terminal de autobuses Harebakken),,NO,arendal harebakken bussterminal
+B7338,Grimstad (Øygårdsdalen),Grimstad (Øygårdsdalen),,NO,grimstad oygardsdalen
+B7388,Kristiansand,Kristiansand,,NO,kristiansand
+B7398,Larvik (Farriseidet),Larvik (Farriseidet),,NO,larvik farriseidet
+B7438,Mandal (Marnarkrysset),Mandal (Marnarkrysset),,NO,mandal marnarkrysset
+B7458,Intercambio de Skjelsvik (Porsgrunn),Intercambio de Skjelsvik (Porsgrunn),,NO,skjelsvik knutepunkt porsgrunn
+B7468,Stavanger,Stavanger,,NO,stavanger
+B7478,Tønsberg Sem E18 (aparcamiento de transporte público de Aulerød),Tønsberg Sem E18 (aparcamiento de transporte público de Aulerød),,NO,tnsberg sem e18 aulerd commuter parking
+B7488,Haderslev,Haderslev,,DK,haderslev
+B7528,Balingen,Balingen,,DE,balingen
+B7568,Varsovia,Varsovia,,PL,warsaw
+B7578,Gdynia,Gdynia,,PL,gdynia
+B7588,Lodz,Lodz,,PL,lodz
+B7598,Toruń,Toruń,,PL,torun
+B7608,Gliwice,Gliwice,,PL,gliwice
+B7618,Zielona Góra,Zielona Góra,,PL,zielona gora
+B7628,Koszalin,Koszalin,,PL,koszalin
+B7648,Legnica,Legnica,,PL,legnica
+B7658,Słupsk,Słupsk,,PL,slupsk
+B7668,Wejherowo,Wejherowo,,PL,wejherowo
+B7678,Krosno Odrzańskie,Krosno Odrzańskie,,PL,krosno odrzanskie
+B7698,Kolobrzeg,Kolobrzeg,,PL,kolobrzeg
+B7748,Słubice,Słubice,,PL,slubice
+B7768,Sopot,Sopot,,PL,sopot
+B7788,Rávena,Rávena,,IT,ravenna
+B7798,Pasewalk,Pasewalk,,DE,pasewalk
+B7818,Tábor,Tábor,,CZ,tabor
+B7838,Český Krumlov,Český Krumlov,,CZ,cesky krumlov
+B7848,Prato,Prato,,IT,prato
+B7858,Vicenza,Vicenza,,IT,vicenza
+B7878,Concarneau,Concarneau,,FR,concarneau
+B7888,Saumur,Saumur,,FR,saumur
+B7918,Pinggau,Pinggau,,AT,pinggau
+B7928,Roanne,Roanne,,FR,roanne
+B7938,Sattledt,Sattledt,,AT,sattledt
+B7948,La Spezia,La Spezia,,IT,la spezia
+B7958,Massa,Massa,,IT,massa
+B7968,Viareggio,Viareggio,,IT,viareggio
+B7978,Lucca,Lucca,,IT,lucca
+B8098,Caserta,Caserta,,IT,caserta
+B8108,Salerno,Salerno,,IT,salerno
+B8118,Drachten,Drachten,,NL,drachten
+B8148,Aeropuerto de Basilea EuroAirport,Aeropuerto de Basilea EuroAirport,,FR,basel euroairport
+B8288,Feldkirch,Feldkirch,,AT,Feldkirch
+B8298,Mendig,Mendig,,DE,mendig
+B8308,Villach,Villach,,AT,Villach
+B8318,Fürth,Fürth,,DE,fuerth
+B8388,Bludenz,Bludenz,,AT,Bludenz
+B8398,Neustadt (Weinstraße),Neustadt (Weinstraße),,DE,neustadt an der weinstrasse
+B8408,Wetzlar,Wetzlar,,DE,wetzlar
+B8468,Dessau,Dessau,,DE,dessau
+B8478,Zittau,Zittau,,DE,zittau
+B8488,Olpe,Olpe,,DE,olpe
+B8498,Fráncfort del Óder,Fráncfort del Óder,,DE,frankfurt oder
+B8518,Dordrecht,Dordrecht,,NL,dordrecht
+B8528,"Agen, Luisiana","Agen, Luisiana",,FR,agen
+B8578,Manfredonia,Manfredonia,,IT,Manfredonia
+B8588,Forlì,Forlì,,IT,forli
+B8598,Niort,Niort,,FR,niort
+B8608,Bastogne,Bastogne,,BE,bastogne
+B8618,Liezen,Liezen,,AT,liezen
+B8648,Barletta,Barletta,,IT,barletta
+B8658,San Severo,San Severo,,IT,san severo
+B8698,Uzhhorod,Uzhhorod,,UA,uzhhorod
+B8708,Mukachevo,Mukachevo,,UA,mukachevo
+B8718,Zlín,Zlín,,CZ,Zlin
+B8728,Rzeszów,Rzeszów,,PL,rzeszow
+B8738,Zakopane,Zakopane,,PL,zakopane
+B8748,San Benedetto del Tronto,San Benedetto del Tronto,,IT,san benedetto del tronto
+B8758,Civitanova Marche,Civitanova Marche,,IT,civitanova marche
+B8768,Cesena,Cesena,,IT,cesena
+B8798,Potenza,Potenza,,IT,potenza
+B8808,Matera,Matera,,IT,matera
+B8818,Perugia,Perugia,,IT,perugia
+B8828,L'Aquila,L'Aquila,,IT,laquila
+B8838,Teramo,Teramo,,IT,teramo
+B8848,Pesaro,Pesaro,,IT,pesaro
+B8878,Županja,Županja,,HR,Županja
+B8888,Bled,Bled,,SI,bled
+B8898,Vinkovci,Vinkovci,,HR,vinkovci
+B8918,Vodice,Vodice,,HR,vodice
+B8938,Umag,Umag,,HR,umag
+B8958,Slavonski Brod,Slavonski Brod,,HR,slavonski brod
+B8968,Koper,Koper,,SI,koper
+B8978,Rovinj,Rovinj,,HR,rovinj
+B8988,Pula,Pula,,HR,pula
+B8998,Kutina,Kutina,,HR,kutina
+B9018,Portorož,Portorož,,SI,portoroz
+B9038,Poreč,Poreč,,HR,porec
+B9048,Pirovac,Pirovac,,HR,pirovac
+B9058,Nova Gradiška,Nova Gradiška,,HR,nova gradiska
+B9068,Imotski,Imotski,,HR,imotski
+B9088,Knin,Knin,,HR,knin
+B9098,Korenica,Korenica,,HR,korenica
+B9108,Makarska,Makarska,,HR,makarska
+B9118,Sinj,Sinj,,HR,sinj
+B9128,Slunj,Slunj,,HR,slunj
+B9138,Trilj,Trilj,,HR,trilj
+B9148,Udbina,Udbina,,HR,udbina
+B9158,Čitluk,Čitluk,,BA,citluk
+B9168,Grude,Grude,,BA,grude
+B9178,Ljubuški,Ljubuški,,BA,ljubuski
+B9188,Međugorje,Međugorje,,BA,medugorje
+B9198,Posušje,Posušje,,BA,posusje
+B9208,Široki Brijeg,Široki Brijeg,,BA,siroki brijeg
+B9218,Tomislavgrad,Tomislavgrad,,BA,tomislavgrad
+B9228,Mostar,Mostar,,BA,mostar
+B9238,Čapljina,Čapljina,,BA,capljina
+B9248,Plailly (Parque Astérix),Plailly (Parque Astérix),,FR,plailly parc asterix
+B9258,Liberec,Liberec,,CZ,liberec
+B9268,Udine,Udine,,IT,udine
+B9278,Serravalle Scrivia (Outlet),Serravalle Scrivia (Outlet),,IT,serravalle scrivia
+B9298,Arezzo,Arezzo,,IT,arezzo
+B9308,Polignano a Mare,Polignano a Mare,,IT,polignano
+B9318,Monopoli,Monopoli,,IT,monopoli
+B9338,Taranto,Taranto,,IT,taranto
+B9348,Altamura,Altamura,,IT,altamura
+B9358,Andria,Andria,,IT,andria
+B9398,Palermo,Palermo,,IT,palermo
+B9458,Peschiera del Garda,Peschiera del Garda,,IT,peschiera garda gardasee
+B9478,Pompeya,Pompeya,,IT,pompei
+B9488,Porto d'Ascoli,Porto d'Ascoli,,IT,porto dascoli
+B9498,Savona,Savona,,IT,savona
+B9508,Courmayeur,Courmayeur,,IT,courmayeur
+B9518,Aosta,Aosta,,IT,aosta
+B9528,Mantova,Mantova,,IT,mantova
+B9538,Dole,Dole,,FR,dole
+B9578,Montélimar,Montélimar,,FR,montelimar
+B9588,Verrès,Verrès,,IT,verres
+B9598,Terni,Terni,,IT,terni
+B9638,Brno,Brno,,CZ,brno
+B9648,Foligno,Foligno,,IT,foligno
+B9678,Frosinone,Frosinone,,IT,frosinone
+B9698,Dubrovnik,Dubrovnik,,HR,dubrovnik
+B9708,Gospić,Gospić,,HR,gospic
+B9728,Metković,Metković,,HR,metkovic
+B9738,Pakoštane,Pakoštane,,HR,pakostane
+B9778,Polača,Polača,,HR,polaca
+B9788,Stankovci,Stankovci,,HR,stankovci
+B9798,Częstochowa,Częstochowa,,PL,czestochowa
+B9808,Lviv,Lviv,,UA,lviv
+B9818,Parndorf Designer Outlet,Parndorf Designer Outlet,,AT,parndorf designer outlet
+B9828,Bosiljevo,Bosiljevo,,HR,bosiljevo
+B9838,Posedarje,Posedarje,,HR,posedarje
+B9848,Poličnik,Poličnik,,HR,policnik
+B9858,Bibinje,Bibinje,,HR,bibinje
+B9868,Sukošan,Sukošan,,HR,sukosan
+B9888,Sveti Filip i Jakov,Sveti Filip i Jakov,,HR,sveti filip i jakov
+B9998,Bršadin,Bršadin,,HR,brsadin
+B10008,Gradište,Gradište,,HR,gradiste
+B10018,Tribunj,Tribunj,,HR,tribunj
+B10048,Novska,Novska,,HR,novska
+B10058,Nuštar,Nuštar,,HR,nustar
+B10068,Tisno,Tisno,,HR,tisno
+B10078,Gornja Vrba,Gornja Vrba,,HR,gornja vrba
+B10088,Opuzen,Opuzen,,HR,opuzen
+B10098,Klek,Klek,,HR,klek
+B10108,Spoleto,Spoleto,,IT,spoleto
+B10118,Rochefort,Rochefort,,FR,rochefort
+B10128,Vukovar,Vukovar,,HR,vukovar
+B10138,Osijek,Osijek,,HR,osijek
+B10148,Valpovo,Valpovo,,HR,valpovo
+B10158,Donji Miholjac,Donji Miholjac,,HR,donji miholjac
+B10168,Slatina,Slatina,,HR,slatina hr
+B10178,Virovitica,Virovitica,,HR,virovitica
+B10188,Pitomača,Pitomača,,HR,pitomaca
+B10198,Đurđevac,Đurđevac,,HR,durdevac
+B10208,Koprivnica,Koprivnica,,HR,koprivnica
+B10218,Varaždin,Varaždin,,HR,varazdin
+B10228,Ptuj,Ptuj,,SI,ptuj
+B10238,Rogoznica,Rogoznica,,HR,rogoznica
+B10248,Primošten,Primošten,,HR,Primosten
+B10258,Lagos de Plitvice (Plitvička Jezera),Lagos de Plitvice (Plitvička Jezera),,HR,plitvicka jezera
+B10268,Skradinsko Polje,Skradinsko Polje,,HR,skradinsko polje
+B10278,Dugopolje,Dugopolje,,HR,dugopolje
+B10288,Skradin,Skradin,,HR,skradin
+B10298,Krnjak,Krnjak,,HR,krnjak
+B10318,Rakovica,Rakovica,,HR,rakovica
+B10358,Aprilia,Aprilia,,IT,aprilia
+B10367,Asís,Asís,,IT,assisi
+B10377,Hasselt,Hasselt,,BE,hasselt
+B10397,Arlon,Arlon,,BE,arlon
+B10398,"Pistoia, Italia","Pistoia, Italia",,IT,pistoia
+B10408,Avellino,Avellino,,IT,avellino
+B10418,Benevento,Benevento,,IT,benevento
+B10428,Leeuwarden,Leeuwarden,,NL,leeuwarden
+B10458,Dover,Dover,,GB,dover
+B10478,Treviso,Treviso,,IT,treviso
+B10488,Longarone,Longarone,,IT,longarone
+B10498,Tai di Cadore,Tai di Cadore,,IT,tai cadore
+B10508,Borca di Cadore,Borca di Cadore,,IT,borca
+B10518,San Vito di Cadore,San Vito di Cadore,,IT,san vito
+B10528,Cortina d'Ampezzo,Cortina d'Ampezzo,,IT,cortina
+B10538,Melfi,Melfi,,IT,melfi
+B10568,Grottaminarda,Grottaminarda,,IT,grottaminarda
+B10578,Poggibonsi,Poggibonsi,,IT,poggibonsi
+B10588,Orvieto,Orvieto,,IT,orvieto
+B10608,Millau,Millau,,FR,millau
+B10658,Čakovec,Čakovec,,HR,cakovec
+B10668,Telese,Telese,,IT,telese
+B10678,Lavello,Lavello,,IT,lavello
+B10688,Gravina en Apulia,Gravina en Apulia,,IT,gravina
+B10718,Alpe d'Huez,Alpe d'Huez,,FR,huez
+B10738,Orte,Orte,,IT,orte
+B10757,Lunel,Lunel,,FR,lunel
+B10758,Cassino,Cassino,,IT,cassino
+B10778,Aeropuerto de Milán Malpensa (MXP),Aeropuerto de Milán Malpensa (MXP),,IT,milan malpensa airport
+B10798,Chieti,Chieti,,IT,chieti
+B10848,Freilassing,Freilassing,,DE,freilassing
+B10858,Beelen,Beelen,,DE,beelen
+B10868,Heiligenhafen,Heiligenhafen,,DE,heiligenhafen
+B10878,Achim,Achim,,DE,achim
+B10898,Vasto,Vasto,,IT,vasto
+B10908,Giulianova,Giulianova,,IT,giulianova
+B10918,Nola,Nola,,IT,nola
+B10928,Battipaglia,Battipaglia,,IT,battipaglia
+B10938,Termoli,Termoli,,IT,termoli
+B10948,Agropoli,Agropoli,,IT,agropoli
+B10958,Eboli,Eboli,,IT,eboli
+B10978,Avezzano,Avezzano,,IT,avezzano
+B10998,Bollène,Bollène,,FR,bollène
+B11008,Pont-Saint-Martin,Pont-Saint-Martin,,IT,pont saint martin
+B11018,San Vicente,San Vicente,,IT,st vincent
+B11058,Morgex,Morgex,,IT,Morgex
+B11068,Pré-Saint-Didier,Pré-Saint-Didier,,IT,pre saint didier
+B11088,Châtillon,Châtillon,,IT,chatillon
+B11108,Rovereto,Rovereto,,IT,rovereto
+B11118,Tulle,Tulle,,FR,tulle
+B11128,Ussel,Ussel,,FR,ussel
+B11178,Alba di Canazei,Alba di Canazei,,IT,alba di canazei
+B11198,Campitello,Campitello,,IT,campitello
+B11218,Pera di Fassa,Pera di Fassa,,IT,pera di fassa
+B11268,Moena,Moena,,IT,moena
+B11288,Wolpertshausen,Wolpertshausen,,DE,wolpertshausen
+B11348,Castello di Fiemme,Castello di Fiemme,,IT,castello di fiemme
+B11378,Lucerna,Lucerna,,CH,luzern
+B11548,Montabaur,Montabaur,,DE,montabaur
+B11628,Steingaden,Steingaden,,DE,steingaden
+B11648,Halblech,Halblech,,DE,halblech
+B11668,Schwangau - Castillo de Neuschwanstein,Schwangau - Castillo de Neuschwanstein,,DE,schwangau neuschwanstein
+B11688,Siófok,Siófok,,HU,siofok
+B11718,Jelenia Góra,Jelenia Góra,,PL,jelenia gora
+B11748,"Sangerhausen, Sajonia-Anhalt","Sangerhausen, Sajonia-Anhalt",,DE,sangerhausen
+B11767,Aabenraa,Aabenraa,,DK,aabenraa
+B11777,Middelfart,Middelfart,,DK,middelfart
+B11787,Silkeborg,Silkeborg,,DK,silkeborg
+B11807,Skive,Skive,,DK,skive
+B11827,Årjäng,Årjäng,,SE,arjang
+B11847,Mladá Boleslav,Mladá Boleslav,,CZ,mlad boleslav
+B11858,Gävle,Gävle,,SE,gvle
+B11878,Ås (Korsegården),Ås (Korsegården),,NO,as korsegarden
+B11888,Härnösand,Härnösand,,SE,harnosand
+B11908,Karlskoga,Karlskoga,,SE,karlskoga
+B11918,Knöstad,Knöstad,,SE,knostad
+B11928,Kristinehamn,Kristinehamn,,SE,kristinehamn
+B11938,Nordmaling,Nordmaling,,SE,nordmaling
+B11948,Örnsköldsvik,Örnsköldsvik,,SE,ornskoldsvik
+B11968,Söderhamn,Söderhamn,,SE,soderhamn
+B11988,Sundsvall,Sundsvall,,SE,sundsvall
+B11998,Töcksfors,Töcksfors,,SE,tocksfors
+B12018,Ullånger,Ullånger,,SE,ullanger
+B12028,Umeå,Umeå,,SE,umea
+B12048,Zvolen,Zvolen,,SK,zvolen
+B12058,Banská Bystrica,Banská Bystrica,,SK,bansk bystrica
+B12068,Donovaly,Donovaly,,SK,donovaly
+B12078,Dolný Kubín,Dolný Kubín,,SK,dolny kubin
+B12088,Myślenice,Myślenice,,PL,myslenice
+B12098,Polch,Polch,,DE,polch
+B12118,Alba Iulia,Alba Iulia,,RO,alba iulia
+B12128,Baia Mare,Baia Mare,,RO,baia mare
+B12138,Carei,Carei,,RO,carei
+B12148,Cluj-Napoca,Cluj-Napoca,,RO,cluj napoca
+B12158,Giurgiu,Giurgiu,,RO,giurgiu
+B12168,Huedin,Huedin,,RO,huedin
+B12198,Oradea,Oradea,,RO,oradea
+B12208,Satu Mare,Satu Mare,,RO,satu mare
+B12218,Sighișoara,Sighișoara,,RO,sighisoara
+B12228,Târgu Mureș,Târgu Mureș,,RO,targu mures
+B12238,Turda,Turda,,RO,turda
+B12248,Debrecén,Debrecén,,HU,debrecen
+B12258,Kecskemét,Kecskemét,,HU,kecskemet
+B12268,Miskolc,Miskolc,,HU,miskolc
+B12278,Blagoevgrad,Blagoevgrad,,BG,blagoevgrad
+B12288,Burgas,Burgas,,BG,burgas
+B12298,Pleven,Pleven,,BG,pleven
+B12308,Plovdiv,Plovdiv,,BG,plovdiv
+B12318,Razgrad,Razgrad,,BG,razgrad
+B12328,Ruse,Ruse,,BG,ruse
+B12338,Shumen,Shumen,,BG,shumen
+B12348,Varna,Varna,,BG,varna
+B12358,Szeged,Szeged,,HU,szeged
+B12388,Como,Como,,IT,como
+B12438,Raubling,Raubling,,DE,raubling
+B12468,Bellegarde-sur-Valserine,Bellegarde-sur-Valserine,,FR,bellegarde sur valserine
+B12508,Zgorzelec,Zgorzelec,,PL,zgorzelec
+B12618,Nykøbing Mors,Nykøbing Mors,,DK,nykbing mors
+B12658,Thisted,Thisted,,DK,thisted
+B12698,Fasano,Fasano,,IT,fasano
+B12708,Martina Franca,Martina Franca,,IT,martina franca
+B12718,Ceglie Messapica,Ceglie Messapica,,IT,ceglie messapica
+B12728,Francavilla Fontana,Francavilla Fontana,,IT,francavilla fontana
+B12738,Manduria,Manduria,,IT,manduria
+B12748,Avetrana,Avetrana,,IT,avetrana
+B12758,Nardò,Nardò,,IT,nardo
+B12768,Gallipoli,Gallipoli,,IT,gallipoli
+B12818,Ostuni,Ostuni,,IT,ostuni
+B12838,Imperia,Imperia,,IT,imperia
+B12848,Sanremo,Sanremo,,IT,sanremo
+B12858,Sestri Levante,Sestri Levante,,IT,sestri levante
+B12868,Trenčín,Trenčín,,SK,trenn
+B12878,Považská Bystrica,Považská Bystrica,,SK,povazska bystrica
+B12898,Ascoli Piceno,Ascoli Piceno,,IT,ascoli piceno
+B12918,San Salvo,San Salvo,,IT,san salvo
+B12928,Cremona,Cremona,,IT,cremona
+B12938,Thiers,Thiers,,FR,thiers
+B12948,Maglie,Maglie,,IT,maglie
+B12988,Verdún,Verdún,,FR,verdun
+B13048,Orbetello,Orbetello,,IT,orbetello
+B13078,Civitavecchia,Civitavecchia,,IT,civitavecchia
+B13088,Chamonix-Mont-Blanc,Chamonix-Mont-Blanc,,FR,chamonix mont blanc
+B13128,Sorrento,Sorrento,,IT,sorrento
+B13138,La Roche-sur-Yon,La Roche-sur-Yon,,FR,la roche sur yon
+B13158,Sarajevo,Sarajevo,,BA,sarajevo
+B13168,Derventa,Derventa,,BA,derventa
+B13178,Doboj,Doboj,,BA,doboj
+B13188,Zenica,Zenica,,BA,zenica
+B13198,Kakanj,Kakanj,,BA,kakanj
+B13208,Žepče,Žepče,,BA,zepce
+B13218,Maglaj,Maglaj,,BA,maglaj
+B13228,Brod,Brod,,BA,brod
+B13238,Cabourg,Cabourg,,FR,cabourg
+B13248,Santhià,Santhià,,IT,santhia
+B13268,Trani,Trani,,IT,trani
+B13278,Bisceglie,Bisceglie,,IT,bisceglie
+B13288,Molfetta,Molfetta,,IT,molfetta
+B13328,Alberobello,Alberobello,,IT,alberobello
+B13338,Fossano,Fossano,,IT,fossano
+B13368,Cattolica,Cattolica,,IT,cattolica
+B13378,Sulmona,Sulmona,,IT,sulmona
+B13388,Roccaraso,Roccaraso,,IT,roccaraso
+B13398,Castel di Sangro,Castel di Sangro,,IT,castel di sangro
+B13408,Isernia,Isernia,,IT,isernia
+B13428,Chivasso,Chivasso,,IT,chivasso
+B13438,Lodi,Lodi,,IT,lodi
+B13448,Macerata,Macerata,,IT,macerata
+B13458,Mont-de-Marsan,Mont-de-Marsan,,FR,mont de marsan
+B13478,Cahors,Cahors,,FR,cahors
+B13498,Omiš,Omiš,,HR,omi
+B13508,Madrid,Madrid,,ES,madrid
+B13518,Braganza,Braganza,,PT,braganca
+B13528,Benavente,Benavente,,ES,benavente
+B13538,Burgos,Burgos,,ES,burgos
+B13558,Irun,Irun,,ES,irun
+B13578,A Gudiña,A Gudiña,,ES,a gudia
+B13588,Ourense,Ourense,,ES,ourense
+B13598,Puebla de Sanabria,Puebla de Sanabria,,ES,puebla de sanabria
+B13608,Salamanca,Salamanca,,ES,salamanca
+B13628,Valladolid,Valladolid,,ES,valladolid
+B13638,Verín,Verín,,ES,verin
+B13648,Vitoria-Gasteiz,Vitoria-Gasteiz,,ES,vitoria gasteiz
+B13658,"Xinzo de Limia, Ourense","Xinzo de Limia, Ourense",,ES,xinzo de limia
+B13668,Zamora,Zamora,,ES,zamora
+B13678,Albergaria-a-Velha,Albergaria-a-Velha,,PT,albergaria a velha
+B13688,Amarante,Amarante,,PT,amarante
+B13698,Arcos de Valdevez,Arcos de Valdevez,,PT,arcos de valdevez
+B13708,Aveiro,Aveiro,,PT,aveiro
+B13718,Barcelos,Barcelos,,PT,barcelos
+B13728,Braga,Braga,,PT,braga
+B13738,Caldas da Rainha,Caldas da Rainha,,PT,caldas da rainha
+B13748,Castelo Branco,Castelo Branco,,PT,castelo branco
+B13758,Celorico da Beira,Celorico da Beira,,PT,celorico da beira
+B13768,Chaves,Chaves,,PT,chaves
+B13778,Coímbra,Coímbra,,PT,coimbra
+B13788,Cuneo,Cuneo,,IT,cuneo
+B13798,Covilhã,Covilhã,,PT,covilha
+B13818,Fafe,Fafe,,PT,fafe
+B13828,Fatima,Fatima,,PT,fatima
+B13848,Figueira da Foz,Figueira da Foz,,PT,figueira da foz
+B13868,Fundão,Fundão,,PT,fundo
+B13878,Ginjal,Ginjal,,PT,ginjal
+B13888,Guarda,Guarda,,PT,guarda
+B13898,Guimarães,Guimarães,,PT,guimaraes
+B13918,Leiria,Leiria,,PT,leiria
+B13938,Lisboa,Lisboa,,PT,lisbon
+B13958,Lourosa,Lourosa,,PT,lourosa
+B13968,Macedo de Cavaleiros,Macedo de Cavaleiros,,PT,macedo de cavaleiros
+B13978,Mangualde,Mangualde,,PT,mangualde
+B13998,Mirandela,Mirandela,,PT,mirandela
+B14008,Moita da Serra,Moita da Serra,,PT,moita da serra
+B14028,Mortágua,Mortágua,,PT,mortgua
+B14038,Murça,Murça,,PT,murca
+B14058,Oliveira do Hospital,Oliveira do Hospital,,PT,oliveira do hospital
+B14068,Oporto,Oporto,,PT,porto
+B14088,Palencia,Palencia,,ES,palencia
+B14098,Pedras Salgadas,Pedras Salgadas,,PT,pedras salgadas
+B14108,Penafiel,Penafiel,,PT,penafiel
+B14118,Pombal,Pombal,,PT,pombal
+B14138,Ponte de Lima,Ponte de Lima,,PT,ponte de lima
+B14168,Santarém,Santarém,,PT,santarem
+B14178,"São João da Madeira, Portugal","São João da Madeira, Portugal",,PT,sao joao da madeira
+B14188,Seia,Seia,,PT,seia
+B14208,Tondela,Tondela,,PT,tondela
+B14218,Vagos,Vagos,,PT,vagos
+B14228,Valença do Minho,Valença do Minho,,PT,valenca do minho
+B14238,Viana do Castelo,Viana do Castelo,,PT,viana do castelo
+B14248,Vila Pouca de Aguiar,Vila Pouca de Aguiar,,PT,vila pouca de aguiar
+B14258,Vila Real,Vila Real,,PT,vila real
+B14268,Vilar Formoso,Vilar Formoso,,PT,vilar formoso
+B14278,Viseu,Viseu,,PT,viseu
+B14298,Arpajon,Arpajon,,FR,arpajon
+B14328,Bourgoin-Jallieu,Bourgoin-Jallieu,,FR,bourgoin jallieu
+B14348,Château-Thierry,Château-Thierry,,FR,chteau thierry
+B14368,Differdange,Differdange,,LU,differdange
+B14378,Esch-sur-Alzette,Esch-sur-Alzette,,LU,esch sur alzette
+B14388,Étampes,Étampes,,FR,tampes
+B14408,Hagondange,Hagondange,,FR,hagondange
+B14488,Orthez,Orthez,,FR,orthez
+B14508,Puget-sur-Argens,Puget-sur-Argens,,FR,puget sur argens
+B14518,Rodange,Rodange,,LU,rodange
+B14568,Versalles,Versalles,,FR,versailles
+B14598,Herceg Novi,Herceg Novi,,ME,herceg novi
+B14608,Tivat,Tivat,,ME,tivat
+B14618,Petrovac,Petrovac,,ME,petrovac
+B14628,Kotor,Kotor,,ME,kotor
+B14638,Manchester,Manchester,,GB,manchester
+B14648,Delnice,Delnice,,HR,delnice
+B14668,Birmingham,Birmingham,,GB,birmingham
+B14678,Coventry,Coventry,,GB,coventry
+B14688,Liverpool,Liverpool,,GB,liverpool
+B14698,Luton,Luton,,GB,luton
+B14718,Milton Keynes,Milton Keynes,,GB,milton keynes
+B14728,Northampton,Northampton,,GB,northampton
+B14738,Wolverhampton,Wolverhampton,,GB,wolverhampton
+B14748,Stoke on Trent,Stoke on Trent,,GB,stoke on trent
+B14758,Agrigento,Agrigento,,IT,agrigento
+B14778,Caltanissetta,Caltanissetta,,IT,caltanissetta
+B14788,Catania,Catania,,IT,catania
+B14798,Catanzaro,Catanzaro,,IT,catanzaro
+B14808,Corigliano,Corigliano,,IT,corigliano
+B14818,Cosenza,Cosenza,,IT,cosenza
+B14828,Lamezia Terme,Lamezia Terme,,IT,lamezia terme
+B14838,Mesina,Mesina,,IT,messina
+B14848,Rosarno,Rosarno,,IT,rosarno
+B14858,Ribera,Ribera,,IT,ribera
+B14868,Ragusa,Ragusa,,IT,ragusa
+B14878,Sciacca,Sciacca,,IT,sciacca
+B14888,Sibari,Sibari,,IT,sibari
+B14898,Siracusa,Siracusa,,IT,siracusa
+B14908,Vittoria,Vittoria,,IT,vittoria
+B14918,Vibo Valentia,Vibo Valentia,,IT,vibo valentia
+B14948,Todi,Todi,,IT,todi
+B15088,Bielsko-Biała,Bielsko-Biała,,PL,bielsko biala
+B15098,Tarnów,Tarnów,,PL,tarnow
+B15108,Bistrița,Bistrița,,RO,bistria
+B15118,Craiova,Craiova,,RO,craiova
+B15138,Aleșd,Aleșd,,RO,aled
+B15148,Alejandría,Alejandría,,RO,alexandria
+B15158,Bacău,Bacău,,RO,bacu
+B15168,Băile Herculane,Băile Herculane,,RO,bile herculane
+B15178,Balș,Balș,,RO,bal
+B15198,Bârlad,Bârlad,,RO,brlad
+B15208,Botoșani,Botoșani,,RO,botosani
+B15218,Brăila,Brăila,,RO,brila
+B15228,Călărași,Călărași,,RO,clrai
+B15238,Buzău,Buzău,,RO,buzu
+B15258,Câmpulung Moldovenesc,Câmpulung Moldovenesc,,RO,cmpulung moldovenesc
+B15268,Caracal,Caracal,,RO,caracal
+B15278,Caransebeș,Caransebeș,,RO,caransebe
+B15288,Cernavodă,Cernavodă,,RO,cernavod
+B15308,Constanza,Constanza,,RO,constana
+B15318,Dej,Dej,,RO,dej
+B15328,Drobeta-Turnu Severin,Drobeta-Turnu Severin,,RO,drobeta turnu severin
+B15348,Fetești,Fetești,,RO,feteti
+B15358,Focșani,Focșani,,RO,focani
+B15368,Filiași,Filiași,,RO,filiai
+B15398,Galați,Galați,,RO,galai
+B15408,Gura Humorului,Gura Humorului,,RO,gura humorului
+B15438,Iași,Iași,,RO,iasi
+B15488,Onești,Onești,,RO,oneti
+B15498,Orșova,Orșova,,RO,orova
+B15508,Petroșani,Petroșani,,RO,petroani
+B15528,Pitești,Pitești,,RO,piteti
+B15538,Piatra Neamț,Piatra Neamț,,RO,piatra neam
+B15558,Râmnicu Vâlcea,Râmnicu Vâlcea,,RO,rmnicu vlcea
+B15578,Reșița,Reșița,,RO,reia
+B15588,Roma,Roma,,RO,roman
+B15598,Roșiorii de Vede,Roșiorii de Vede,,RO,roiorii de vede
+B15608,Salonta,Salonta,,RO,salonta
+B15618,Sfântu Gheorghe,Sfântu Gheorghe,,RO,sfntu gheorghe
+B15628,Sighetu Marmației,Sighetu Marmației,,RO,sighetu marmaiei
+B15638,Orăștie,Orăștie,,RO,ortie
+B15658,Sinaia,Sinaia,,RO,sinaia
+B15668,Slatina,Slatina,,RO,slatina ro
+B15678,Slobozia,Slobozia,,RO,slobozia
+B15688,Suceava,Suceava,,RO,suceava
+B15728,Târgu Frumos,Târgu Frumos,,RO,trgu frumos
+B15738,Târgu Jiu,Târgu Jiu,,RO,trgu jiu
+B15748,Tecuci,Tecuci,,RO,tecuci
+B15768,Vaslui,Vaslui,,RO,vaslui
+B15778,Vatra Dornei,Vatra Dornei,,RO,vatra dornei
+B15788,Zalău,Zalău,,RO,zalu
+B15808,Târgu Secuiesc,Târgu Secuiesc,,RO,trgu secuiesc
+B15818,Tulcea,Tulcea,,RO,tulcea
+B15838,Nin,Nin,,HR,nin
+B15858,Vir,Vir,,HR,vir
+B15868,Hradec Kralove,Hradec Kralove,,CZ,hradec krlov
+B15878,Rivne,Rivne,,UA,rivne
+B15888,Zhytomyr,Zhytomyr,,UA,zhytomyr
+B15898,Kiev,Kiev,,UA,kyiv
+B15938,Santander,Santander,,ES,santander
+B15948,Gijón,Gijón,,ES,gijon
+B15958,Santiago de Compostela,Santiago de Compostela,,ES,santiago de compostela
+B15968,Pontevedra,Pontevedra,,ES,pontevedra
+B15978,Vigo,Vigo,,ES,vigo
+B15988,Mérida,Mérida,,ES,mrida
+B15998,Badajoz,Badajoz,,ES,badajoz
+B16028,Martigny,Martigny,,CH,martigny
+B16038,Yverdon les Bains,Yverdon les Bains,,CH,yverdon les bains
+B16078,Fréjus,Fréjus,,FR,frjus
+B16108,Chateaulin,Chateaulin,,FR,chateaulin
+B16148,Langon,Langon,,FR,langon
+B16208,Beaune,Beaune,,FR,beaune
+B16228,Visoko,Visoko,,BA,visoko
+B16238,Kiseljak,Kiseljak,,BA,kiseljak
+B16248,Setúbal,Setúbal,,PT,setubal
+B16258,Splügen,Splügen,,CH,splgen
+B16308,Blois,Blois,,FR,blois
+B16318,Voiron,Voiron,,FR,voiron
+B16328,Massafra,Massafra,,IT,massafra
+B16338,Aix-les-Bains,Aix-les-Bains,,FR,aix les bains
+B16348,Freyming-Merlebach,Freyming-Merlebach,,FR,freyming merlebach
+B16408,Sønderborg,Sønderborg,,DK,snderborg
+B16418,Holstebro,Holstebro,,DK,holstebro
+B16428,Rudkøbing,Rudkøbing,,DK,rudkbing
+B16438,Nyborg,Nyborg,,DK,nyborg
+B16718,Labin,Labin,,HR,labin
+B16758,Veliko Gradište,Veliko Gradište,,RS,veliko gradite
+B16768,Belgrado,Belgrado,,RS,belgrade
+B16778,Skopie,Skopie,,MK,skopje
+B16798,Požarevac,Požarevac,,RS,pozarevac
+B16818,Novi Sad,Novi Sad,,RS,novi sad
+B16828,Kumanovo,Kumanovo,,MK,kumanovo
+B16838,Ortona,Ortona,,IT,ortona
+B16858,Lapalisse,Lapalisse,,FR,lapalisse
+B16868,Campobasso,Campobasso,,IT,campobasso
+B16898,Aeropuerto de Gotemburgo (Landvetter),Aeropuerto de Gotemburgo (Landvetter),,SE,gothenburg airport landvetter
+B16948,Písek,Písek,,CZ,pisek
+B16958,Lubenec,Lubenec,,CZ,lubenec
+B16968,Svendborg,Svendborg,,DK,svendborg
+B16978,San Giovanni Rotondo,San Giovanni Rotondo,,IT,san giovanni rotondo
+B16988,Oulx,Oulx,,IT,oulx
+B16998,Samac (Bosnia y Herzegovina),Samac (Bosnia y Herzegovina),,BA,samac bosanski
+B17008,Modriča,Modriča,,BA,modria
+B17018,Cosne-Cours-sur-Loire,Cosne-Cours-sur-Loire,,FR,cosne cours sur loire
+B17068,Freyung,Freyung,,DE,freyung
+B17088,Oberwiesenthal,Oberwiesenthal,,DE,oberwiesenthal
+B17098,Stockach,Stockach,,DE,stockach
+B17128,Schongau,Schongau,,DE,schongau
+B17188,Annaberg-Buchholz,Annaberg-Buchholz,,DE,annaberg buchholz
+B17228,Hallein,Hallein,,AT,hallein
+B17268,Landeck,Landeck,,AT,landeck
+B17448,Zug,Zug,,CH,zug
+B17488,Riegel am Kaiserstuhl,Riegel am Kaiserstuhl,,DE,riegel am kaiserstuhl
+B17518,Spittal,Spittal,,AT,spittal
+B17528,Pörtschach,Pörtschach,,AT,prtschach
+B17628,Volary,Volary,,CZ,volary
+B17678,Busovača,Busovača,,BA,busovaca
+B17688,Vitez,Vitez,,BA,vitez
+B17698,Donji Vakuf,Donji Vakuf,,BA,donji vakuf
+B17708,Jajce,Jajce,,BA,jajce
+B17778,Dalmine,Dalmine,,IT,dalmine
+B17838,Turčin,Turčin,,HR,turcin
+B17848,Novi Marof,Novi Marof,,HR,novi marof
+B17878,Velika Plana,Velika Plana,,RS,velika plana
+B17938,Tuzla,Tuzla,,BA,tuzla
+B17948,Srebrenik,Srebrenik,,BA,srebrenik
+B17958,Brčko,Brčko,,BA,brko
+B17968,Orašje,Orašje,,BA,oraje
+B18018,Zvornik,Zvornik,,BA,zvornik
+B18138,Đakovo,Đakovo,,HR,dakovo
+B18178,Świnoujście,Świnoujście,,PL,swinoujscie
+B18188,Sallanches,Sallanches,,FR,sallanches
+B18198,Les Houches,Les Houches,,FR,les houches
+B18208,Saint-Gervais-les-Bains,Saint-Gervais-les-Bains,,FR,saint gervais les bains
+B18218,Cluses,Cluses,,FR,cluses
+B18318,Albufeira,Albufeira,,PT,albufeira
+B18328,Faro,Faro,,PT,faro
+B18358,Huelva,Huelva,,ES,huelva
+B18368,La Coruña,La Coruña,,ES,a coruna
+B18378,Málaga,Málaga,,ES,malaga
+B18388,Sevilla,Sevilla,,ES,sevilla
+B18398,Tavira,Tavira,,PT,tavira
+B18428,Vila Real de Santo António,Vila Real de Santo António,,PT,vila real de santo antnio
+B18448,Muccia,Muccia,,IT,muccia
+B18458,Cariati,Cariati,,IT,cariati
+B18468,Cirò Marina,Cirò Marina,,IT,cir marina
+B18478,Crotone,Crotone,,IT,crotone
+B18518,Policoro,Policoro,,IT,policoro
+B18528,Rossano,Rossano,,IT,rossano
+B18548,Ostroda,Ostroda,,PL,ostroda
+B18558,Plock,Plock,,PL,plock
+B18578,Elbląg,Elbląg,,PL,elblag
+B18588,Radom,Radom,,PL,radom
+B18598,Ostrowiec Świętokrzyski,Ostrowiec Świętokrzyski,,PL,ostrowiec swietokrzyski
+B18608,Sandomierz,Sandomierz,,PL,sandomierz
+B18618,Włocławek,Włocławek,,PL,wloclawek
+B18628,Kielce,Kielce,,PL,kielce
+B18638,Lublin,Lublin,,PL,lublin
+B18658,Leszno,Leszno,,PL,leszno
+B18668,Skarzysko-Kamienna,Skarzysko-Kamienna,,PL,skarzysko kamienna
+B18678,Krynica-Zdrój,Krynica-Zdrój,,PL,krynica zdroj
+B18728,Aeropuerto de Praga,Aeropuerto de Praga,,CZ,prague airport
+B18748,Compiègne,Compiègne,,FR,compigne
+B18788,Neum,Neum,,BA,neum
+B18828,Lanciano,Lanciano,,IT,lanciano
+B18858,Sokolov,Sokolov,,CZ,sokolov
+B18868,Náchod,Náchod,,CZ,nchod
+B18878,Bardejov,Bardejov,,SK,bardejov
+B18888,Starý Smokovec,Starý Smokovec,,SK,stary smokovec
+B18898,Ždiar,Ždiar,,SK,diar
+B18918,Tatranská Lomnica,Tatranská Lomnica,,SK,tatranska lomnica
+B18928,Trnava (SK),Trnava (SK),,SK,trnava sk
+B18938,Saronno,Saronno,,IT,saronno
+B18948,Monza,Monza,,IT,monza
+B18988,Ivrea,Ivrea,,IT,ivrea
+B19028,Candela,Candela,,IT,candela
+B19038,Kortrijk,Kortrijk,,BE,kortrijk
+B19088,Beli Manastir,Beli Manastir,,HR,beli manastir
+B19098,Empoli,Empoli,,IT,empoli
+B19188,Kaatsheuvel (De Efteling),Kaatsheuvel (De Efteling),,NL,kaatsheuvel de efteling
+B19328,Olten,Olten,,CH,olten
+B19338,Sion,Sion,,CH,sion
+B19348,Solothurn,Solothurn,,CH,solothurn
+B19388,Locorotondo,Locorotondo,,IT,locorotondo
+B19398,Putignano,Putignano,,IT,putignano
+B19428,Langres,Langres,,FR,langres
+B19468,Kraśnik,Kraśnik,,PL,krasnik
+B19498,Piła,Piła,,PL,pila
+B19528,Szczecinek,Szczecinek,,PL,szczecinek
+B19538,Ustronie Morskie,Ustronie Morskie,,PL,ustronie morskie
+B19568,Bressanone,Bressanone,,IT,bressanone
+B19578,Ploermel,Ploermel,,FR,ploermel
+B19938,Varese,Varese,,IT,varese
+B20048,Wieruszów,Wieruszów,,PL,wieruszow
+B20058,Wieluń,Wieluń,,PL,wielun
+B20078,Piotrków Trybunalski,Piotrków Trybunalski,,PL,piotrkow trybunalski
+B20088,Nowy Sącz,Nowy Sącz,,PL,nowy sacz
+B20098,Bełchatów,Bełchatów,,PL,belchatow
+B20118,Busto Arsizio,Busto Arsizio,,IT,busto arsizio
+B20828,Nykøbing Falster,Nykøbing Falster,,DK,nykbing falster
+B20838,Aeropuerto de Wroclaw,Aeropuerto de Wroclaw,,PL,wroclaw airport
+B20898,Prgomet,Prgomet,,HR,prgomet
+B20938,Berg,Berg,,DE,berg
+B20948,Acri,Acri,,IT,acri
+B20958,Affi,Affi,,IT,affi
+B20968,Bisignano,Bisignano,,IT,bisignano
+B20988,Calopezzati,Calopezzati,,IT,calopezzati
+B21018,Fisciano,Fisciano,,IT,fisciano
+B21028,Luzzi,Luzzi,,IT,luzzi
+B21038,Mandatoriccio,Mandatoriccio,,IT,mandatoriccio
+B21058,Mongrassano,Mongrassano,,IT,mongrassano
+B21078,Mormanno,Mormanno,,IT,mormanno
+B21128,San Demetrio Corone,San Demetrio Corone,,IT,san demetrio corone
+B21138,San Giorgio Albanese,San Giorgio Albanese,,IT,san giorgio albanese
+B21148,Santa Sofia d'Epiro,Santa Sofia d'Epiro,,IT,santa sofia depiro
+B21158,Spezzano Albanese,Spezzano Albanese,,IT,spezzano albanese
+B21178,Tarsia,Tarsia,,IT,tarsia
+B21198,Vaccarizzo Albanese,Vaccarizzo Albanese,,IT,vaccarizzo albanese
+B21208,Villa San Giovanni,Villa San Giovanni,,IT,villa san giovanni
+B21218,Pietrapaola,Pietrapaola,,IT,pietrapaola
+B21238,Sala Consilina,Sala Consilina,,IT,sala consilina
+B21398,Polkowice,Polkowice,,PL,polkowice
+B21418,Międzyzdroje,Międzyzdroje,,PL,miedzyzdroje
+B21598,Uherský Brod,Uherský Brod,,CZ,uhersk brod
+B21608,Uherské Hradiště,Uherské Hradiště,,CZ,uherske hradiste
+B21618,Lubin,Lubin,,PL,lubin
+B21628,Mielno,Mielno,,PL,mielno
+B21648,San Candido,San Candido,,IT,san candido
+B21658,Dobbiaco,Dobbiaco,,IT,dobbiaco
+B21668,Osimo,Osimo,,IT,osimo
+B21678,Porto Recanati,Porto Recanati,,IT,porto recanati
+B21698,Porto Sant'Elpidio,Porto Sant'Elpidio,,IT,porto santelpidio
+B21708,Porto San Giorgio,Porto San Giorgio,,IT,porto san giorgio
+B21718,Pedaso,Pedaso,,IT,pedaso
+B21728,Cupra Marittima,Cupra Marittima,,IT,cupra marittima
+B21738,Grottammare,Grottammare,,IT,grottammare
+B21748,Sora,Sora,,IT,sora
+B21768,Loreto,Loreto,,IT,loreto
+B21808,Pian del Lago,Pian del Lago,,IT,pian del lago
+B21818,Ciechocinek,Ciechocinek,,PL,ciechocinek
+B21858,Córdoba,Córdoba,,ES,cordoba
+B21888,Pizzo,Pizzo,,IT,pizzo
+B21898,Évora,Évora,,PT,evora
+B21908,Zaragoza,Zaragoza,,ES,zaragoza
+B21938,St. Gangloff,St. Gangloff,,DE,st gangloff
+B21948,Chorzów,Chorzów,,PL,chorzow
+B21958,Bytom,Bytom,,PL,bytom
+B21968,Vrpolje,Vrpolje,,HR,vrpolje
+B21978,Donji Andrijevci,Donji Andrijevci,,HR,donji andrijevci
+B21988,Garčin,Garčin,,HR,garcin
+B21998,Bukovlje,Bukovlje,,HR,bukovlje
+B22108,Busko-Zdrój,Busko-Zdrój,,PL,busko zdroj
+B22118,Przemyśl,Przemyśl,,PL,przemysl
+B22148,Jastrzębie-Zdrój,Jastrzębie-Zdrój,,PL,jastrzebie zdroj
+B22158,Żory,Żory,,PL,zory
+B22168,Sosnowiec,Sosnowiec,,PL,sosnowiec
+B22188,Aeropuerto de Katowice,Aeropuerto de Katowice,,PL,katowice airport
+B22198,Gorzów Wielkopolski,Gorzów Wielkopolski,,PL,gorzow wielkopolski
+B22208,Zgierz,Zgierz,,PL,zgierz
+B22218,Konin,Konin,,PL,konin
+B22238,Aeropuerto de Modlin,Aeropuerto de Modlin,,PL,modlin airport
+B22258,Veliko Tarnovo,Veliko Tarnovo,,BG,veliko tarnovo
+B22268,Aeropuerto de Copenhague (Kastrup),Aeropuerto de Copenhague (Kastrup),,DK,copenhagen airport kastrup
+B22278,Pazardzhik,Pazardzhik,,BG,pazardzhik
+B22288,Świebodzin,Świebodzin,,PL,swiebodzin
+B22298,Stara Zagora,Stara Zagora,,BG,stara zagora
+B22308,Zabrze,Zabrze,,PL,zabrze
+B22338,Enköping,Enköping,,SE,enkping
+B22348,Söderköping,Söderköping,,SE,soderkoping
+B22358,Valdemarsvik,Valdemarsvik,,SE,valdemarsvik
+B22368,Gamleby,Gamleby,,SE,gamleby
+B22378,Blankaholm,Blankaholm,,SE,blankaholm
+B22388,Misterhult,Misterhult,,SE,misterhult
+B22398,Fårbo,Fårbo,,SE,frbo
+B22408,Oskarshamn,Oskarshamn,,SE,oskarshamn
+B22418,Mönsterås,Mönsterås,,SE,mnsters
+B22428,Mjölby,Mjölby,,SE,mjlby
+B22438,Ödeshög,Ödeshög,,SE,deshg
+B22448,Gränna,Gränna,,SE,grnna
+B22458,Ulricehamn,Ulricehamn,,SE,ulricehamn
+B22558,Venafro,Venafro,,IT,venafro
+B22568,Nowy Targ,Nowy Targ,,PL,nowy targ
+B22578,Auray,Auray,,FR,auray
+B22588,Cáceres,Cáceres,,ES,caceres
+B22598,Ferrol,Ferrol,,ES,ferrol
+B22608,Talavera de la Reina,Talavera de la Reina,,ES,talavera de la reina
+B22618,Valencia,Valencia,,ES,valencia
+B22628,Lleida,Lleida,,ES,lleida
+B22638,Guadalajara (España),Guadalajara (España),,ES,guadalajara spain
+B22648,Šempeter pri Gorici,Šempeter pri Gorici,,SI,empeter pri gorici
+B22658,Granada,Granada,,ES,granada
+B22708,Třeboň,Třeboň,,CZ,tebo
+B22718,Mola di Bari,Mola di Bari,,IT,mola di bari
+B22738,Sieradz,Sieradz,,PL,sieradz
+B22778,Strongoli Marina,Strongoli Marina,,IT,strongoli marina
+B22788,Bivio Cantinella,Bivio Cantinella,,IT,bivio cantinella
+B22798,Torre Melissa,Torre Melissa,,IT,torre melissa
+B22808,Mirto Crosia,Mirto Crosia,,IT,mirto crosia
+B22818,Torretta Crucoli,Torretta Crucoli,,IT,torretta crucoli
+B22828,Leoben,Leoben,,AT,leoben
+B22838,Annemasse,Annemasse,,FR,annemasse
+B22998,Capriate,Capriate,,IT,capriate
+B23008,"Milán, Aeropuerto de Linate","Milán, Aeropuerto de Linate",,IT,milan linate airport
+B23068,Wałbrzych,Wałbrzych,,PL,walbrzych
+B23078,Schiavonea,Schiavonea,,IT,schiavonea
+B23088,Świdnica,Świdnica,,PL,swidnica
+B23108,Bolesławiec,Bolesławiec,,PL,boleslawiec
+B23128,Grudziądz,Grudziądz,,PL,grudziadz
+B23138,Firmo,Firmo,,IT,firmo
+B23158,Most,Most,,CZ,most
+B23168,Chomutov,Chomutov,,CZ,chomutov
+B23178,Jirkov,Jirkov,,CZ,jirkov
+B23188,Kroměříž,Kroměříž,,CZ,kromeriz
+B23198,Louny,Louny,,CZ,louny
+B23208,Freistadt,Freistadt,,AT,freistadt
+B23238,Aeropuerto de Venecia,Aeropuerto de Venecia,,IT,venice airport
+B23248,Iggesund,Iggesund,,SE,iggesund
+B23258,Hudiksvall,Hudiksvall,,SE,hudiksvall
+B23298,Kilafors,Kilafors,,SE,kilafors
+B23308,Bollnäs,Bollnäs,,SE,bollns
+B23318,Alfta,Alfta,,SE,alfta
+B23328,Edsbyn,Edsbyn,,SE,edsbyn
+B23338,Arbrå,Arbrå,,SE,arbr
+B23348,Vallsta,Vallsta,,SE,vallsta
+B23358,Järvsö,Järvsö,,SE,jrvs
+B23368,Ljusdal,Ljusdal,,SE,ljusdal
+B23398,Färila,Färila,,SE,frila
+B23408,Kårböle,Kårböle,,SE,krble
+B23428,Sveg,Sveg,,SE,sveg
+B23468,Vemdalen,Vemdalen,,SE,vemdalen
+B23498,Hede,Hede,,SE,hede
+B23518,Tännäs,Tännäs,,SE,tannas
+B23528,Funäsdalen,Funäsdalen,,SE,funsdalen
+B23571,Algeciras,Algeciras,,ES,algeciras
+B23611,Jerez de la Frontera,Jerez de la Frontera,,ES,jerez de la frontera
+B23631,Aeropuerto de París-Charles de Gaulle,Aeropuerto de París-Charles de Gaulle,,FR,paris cdg airport
+B23641,Aeropuerto de París Orly,Aeropuerto de París Orly,,FR,paris orly airport
+B23671,Aeropuerto de Bergamo Orio al Serio,Aeropuerto de Bergamo Orio al Serio,,IT,bergamo orio al serio airport
+B23691,Aeropuerto de Roma Fiumicino (FCO),Aeropuerto de Roma Fiumicino (FCO),,IT,rome fiumicino airport
+B23701,Aeropuerto de Roma Ciampino,Aeropuerto de Roma Ciampino,,IT,rome ciampino airport
+B23711,Aeropuerto de Bruselas,Aeropuerto de Bruselas,,BE,brussels airport
+B23721,Aeropuerto de Lyon Saint-Exupéry,Aeropuerto de Lyon Saint-Exupéry,,FR,lyon saint exupery airport
+B23731,Senftenberg,Senftenberg,,DE,senftenberg
+B23741,Aeropuerto de Treviso,Aeropuerto de Treviso,,IT,treviso airport
+B23751,Nápoles (Aeropuerto),Nápoles (Aeropuerto),,IT,naples airport
+B23761,Aeropuerto de Toulouse-Blagnac,Aeropuerto de Toulouse-Blagnac,,FR,toulouse blagnac airport
+B23771,Aeropuerto de Trieste,Aeropuerto de Trieste,,IT,trieste airport
+B23781,Aeropuerto de Barcelona-El Prat (BCN),Aeropuerto de Barcelona-El Prat (BCN),,ES,barcelona el prat airport
+B23791,Aeropuerto de Girona,Aeropuerto de Girona,,ES,girona airport
+B23801,Aeropuerto de Madrid Barajas,Aeropuerto de Madrid Barajas,,ES,madrid barajas airport
+B23811,Aeropuerto de Ginebra,Aeropuerto de Ginebra,,CH,geneva airport
+B23821,Faro (Aeropuerto),Faro (Aeropuerto),,PT,faro airport
+B23861,Handewitt,Handewitt,,DE,handewitt
+B23881,Harmånger,Harmånger,,SE,harmanger
+B23891,Jättendal,Jättendal,,SE,jattendal
+B23901,Gnarp,Gnarp,,SE,gnarp
+B23941,Timrå,Timrå,,SE,timra
+B23951,Sandöverken,Sandöverken,,SE,sandoverken
+B23961,Ramvik,Ramvik,,SE,ramvik
+B23971,Lunde,Lunde,,SE,lunde
+B23981,Kramfors,Kramfors,,SE,kramfors
+B23991,Bollstabruk,Bollstabruk,,SE,bollstabruk
+B24001,Docksta,Docksta,,SE,docksta
+B24011,Bjästa,Bjästa,,SE,bjasta
+B24021,Sollefteå,Sollefteå,,SE,solleftea
+B24031,Husum,Husum,,SE,husum se
+B24041,Hörnefors,Hörnefors,,SE,hornefors
+B24051,Tönnebro,Tönnebro,,SE,tonnebro
+B24081,Sicignano,Sicignano,,IT,sicignano
+B24091,Polla,Polla,,IT,polla
+B24101,Roseto degli Abruzzi,Roseto degli Abruzzi,,IT,roseto degli abruzzi
+B24121,Val Vomano,Val Vomano,,IT,val vomano
+B24131,Gioia Tauro,Gioia Tauro,,IT,gioia tauro
+B24151,Regio de Calabria,Regio de Calabria,,IT,reggio calabria
+B24171,Enna,Enna,,IT,enna
+B24201,Comiso,Comiso,,IT,comiso
+B24211,Modica,Modica,,IT,modica
+B24221,Urbino,Urbino,,IT,urbino
+B24251,Gniezno,Gniezno,,PL,gniezno
+B24261,Inowrocław,Inowrocław,,PL,inowroclaw
+B24281,Ilowa,Ilowa,,PL,ilowa
+B24291,Brzeg,Brzeg,,PL,brzeg
+B24331,Żnin,Żnin,,PL,znin
+B24341,Kłodzko,Kłodzko,,PL,klodzko
+B24351,Polanica-Zdrój,Polanica-Zdrój,,PL,polanica zdroj
+B24361,Duszniki-Zdrój,Duszniki-Zdrój,,PL,duszniki zdroj
+B24371,Kudowa-Zdrój,Kudowa-Zdrój,,PL,kudowa zdroj
+B24461,Ruma,Ruma,,RS,ruma
+B24471,Subotica,Subotica,,RS,subotica
+B24481,Horgoš,Horgoš,,RS,horgos
+B24491,Šabac,Šabac,,RS,sabac
+B24501,Sremska Mitrovica,Sremska Mitrovica,,RS,sremska mitrovica
+B24561,Aeropuerto de Marsella,Aeropuerto de Marsella,,FR,marseille airport
+B24571,Sisak,Sisak,,HR,sisak
+B24591,Aeropuerto de Cracovia,Aeropuerto de Cracovia,,PL,krakow airport
+B24611,Szklarska Poręba,Szklarska Poręba,,PL,szklarska poreba
+B24621,Harrachov,Harrachov,,CZ,harrachov
+B24671,Aeropuerto de Memmingen,Aeropuerto de Memmingen,,DE,memmingen airport
+B24691,Ston,Ston,,HR,ston
+B24701,Drvenik,Drvenik,,HR,drvenik
+B24711,Cista Provo,Cista Provo,,HR,cista provo
+B24731,Velika Kopanica,Velika Kopanica,,HR,velika kopanica
+B24741,Krivodol,Krivodol,,HR,krivodol
+B24751,Lovrec,Lovrec,,HR,lovrec
+B24761,Sestanovac,Sestanovac,,HR,sestanovac
+B24771,Zadvarje,Zadvarje,,HR,zadvarje
+B24781,Dubci,Dubci,,HR,dubci
+B24791,Dugi Rat,Dugi Rat,,HR,dugi rat
+B24801,Solin,Solin,,HR,solin
+B24811,Ploce,Ploce,,HR,ploce
+B24821,Kamenmost,Kamenmost,,HR,kamenmost
+B24831,Grubine,Grubine,,HR,grubine
+B24841,Berinovac,Berinovac,,HR,berinovac
+B24851,Kljenovac,Kljenovac,,HR,kljenovac
+B24861,Kamenjak,Kamenjak,,HR,kamenjak
+B24911,Brela Gornja,Brela Gornja,,HR,brela gornja
+B24931,Mimice,Mimice,,HR,mimice
+B25101,Třebíč,Třebíč,,CZ,trebic
+B25111,Humpolec,Humpolec,,CZ,humpolec
+B25131,Brtnice,Brtnice,,CZ,brtnice
+B25151,Okřísky,Okřísky,,CZ,okrisky
+B25161,Baška Voda,Baška Voda,,HR,baska voda
+B25171,Aeropuerto de Zúrich,Aeropuerto de Zúrich,,CH,zurich airport
+B25181,Hamburgo (Aeropuerto),Hamburgo (Aeropuerto),,DE,hamburg airport
+B25211,Aeropuerto de Weeze,Aeropuerto de Weeze,,DE,weeze airport
+B25221,Aeropuerto de Hannover,Aeropuerto de Hannover,,DE,hanover airport
+B25241,Aeropuerto de Bratislava,Aeropuerto de Bratislava,,SK,bratislava airport
+B25251,Aeropuerto de Rzeszów Jasionka,Aeropuerto de Rzeszów Jasionka,,PL,rzeszow jasionka airport
+B25271,Aeropuerto de Budapest,Aeropuerto de Budapest,,HU,budapest airport
+B25281,Aeropuerto de Eindhoven,Aeropuerto de Eindhoven,,NL,eindhoven airport
+B25291,Murcia,Murcia,,ES,murcia
+B25301,Alicante,Alicante,,ES,alicante
+B25311,Slano,Slano,,HR,slano
+B25411,Donaueschingen,Donaueschingen,,DE,donaueschingen
+B25431,Nitra,Nitra,,SK,nitra
+B25511,Oviedo,Oviedo,,ES,oviedo
+B25521,Sereď,Sereď,,SK,sered
+B25531,Topolcany,Topolcany,,SK,topolcany
+B25631,Ełk,Ełk,,PL,elk
+B25641,Grajewo,Grajewo,,PL,grajewo
+B25651,Łomża,Łomża,,PL,lomza
+B25661,Suwałki,Suwałki,,PL,suwalki
+B25671,Augustów,Augustów,,PL,augustow
+B25681,Žiar nad Hronom,Žiar nad Hronom,,SK,ziar nad hronom
+B25691,Hliník nad Hronom,Hliník nad Hronom,,SK,hlinik nad hronom
+B25701,Žarnovica,Žarnovica,,SK,zarnovica
+B25711,Nová Báňa,Nová Báňa,,SK,nova bana
+B25721,Zlaté Moravce,Zlaté Moravce,,SK,zlate moravce
+B25731,Białystok,Białystok,,PL,bialystok
+B25741,Lagos,Lagos,,PT,lagos
+B25751,Nové Mesto,Nové Mesto,,SK,nove mesto
+B25761,Piešťany,Piešťany,,SK,piestany
+B25781,Prievidza,Prievidza,,SK,prievidza
+B25791,Handlová,Handlová,,SK,handlova
+B25801,Příbram,Příbram,,CZ,pribram
+B25811,Frýdek-Místek,Frýdek-Místek,,CZ,frydek mistek
+B25821,Telc,Telc,,CZ,telc
+B25941,Trutnov,Trutnov,,CZ,trutnov
+B25961,Rožnava,Rožnava,,SK,roznava
+B25971,Rimavská Sobota,Rimavská Sobota,,SK,rimavska sobota
+B25981,Lučenec,Lučenec,,SK,lucenec
+B25991,Jindrichuv Hradec,Jindrichuv Hradec,,CZ,jindrichuv hradec
+B26021,Tanum,Tanum,,SE,tanum
+B26041,Pozzallo,Pozzallo,,IT,pozzallo
+B26101,Marsala,Marsala,,IT,marsala
+B26111,Trapani,Trapani,,IT,trapani
+B26121,Hedemora,Hedemora,,SE,hedemora
+B26131,Djurås,Djurås,,SE,djuras
+B26141,Insjön,Insjön,,SE,insjon
+B26151,Leksand,Leksand,,SE,leksand
+B26161,Rättvik,Rättvik,,SE,rattvik
+B26171,Mora,Mora,,SE,mora
+B26181,Borlänge,Borlänge,,SE,borlange
+B26341,Żywiec,Żywiec,,PL,zywiec
+B26371,Aeropuerto de Bari,Aeropuerto de Bari,,IT,bari airport
+B26491,Torrelavega,Torrelavega,,ES,torrelavega
+B26531,Acireale,Acireale,,IT,acireale
+B26541,Ercolano,Ercolano,,IT,ercolano
+B26561,Diamante,Diamante,,IT,diamante
+B26571,Scalea,Scalea,,IT,scalea
+B26591,Lagonegro,Lagonegro,,IT,lagonegro
+B26611,Nova Siri,Nova Siri,,IT,nova siri
+B26681,Torano Castello,Torano Castello,,IT,torano castello
+B26691,San Nicola Arcella,San Nicola Arcella,,IT,san nicola arcella
+B26701,Ventimiglia,Ventimiglia,,IT,ventimiglia
+B26711,Novalja,Novalja,,HR,novalja
+B26721,Kolan,Kolan,,HR,kolan
+B26731,Pag,Pag,,HR,pag
+B26741,Povljana,Povljana,,HR,povljana
+B26751,Ražanac,Ražanac,,HR,razanac
+B26761,Zemunik Donji,Zemunik Donji,,HR,zemunik donji
+B26771,Cetraro,Cetraro,,IT,cetraro
+B26781,Paola,Paola,,IT,paola
+B26791,Amantea,Amantea,,IT,amantea
+B26831,Frascineto,Frascineto,,IT,frascineto
+B26891,Imola,Imola,,IT,imola
+B27061,Velika Gorica,Velika Gorica,,HR,velika gorica
+B27071,Lekenik,Lekenik,,HR,lekenik
+B27081,Aeropuerto de Estocolmo Skavsta,Aeropuerto de Estocolmo Skavsta,,SE,stockholm skavsta airport
+B27161,Perušić,Perušić,,HR,perusic
+B27181,Babina Greda,Babina Greda,,HR,babina greda
+B27191,Borovo,Borovo,,HR,borovo
+B27271,Cisna,Cisna,,PL,cisna
+B27281,Wetlina,Wetlina,,PL,wetlina
+B27291,Sanok,Sanok,,PL,sanok
+B27301,Lesko,Lesko,,PL,lesko
+B27311,Solina,Solina,,PL,solina
+B27321,Polańczyk,Polańczyk,,PL,polanczyk
+B27371,Oświęcim,Oświęcim,,PL,oswiecim
+B27381,Krosno,Krosno,,PL,krosno
+B27422,San Donà di Piave,San Donà di Piave,,IT,san dona di piave
+B27452,Olsztyn,Olsztyn,,PL,olsztyn
+B27511,Cascais,Cascais,,PT,cascais
+B27521,Sintra,Sintra,,PT,sintra
+B27531,Castellón de la Plana,Castellón de la Plana,,ES,castellon de la plana
+B27551,Benidorm,Benidorm,,ES,benidorm
+B27561,Medyka,Medyka,,PL,medyka
+B27631,Świecie,Świecie,,PL,swiecie
+B27761,Rabka-Zdrój,Rabka-Zdrój,,PL,rabka zdroj
+B27801,Almada,Almada,,PT,almada
+B27811,Metaponto,Metaponto,,IT,metaponto
+B28041,Marbella,Marbella,,ES,marbella
+B28061,Wyszogród,Wyszogród,,PL,wyszogrod
+B28071,Bingen del Rin,Bingen del Rin,,DE,bingen am rhein
+B28091,Steyr,Steyr,,AT,steyr
+B28271,Čačak,Čačak,,RS,aak
+B28281,Bar,Bar,,ME,bar
+B28311,Belvedere Marittimo,Belvedere Marittimo,,IT,belvedere marittimo
+B28341,Guardia Piemontese,Guardia Piemontese,,IT,guardia piemontese
+B28381,Padula,Padula,,IT,padula
+B28441,San Giovanni in Fiore,San Giovanni in Fiore,,IT,san giovanni in fiore
+B28471,Santa María del Cedro,Santa María del Cedro,,IT,santa maria del cedro
+B28521,Pordenone,Pordenone,,IT,pordenone
+B28541,Camigliatello Silano,Camigliatello Silano,,IT,camigliatello silano
+B28551,Spezzano della Sila,Spezzano della Sila,,IT,spezzano della sila
+B28621,Portimao,Portimao,,PT,portimao
+B28691,Bánovce nad Bebravou,Bánovce nad Bebravou,,SK,banovce nad bebravou
+B28711,Nysa,Nysa,,PL,nysa
+B28731,Port Aventura,Port Aventura,,ES,port aventura
+B28741,Aeropuerto de Bucarest,Aeropuerto de Bucarest,,RO,bucharest airport
+B28791,Szczecin Lotnisko Goleniów (Aeropuerto),Szczecin Lotnisko Goleniów (Aeropuerto),,PL,szczecin lotnisko goleniow
+B28841,Disneyland París,Disneyland París,,FR,disneyland paris
+B28861,Arcavacata (Unical),Arcavacata (Unical),,IT,arcavacata unical
+B28921,Bivio Celico,Bivio Celico,,IT,bivio celico
+B28941,Bivio Croce Magara,Bivio Croce Magara,,IT,bivio croce magara
+B29031,Bivio Silvana Mansio,Bivio Silvana Mansio,,IT,bivio silvana mansio
+B29071,Contrada Frasso,Contrada Frasso,,IT,contrada frasso
+B29081,Caloveto,Caloveto,,IT,caloveto
+B29171,Cropalati,Cropalati,,IT,cropalati
+B29181,Contrada Amica,Contrada Amica,,IT,contrada amica
+B29191,Contrada Foresta,Contrada Foresta,,IT,contrada foresta
+B29201,Contrada Toscano,Contrada Toscano,,IT,contrada toscano
+B29211,Destro,Destro,,IT,destro
+B29221,Fabrizio G.,Fabrizio G.,,IT,fabrizio g
+B29271,Longobucco,Longobucco,,IT,longobucco
+B29281,Ogliastretti,Ogliastretti,,IT,ogliastretti
+B29291,Ponte Mucone,Ponte Mucone,,IT,ponte mucone
+B29321,Piragineti (Tabacchi),Piragineti (Tabacchi),,IT,piragineti tabacchi
+B29441,Villa Frassa (Intersección),Villa Frassa (Intersección),,IT,villa frassa incrocio
+B29451,Budva,Budva,,ME,budva
+B29461,Sutomore,Sutomore,,ME,sutomore
+B29471,Dénia,Dénia,,ES,denia
+B29491,Vittel,Vittel,,FR,vittel
+B29561,Allariz,Allariz,,ES,allariz
+B29571,Alfajarín,Alfajarín,,ES,alfajarin
+B29581,Logroño,Logroño,,ES,logrono
+B29621,Camarzana de Tera,Camarzana de Tera,,ES,camarzana de tera
+B29631,Mombuey,Mombuey,,ES,mombuey
+B29661,Briševo,Briševo,,HR,brisevo
+B29681,Dinjiška,Dinjiška,,HR,dinjiska
+B29691,Gajac,Gajac,,HR,gajac
+B29701,Gorica,Gorica,,HR,gorica hr
+B29751,Krneza,Krneza,,HR,krneza
+B29761,Ljubač,Ljubač,,HR,ljubac
+B29781,Miletići,Miletići,,HR,miletici
+B29791,Miočići,Miočići,,HR,miocici
+B29801,Miškovići,Miškovići,,HR,miskovici
+B29841,Podvršje,Podvršje,,HR,podvrsje
+B29851,Poljica,Poljica,,HR,poljica
+B29871,Rtina,Rtina,,HR,rtina
+B29881,Sabunike,Sabunike,,HR,sabunike
+B29901,Šimuni,Šimuni,,HR,simuni
+B29921,Stara Vas,Stara Vas,,HR,stara vas
+B29961,Vrčići,Vrčići,,HR,vrcici
+B29971,Mrčajevci,Mrčajevci,,RS,mrcajevci
+B29991,Martinsicuro,Martinsicuro,,IT,martinsicuro
+B30001,Alba Adriatica,Alba Adriatica,,IT,alba adriatica
+B30031,Chochołów,Chochołów,,PL,chocholow
+B30041,Kościelisko,Kościelisko,,PL,koscielisko
+B30061,Tolentino,Tolentino,,IT,tolentino
+B30101,Vimperk,Vimperk,,CZ,vimperk
+B30231,Almería,Almería,,ES,almeria
+B30301,Mealhada,Mealhada,,PT,mealhada
+B30381,Vila Nova de Cerveira,Vila Nova de Cerveira,,PT,vila nova de cerveira
+B30441,Turi,Turi,,IT,turi
+B30451,Casamassima,Casamassima,,IT,casamassima
+B30481,Alcobaça,Alcobaça,,PT,alcobaca
+B30501,Torres Vedras,Torres Vedras,,PT,torres vedras
+B30511,Caminha,Caminha,,PT,caminha
+B30521,Vila Praia de Âncora,Vila Praia de Âncora,,PT,vila praia de ancora
+B30561,Estremoz,Estremoz,,PT,estremoz
+B30581,Beja,Beja,,PT,beja
+B30591,Castro Verde,Castro Verde,,PT,castro verde
+B30601,Loulé,Loulé,,PT,loule
+B30611,Abrantes,Abrantes,,PT,abrantes
+B30621,Tomar,Tomar,,PT,tomar
+B30631,Torres Novas,Torres Novas,,PT,torres novas
+B30641,Arco de Baúlhe,Arco de Baúlhe,,PT,arco de baulhe
+B30681,Pamplona,Pamplona,,ES,pamplona
+B30701,Tudela,Tudela,,ES,tudela
+B30731,Karup,Karup,,DK,karup
+B30741,Binderup,Binderup,,DK,binderup
+B30751,Vidago,Vidago,,PT,vidago
+B30761,Batočina,Batočina,,RS,batocina
+B30771,Kragujevac,Kragujevac,,RS,kragujevac
+B30781,Kraljevo,Kraljevo,,RS,kraljevo
+B30791,Novi Pazar,Novi Pazar,,RS,novi pazar
+B30801,Tutin,Tutin,,RS,tutin
+B30811,Sjenica,Sjenica,,RS,sjenica
+B31431,Andorra la Vella,Andorra la Vella,,AD,andorra la vella
+B31461,Seo de Urgell,Seo de Urgell,,ES,seo de urgel
+B31621,Ayamonte,Ayamonte,,ES,ayamonte
+B31791,Ciudad Real,Ciudad Real,,ES,ciudad real
+B31841,Elche,Elche,,ES,elche
+B31911,Jaén,Jaén,,ES,jaen
+B31951,León,León,,ES,leon
+B31971,Lepe,Lepe,,ES,lepe
+B32031,Lugo,Lugo,,ES,lugo
+B32101,Cartaya,Cartaya,,ES,cartaya
+B32121,Centro de Mantenimiento,Centro de Mantenimiento,,ES,wcentro de mantenimiento
+B32171,Écija,Écija,,ES,ecija
+B32181,El Ejido,El Ejido,,ES,el ejido
+B32201,Motril,Motril,,ES,motril
+B32391,Sagunto,Sagunto,,ES,sagunto
+B32411,Úbeda,Úbeda,,ES,ubeda
+B32481,Toledo,Toledo,,ES,toledo
+B32651,Menfi,Menfi,,IT,menfi
+B32661,Montallegro,Montallegro,,IT,montallegro
+B32671,Siculiana,Siculiana,,IT,siculiana
+B32681,Porto Empedocle,Porto Empedocle,,IT,porto empedocle
+B32861,Mariánské Lázně,Mariánské Lázně,,CZ,marianske lazne
+B32871,Teplice,Teplice,,CZ,teplice
+B32921,Méribel,Méribel,,FR,meribel
+B33061,Les Allues,Les Allues,,FR,les allues
+B33071,Val Thorens,Val Thorens,,FR,val thorens
+B33101,Les Ménuires,Les Ménuires,,FR,les menuires
+B33211,Andoain,Andoain,,ES,andoain
+B33231,Tolosa,Tolosa,,ES,tolosa
+B33241,Eibar,Eibar,,ES,eibar
+B33281,Durango,Durango,,ES,durango
+B33301,Tortona,Tortona,,IT,tortona
+B33321,Riga,Riga,,LV,riga
+B33351,Kaunas,Kaunas,,LT,kaunas
+B33361,Marijampolė,Marijampolė,,LT,marijampole
+B33371,Palanga,Palanga,,LT,palanga
+B33381,Klaipeda,Klaipeda,,LT,klaipeda
+B33391,Panevėžys,Panevėžys,,LT,panevezys
+B33401,Vilna,Vilna,,LT,vilnius
+B33441,Giżycko,Giżycko,,PL,gizycko
+B33491,Rawa Mazowiecka,Rawa Mazowiecka,,PL,rawa mazowiecka
+B33501,Opatów,Opatów,,PL,opatow
+B33511,Siedlce,Siedlce,,PL,siedlce
+B33601,Dębica,Dębica,,PL,debica
+B33621,Mielec,Mielec,,PL,mielec
+B33651,Jaroslaw,Jaroslaw,,PL,jaroslaw
+B33711,Brzesko,Brzesko,,PL,brzesko
+B33751,Oleśnica,Oleśnica,,PL,olesnica
+B33771,Rymanów,Rymanów,,PL,rymanow
+B33791,Hrubieszów,Hrubieszów,,PL,hrubieszow
+B33821,Kępno,Kępno,,PL,kepno
+B33831,Mrągowo,Mrągowo,,PL,mragowo
+B33871,Zambrów,Zambrów,,PL,zambrow
+B33891,Chrzanów,Chrzanów,,PL,chrzanow
+B34071,Krasnystaw,Krasnystaw,,PL,krasnystaw
+B34081,Szczytno,Szczytno,,PL,szczytno
+B34101,Sycow,Sycow,,PL,sycow
+B34121,Ostrołęka,Ostrołęka,,PL,ostroleka
+B34131,Chełm,Chełm,,PL,chelm
+B34221,Zviahel,Zviahel,,UA,zviahel
+B34271,Przasnysz,Przasnysz,,PL,przasnysz
+B34321,Ostrów Mazowiecka,Ostrów Mazowiecka,,PL,ostrow mazowiecka
+B34361,Pabianice,Pabianice,,PL,pabianice
+B34441,Poddębice,Poddębice,,PL,poddebice
+B34451,Zamość,Zamość,,PL,zamosc
+B34461,Tarnobrzeg,Tarnobrzeg,,PL,tarnobrzeg
+B34581,Stalowa Wola,Stalowa Wola,,PL,stalowa wola
+B34621,Brodnica,Brodnica,,PL,brodnica
+B34641,Maków Mazowiecki,Maków Mazowiecki,,PL,makow mazowiecki
+B34821,Lancut,Lancut,,PL,lancut
+B34841,Ropczyce,Ropczyce,,PL,ropczyce
+B34911,Szczebrzeszyn,Szczebrzeszyn,,PL,szczebrzeszyn
+B34921,Oława,Oława,,PL,olawa
+B34971,Płońsk,Płońsk,,PL,plonsk
+B35031,Przeworsk,Przeworsk,,PL,przeworsk
+B35081,Tomaszów Mazowiecki,Tomaszów Mazowiecki,,PL,tomaszow mazowiecki
+B35091,Turek,Turek,,PL,turek
+B35771,Balti,Balti,,MD,balti
+B35781,Chisináu,Chisináu,,MD,chisinau
+B35801,Cazin,Cazin,,BA,cazin
+B35811,Kupres,Kupres,,BA,kupres
+B35851,Prijedor,Prijedor,,BA,prijedor
+B35861,Pale,Pale,,BA,pale
+B35871,Bijeljina,Bijeljina,,BA,bijeljina
+B35881,Travnik,Travnik,,BA,travnik
+B35891,Konjic,Konjic,,BA,konjic
+B35901,Živinice,Živinice,,BA,zivinice
+B35911,Velika Kladuša,Velika Kladuša,,BA,velika kladusa
+B35921,Bugojno,Bugojno,,BA,bugojno
+B35931,Livno,Livno,,BA,livno
+B35941,Bihać,Bihać,,BA,bihac
+B35951,Jablanica,Jablanica,,BA,jablanica
+B35981,Gornji Vakuf,Gornji Vakuf,,BA,gornji vakuf
+B36001,Ključ,Ključ,,BA,kljuc
+B36021,Prozor,Prozor,,BA,prozor
+B36041,Bosanska Krupa,Bosanska Krupa,,BA,bosanska krupa
+B36071,Šuica,Šuica,,BA,suica
+B36091,Bjelovar,Bjelovar,,HR,bjelovar
+B36101,Čazma,Čazma,,HR,cazma
+B36111,Ivanić Grad,Ivanić Grad,,HR,ivanic grad
+B36221,Vielha,Vielha,,ES,vielha
+B36261,Sliven,Sliven,,BG,sliven
+B36431,Vinnytsia,Vinnytsia,,UA,vinnytsia
+B36441,Nazare,Nazare,,PT,nazare
+B36451,Jmelnitski,Jmelnitski,,UA,khmelnytskyi
+B36461,Odesa,Odesa,,UA,odesa
+B36471,Ternopil,Ternopil,,UA,ternopil
+B36481,Uman,Uman,,UA,uman
+B36721,Dugo Selo,Dugo Selo,,HR,dugo selo
+B36731,Vrbovec,Vrbovec,,HR,vrbovec
+B36741,Gradec,Gradec,,HR,gradec
+B36771,Piding,Piding,,DE,piding
+B36781,Štítnik,Štítnik,,SK,stitnik
+B36791,Revúca,Revúca,,SK,revuca
+B36801,Muráň,Muráň,,SK,muran
+B36811,Tisovec,Tisovec,,SK,tisovec
+B36821,Brezno,Brezno,,SK,brezno
+B36851,Odra,Odra,,HR,odra
+B36861,Mraclin,Mraclin,,HR,mraclin
+B36881,Pešćenica,Pešćenica,,HR,pescenica
+B36891,Stupno,Stupno,,HR,stupno
+B36931,Božjakovina,Božjakovina,,HR,bozjakovina
+B37011,Donja Zdenčina,Donja Zdenčina,,HR,donja zdencina
+B37051,Sesvete,Sesvete,,HR,sesvete
+B37061,Sesvetski Kraljevac,Sesvetski Kraljevac,,HR,sesvetski kraljevac
+B37101,Klaus an der Pyhrnbahn,Klaus an der Pyhrnbahn,,AT,klaus an der pyhrnbahn
+B37141,Sveti Ivan Žabno,Sveti Ivan Žabno,,HR,sveti ivan zabno
+B37171,Rovišće,Rovišće,,HR,rovisce
+B37181,Žabjak,Žabjak,,HR,zabjak
+B37191,Klokočevac,Klokočevac,,HR,klokocevac
+B37211,Jenbach,Jenbach,,AT,jenbach
+B37231,Haganj,Haganj,,HR,haganj
+B37531,Luka,Luka,,HR,luka
+B37631,Bukowina Tatrzańska,Bukowina Tatrzańska,,PL,bukowina tatrzanska
+B37641,Białka Tatrzańska,Białka Tatrzańska,,PL,bialka tatrzanska
+B37661,Falun,Falun,,SE,falun
+B37741,Vodňany,Vodňany,,CZ,vodnany
+B37771,San Pietro in Guarano,San Pietro in Guarano,,IT,san pietro in guarano
+B37781,Valle Fontana,Valle Fontana,,IT,valle fontana
+B37791,Quattromiglia,Quattromiglia,,IT,quattromiglia
+B37801,Grisolia,Grisolia,,IT,grisolia
+B37811,Praia a Mare,Praia a Mare,,IT,praia a mare
+B37821,Cittadella del Capo,Cittadella del Capo,,IT,cittadella del capo
+B37831,San Fili,San Fili,,IT,san fili
+B37841,Gizzeria Lido,Gizzeria Lido,,IT,gizzeria lido
+B37851,Falerna Marina,Falerna Marina,,IT,falerna marina
+B37871,Campora San Giovanni,Campora San Giovanni,,IT,campora san giovanni
+B37881,Belmonte,Belmonte,,IT,belmonte
+B37891,Longobardi Marina,Longobardi Marina,,IT,longobardi marina
+B37901,Fiumefreddo,Fiumefreddo,,IT,fiumefreddo bruzio
+B37911,Torremezzo di Falconara,Torremezzo di Falconara,,IT,torremezzo di falconara
+B37921,"San Lucido, FL","San Lucido, FL",,IT,san lucido
+B37931,Cirella,Cirella,,IT,cirella
+B37941,Laise,Laise,,IT,laise
+B38491,Bitola,Bitola,,MK,bitola
+B38501,Prilep,Prilep,,MK,prilep
+B38511,Makedonski Brod,Makedonski Brod,,MK,makedonski brod
+B38521,Kičevo,Kičevo,,MK,kicevo
+B38531,Gostivar,Gostivar,,MK,gostivar
+B38541,Tetovo,Tetovo,,MK,tetovo
+B38551,Struga,Struga,,MK,struga
+B38561,Veles,Veles,,MK,veles
+B38571,Ohrid,Ohrid,,MK,ohrid
+B38581,Debar,Debar,,MK,debar
+B38641,Jelšava,Jelšava,,SK,jelsava
+B38691,Porto Cesareo,Porto Cesareo,,IT,porto cesareo
+B38721,Camerino,Camerino,,IT,camerino
+B38731,Vico Equense,Vico Equense,,IT,vico equense
+B38741,Castellammare di Stabia,Castellammare di Stabia,,IT,castellammare di stabia
+B38751,Sant'Agnello,Sant'Agnello,,IT,santagnello
+B38771,Meta,Meta,,IT,meta
+B38801,Aeropuerto de Pisa,Aeropuerto de Pisa,,IT,pisa airport
+B38821,Nocera Inferiore,Nocera Inferiore,,IT,nocera inferiore
+B38891,Viterbo,Viterbo,,IT,viterbo
+B38901,Casale Monferrato,Casale Monferrato,,IT,casale monferrato
+B39161,Vercelli,Vercelli,,IT,vercelli
+B39231,Gubbio,Gubbio,,IT,gubbio
+B39311,Mrkonjić Grad,Mrkonjić Grad,,BA,mrkonjic grad
+B39361,Ilidža,Ilidža,,BA,ilidza
+B39371,Bočac,Bočac,,BA,bocac
+B39571,Hendaya,Hendaya,,FR,hendaye
+B39761,Jastrowie,Jastrowie,,PL,jastrowie
+B40011,Tallinn,Tallinn,,EE,tallinn
+B40021,Tartu,Tartu,,EE,tartu
+B40031,Pärnu,Pärnu,,EE,parnu
+B40051,Breznički Hum,Breznički Hum,,HR,breznicki hum
+B40061,Tirana,Tirana,,AL,tirana
+B40071,Durrës,Durrës,,AL,durres
+B40081,Tesalónica,Tesalónica,,GR,thessaloniki
+B40091,Rieti,Rieti,,IT,rieti
+B40101,Portogruaro,Portogruaro,,IT,portogruaro
+B40111,Kamienna Góra,Kamienna Góra,,PL,kamienna gora
+B40121,Lubawka,Lubawka,,PL,lubawka
+B40131,Acıgöl,Acıgöl,,TR,acigol
+B40141,Adana,Adana,,TR,adana
+B40151,Estambul Europa,Estambul Europa,,TR,istanbul avrupa
+B40161,Afion,Afion,,TR,afyon
+B40171,Ağrı,Ağrı,,TR,agri
+B40181,Akçaabat,Akçaabat,,TR,akcaabat
+B40191,Akçakoca,Akçakoca,,TR,akcakoca
+B40201,Akçay,Akçay,,TR,akcay
+B40211,Akdağmadeni,Akdağmadeni,,TR,akdagmadeni
+B40221,Akhisar,Akhisar,,TR,akhisar
+B40231,Aksaray,Aksaray,,TR,aksaray
+B40241,Akşehir,Akşehir,,TR,aksehir
+B40281,Alanya,Alanya,,TR,alanya
+B40291,Alaplí,Alaplí,,TR,alapli
+B40301,Alaşehir,Alaşehir,,TR,alasehir
+B40311,Aliağa,Aliağa,,TR,aliaga
+B40331,Altınoluk,Altınoluk,,TR,altinoluk
+B40361,Amasra,Amasra,,TR,amasra
+B40371,Amasya,Amasya,,TR,amasya
+B40381,Ankara,Ankara,,TR,ankara
+B40391,Antalya,Antalya,,TR,antalya
+B40401,Araç,Araç,,TR,arac
+B40411,Araklı,Araklı,,TR,arakli
+B40431,Aşkale,Aşkale,,TR,askale
+B40441,Avanos,Avanos,,TR,avanos
+B40451,Aydín,Aydín,,TR,aydin
+B40491,Tavas,Tavas,,TR,tavas
+B40501,Zara,Zara,,TR,zara
+B40511,Yıldızeli,Yıldızeli,,TR,yildizeli
+B40521,Yenice (Çanakkale),Yenice (Çanakkale),,TR,yenice anakkale
+B40531,Yeniçağa,Yeniçağa,,TR,yenicaga
+B40541,Yatağan,Yatağan,,TR,yatagan
+B40561,Vakfıkebir,Vakfıkebir,,TR,vakfikebir
+B40581,Ürgüp,Ürgüp,,TR,urgup
+B40601,Tosya,Tosya,,TR,tosya
+B40611,Tirebolu,Tirebolu,,TR,tirebolu
+B40621,Tercan,Tercan,,TR,tercan
+B40631,Tefenni,Tefenni,,TR,tefenni
+B40641,Ardeşen,Ardeşen,,TR,ardesen
+B40651,Banaz,Banaz,,TR,banaz
+B40671,Beşikdüzü,Beşikdüzü,,TR,besikduzu
+B40681,Bolvadin,Bolvadin,,TR,bolvadin
+B40711,Çan,Çan,,TR,can
+B40721,Çandarlı,Çandarlı,,TR,candarli
+B40741,Çavdír,Çavdír,,TR,cavdir
+B40751,Çay,Çay,,TR,cay
+B40761,Çayeli,Çayeli,,TR,cayeli
+B40771,Çeşme,Çeşme,,TR,cesme
+B40781,Cide,Cide,,TR,cide
+B40801,Chine,Chine,,TR,cine
+B40811,Dalaman,Dalaman,,TR,dalaman
+B40831,Dikili,Dikili,,TR,dikili
+B40841,Dinar,Dinar,,TR,dinar
+B40851,Datça,Datça,,TR,datca
+B40891,Emet,Emet,,TR,emet
+B40901,Emirdağ,Emirdağ,,TR,emirdag
+B40911,Erdek,Erdek,,TR,erdek
+B40921,Erfelek,Erfelek,,TR,erfelek
+B40951,Ezine,Ezine,,TR,ezine
+B40961,Finike,Finike,,TR,finike
+B40981,Gerze,Gerze,,TR,gerze
+B40991,Gevaş,Gevaş,,TR,gevas
+B41001,Geyikli,Geyikli,,TR,geyikli
+B41021,Göreme,Göreme,,TR,goreme
+B41031,Gülşehir,Gülşehir,,TR,gulsehir
+B41051,Görele,Görele,,TR,gorele
+B41061,Güroymak,Güroymak,,TR,guroymak
+B41071,Gürün,Gürün,,TR,gurun
+B41081,Hacıbektaş,Hacıbektaş,,TR,hacibektas
+B41091,Havza,Havza,,TR,havza
+B41101,Hopa,Hopa,,TR,hopa
+B41121,Imamoğlu,Imamoğlu,,TR,imamoglu
+B41131,İmranlı,İmranlı,,TR,imranli
+B41161,Iznik,Iznik,,TR,iznik
+B41171,Kalkan,Kalkan,,TR,kalkan
+B41181,Karapınar,Karapınar,,TR,karapinar
+B41191,Kavak,Kavak,,TR,kavak
+B41201,Kayaş,Kayaş,,TR,kayas
+B41221,Kemer,Kemer,,TR,kemer
+B41231,Kovancılar,Kovancılar,,TR,kovancilar
+B41241,Köyceğiz,Köyceğiz,,TR,koycegiz
+B41251,Kozcağız,Kozcağız,,TR,kozcagiz
+B41261,Küçükkuyu,Küçükkuyu,,TR,kucukkuyu
+B41271,Kula,Kula,,TR,kula tr
+B41281,Lapseki,Lapseki,,TR,lapseki
+B41291,Mengen,Mengen,,TR,mengen tr
+B41301,Mucur,Mucur,,TR,mucur
+B41311,Of,Of,,TR,of
+B41331,Özdere,Özdere,,TR,ozdere
+B41341,Perşembe,Perşembe,,TR,persembe
+B41351,Pazar,Pazar,,TR,pazar
+B41381,Sarayköy,Sarayköy,,TR,saraykoy
+B41391,Sarımsaklı,Sarımsaklı,,TR,sarimsakli
+B41401,Şarkikaraağaç,Şarkikaraağaç,,TR,sarkikaraagac
+B41411,Şarkışla,Şarkışla,,TR,sarkisla
+B41421,Seferihisar,Seferihisar,,TR,seferihisar
+B41431,Selçuk,Selçuk,,TR,selcuk
+B41451,Solhan,Solhan,,TR,solhan
+B41471,Sungurlu,Sungurlu,,TR,sungurlu
+B41481,Sürmene,Sürmene,,TR,surmene
+B41491,Suşehri,Suşehri,,TR,susehri
+B41501,Susurluk,Susurluk,,TR,susurluk
+B41502,Arhavi,Arhavi,,TR,arhavi
+B41512,Artvin,Artvin,,TR,artvin
+B41522,Ayvalık,Ayvalık,,TR,ayvalik
+B41542,Balikesir,Balikesir,,TR,balikesir
+B41552,Bandırma,Bandırma,,TR,bandirma
+B41562,Bartın,Bartın,,TR,bartin
+B41572,Beyşehir,Beyşehir,,TR,beysehir
+B41582,Biga,Biga,,TR,biga
+B41592,Bilecik,Bilecik,,TR,bilecik
+B41602,Bingöl,Bingöl,,TR,bingol
+B41612,Bitlis,Bitlis,,TR,bitlis
+B41622,Bodrum,Bodrum,,TR,bodrum
+B41632,Bolu,Bolu,,TR,bolu
+B41652,Bozüyük,Bozüyük,,TR,bozuyuk
+B41662,Bucak,Bucak,,TR,bucak
+B41672,Bulancak,Bulancak,,TR,bulancak
+B41682,Burdur,Burdur,,TR,burdur
+B41692,Burhaniye,Burhaniye,,TR,burhaniye
+B41702,Bursa,Bursa,,TR,bursa
+B41712,Çanakkale,Çanakkale,,TR,canakkale
+B41722,Çarşamba,Çarşamba,,TR,carsamba
+B41732,Çaycuma,Çaycuma,,TR,caycuma
+B41742,Ceyhan,Ceyhan,,TR,ceyhan
+B41762,Çivril,Çivril,,TR,civril
+B41772,Çorum,Çorum,,TR,corum
+B41792,Denizli,Denizli,,TR,denizli
+B41802,Devrek,Devrek,,TR,devrek
+B41812,Didim,Didim,,TR,didim
+B41822,Dörtyol,Dörtyol,,TR,dortyol
+B41832,Düzce,Düzce,,TR,duzce
+B41842,Düziçi,Düziçi,,TR,duzici
+B41852,Edremit,Edremit,,TR,edremit
+B41862,Elazığ,Elazığ,,TR,elazig
+B41882,Erciş,Erciş,,TR,ercis
+B41892,Erdemli,Erdemli,,TR,erdemli
+B41902,Ereğli_Kdz,Ereğli_Kdz,,TR,eregli kdz
+B41912,"Ereğli, Konya","Ereğli, Konya",,TR,eregli konya
+B41922,Erzincan,Erzincan,,TR,erzincan
+B41932,Erzurum,Erzurum,,TR,erzurum
+B41942,Eskişehir,Eskişehir,,TR,eskisehir
+B41952,Fatsa,Fatsa,,TR,fatsa
+B41962,Fethiye,Fethiye,,TR,fethiye
+B41972,Gaziantep,Gaziantep,,TR,gaziantep
+B41992,Gebze,Gebze,,TR,gebze
+B42002,Gemlik,Gemlik,,TR,gemlik
+B42012,Giresun,Giresun,,TR,giresun
+B42022,Gölcük,Gölcük,,TR,golcuk
+B42032,Gönen,Gönen,,TR,gonen
+B42052,Gümüşhane,Gümüşhane,,TR,gumushane
+B42062,Hatay,Hatay,,TR,hatay
+B42072,Ilgín,Ilgín,,TR,ilgin
+B42082,Inegöl,Inegöl,,TR,inegol
+B42102,İskenderun,İskenderun,,TR,iskenderun
+B42112,Isparta,Isparta,,TR,isparta
+B42122,Esmirna,Esmirna,,TR,izmir
+B42142,Kadirli,Kadirli,,TR,kadirli
+B42152,Kahramanmaraş,Kahramanmaraş,,TR,kahramanmaras
+B42162,Karabük,Karabük,,TR,karabuk
+B42172,Karacabey,Karacabey,,TR,karacabey
+B42182,Karaman,Karaman,,TR,karaman
+B42192,Kaş,Kaş,,TR,kas
+B42202,Kastamonu,Kastamonu,,TR,kastamonu
+B42212,Kayseri,Kayseri,,TR,kayseri
+B42232,Kırıkhan,Kırıkhan,,TR,kirikhan
+B42242,Kırıkkale,Kırıkkale,,TR,kirikkale
+B42252,Kırşehir,Kırşehir,,TR,kirsehir
+B42262,Kocaeli,Kocaeli,,TR,kocaeli
+B42272,Konya,Konya,,TR,konya
+B42282,Muş,Muş,,TR,mus
+B42292,Kütahya,Kütahya,,TR,kutahya
+B42302,Malatya,Malatya,,TR,malatya
+B42312,Manavgat,Manavgat,,TR,manavgat
+B42322,Manisa,Manisa,,TR,manisa
+B42332,Mersin,Mersin,,TR,mersin
+B42342,Muğla,Muğla,,TR,mugla
+B42352,Nevşehir,Nevşehir,,TR,nevsehir
+B42362,Niğde,Niğde,,TR,nigde
+B42372,Ordu,Ordu,,TR,ordu
+B42382,Osmaniye,Osmaniye,,TR,osmaniye
+B42392,Rize,Rize,,TR,rize
+B42402,Sakarya,Sakarya,,TR,sakarya
+B42412,Samsun,Samsun,,TR,samsun
+B42422,Sinop,Sinop,,TR,sinop
+B42432,Sivas,Sivas,,TR,sivas
+B42442,Sant Julià de Lòria,Sant Julià de Lòria,,AD,sant julia de loria
+B42452,Tarsus,Tarsus,,TR,tarsus
+B42462,Tokat,Tokat,,TR,tokat
+B42472,Trabzon,Trabzon,,TR,trabzon
+B42482,Uşak,Uşak,,TR,usak
+B42492,Van,Van,,TR,van
+B42502,Yalova,Yalova,,TR,yalova
+B42512,Yozgat,Yozgat,,TR,yozgat
+B42522,Zonguldak,Zonguldak,,TR,zonguldak
+B42532,Turgutlu,Turgutlu,,TR,turgutlu
+B42542,Kozan,Kozan,,TR,kozan
+B42562,Kumluca,Kumluca,,TR,kumluca
+B42572,Kuşadası,Kuşadası,,TR,kusadasi
+B42582,M.Kemal Paşa,M.Kemal Paşa,,TR,mkemal pasa
+B42592,Marmaris,Marmaris,,TR,marmaris
+B42612,Merzifon,Merzifon,,TR,merzifon
+B42622,Milas,Milas,,TR,milas
+B42642,Nazilli,Nazilli,,TR,nazilli
+B42652,Orhangazi,Orhangazi,,TR,orhangazi
+B42662,Ortaca,Ortaca,,TR,ortaca
+B42672,Patnos,Patnos,,TR,patnos
+B42682,Polatlí,Polatlí,,TR,polatli
+B42692,Safranbolu,Safranbolu,,TR,safranbolu
+B42702,Salihli,Salihli,,TR,salihli
+B42712,Sandıklı,Sandıklı,,TR,sandikli
+B42722,Serik,Serik,,TR,serik
+B42732,Söke,Söke,,TR,soke
+B42742,Sorgun,Sorgun,,TR,sorgun
+B42752,Tatvan,Tatvan,,TR,tatvan
+B42762,Tavşanlı,Tavşanlı,,TR,tavsanli
+B42772,Tekkeköy,Tekkeköy,,TR,tekkekoy
+B42782,Terme,Terme,,TR,terme
+B42792,Urla,Urla,,TR,urla
+B42802,Turhal,Turhal,,TR,turhal
+B42812,Ünye,Ünye,,TR,unye
+B42822,Yenişehir (Bursa),Yenişehir (Bursa),,TR,yenisehir bursa
+B42831,Kozlu,Kozlu,,TR,kozlu
+B42851,Ringe,Ringe,,DK,ringe
+B42881,Tekirdağ,Tekirdağ,,TR,tekirdag
+B42891,Çankırı,Çankırı,,TR,cankiri
+B42921,Sejny,Sejny,,PL,sejny
+B42961,Vrgorac,Vrgorac,,HR,vrgorac
+B43031,Zagvozd,Zagvozd,,HR,zagvozd
+B43051,Karamürsel,Karamürsel,,TR,karamrsel
+B43061,Tučepi,Tučepi,,HR,tucepi
+B43071,Podgora,Podgora,,HR,podgora
+B43081,Igrane,Igrane,,HR,igrane
+B43091,Živogošće,Živogošće,,HR,zivogosce
+B43101,Gradac,Gradac,,HR,gradac
+B43121,Leeds,Leeds,,GB,leeds
+B43131,Bristol,Bristol,,GB,bristol
+B43141,Sheffield,Sheffield,,GB,sheffield
+B43161,Guildford,Guildford,,GB,guildford
+B43171,Wisła,Wisła,,PL,wisla
+B43241,Šmrika,Šmrika,,HR,smrika
+B43251,Jadranovo,Jadranovo,,HR,jadranovo
+B43261,Dramalj,Dramalj,,HR,dramalj
+B43381,Siauliai,Siauliai,,LT,siauliai
+B43391,Trakai,Trakai,,LT,trakai
+B43401,Alytus,Alytus,,LT,alytus
+B43411,Jelgava,Jelgava,,LV,jelgava
+B43421,Payas,Payas,,TR,payas
+B43501,Bergama,Bergama,,TR,bergama
+B43511,Larissa,Larissa,,GR,larissa
+B43521,Atenas,Atenas,,GR,athens
+B43531,Lamia,Lamia,,GR,lamia
+B43551,Kavala,Kavala,,GR,kavala
+B43571,Chernihiv,Chernihiv,,UA,chernihiv
+B43581,Anamur,Anamur,,TR,anamur
+B43591,Bayburt,Bayburt,,TR,bayburt
+B43611,Katerini,Katerini,,GR,katerini
+B43631,Aleksinac,Aleksinac,,RS,aleksinac
+B43721,Kurucaşile,Kurucaşile,,TR,kurucasile
+B43811,Kupferzell,Kupferzell,,DE,kupferzell hohenlohe
+B43821,Nova Topola,Nova Topola,,BA,nova topola
+B43861,Vinac,Vinac,,BA,vinac
+B43871,Torlakovac,Torlakovac,,BA,torlakovac
+B43881,Babino Selo,Babino Selo,,BA,babino selo
+B43891,Turbe,Turbe,,BA,turbe
+B43901,Han Ploča,Han Ploča,,BA,han ploca
+B43911,Ulcinj,Ulcinj,,ME,ulcinj
+B43921,Rottweil,Rottweil,,DE,rottweil
+B43971,Hadžići,Hadžići,,BA,hadzici
+B43991,Kaonik,Kaonik,,BA,kaonik
+B44011,Bačka Topola,Bačka Topola,,RS,backa topola
+B44021,Paços de Ferreira,Paços de Ferreira,,PT,pacos de ferreira
+B44201,Lancaster,Lancaster,,GB,lancaster
+B44241,Užice,Užice,,RS,uzice
+B44261,Lazarevac,Lazarevac,,RS,lazarevac
+B44271,Gornji Milanovac,Gornji Milanovac,,RS,gornji milanovac
+B44281,Raška,Raška,,RS,raka
+B44291,Jagodina,Jagodina,,RS,jagodina
+B44301,Ćuprija,Ćuprija,,RS,uprija
+B44311,Paraćin,Paraćin,,RS,parain
+B44321,Niš,Niš,,RS,ni
+B44331,Leskovac,Leskovac,,RS,leskovac
+B44341,Vranje,Vranje,,RS,vranje
+B44351,Bujanovac,Bujanovac,,RS,bujanovac
+B44371,Donji Milanovac,Donji Milanovac,,RS,donji milanovac
+B44381,Kladovo,Kladovo,,RS,kladovo
+B44401,Fındıklı,Fındıklı,,TR,fndkl
+B44421,Tylicz,Tylicz,,PL,tylicz
+B44431,Czchów,Czchów,,PL,czchow
+B44481,Sant Feliu de Guíxols,Sant Feliu de Guíxols,,ES,sant feliu de guixols
+B44491,Olot,Olot,,ES,olot
+B44501,Vic,Vic,,ES,vic
+B44511,Manresa,Manresa,,ES,manresa
+B44521,Cervera,Cervera,,ES,cervera
+B44531,Tárrega,Tárrega,,ES,trrega
+B44541,Mollerusa,Mollerusa,,ES,mollerusa
+B44571,Ivano-Frankivsk,Ivano-Frankivsk,,UA,ivano frankivsk
+B44581,Lutsk,Lutsk,,UA,lutsk
+B44591,Zagreb Dubrava,Zagreb Dubrava,,HR,zagreb dubrava
+B44601,Soblinec,Soblinec,,HR,soblinec
+B44611,Belovar,Belovar,,HR,belovar
+B44621,Goričica,Goričica,,HR,goriica
+B44631,Donja Zelina,Donja Zelina,,HR,donja zelina
+B44661,Borçka,Borçka,,TR,borka
+B44811,Pasinler,Pasinler,,TR,pasinler
+B44841,Eynesil,Eynesil,,TR,eynesil
+B44911,Seydişehir,Seydişehir,,TR,seydiehir
+B45001,Hisarcík,Hisarcík,,TR,hisarck
+B45011,Horasan,Horasan,,TR,horasan
+B45141,Torul,Torul,,TR,torul
+B45351,Mercan,Mercan,,TR,mercan
+B45391,Blaževdol,Blaževdol,,HR,blaevdol
+B45401,Sv. Ivan Zelina,Sv. Ivan Zelina,,HR,sv ivan zelina
+B45411,Hrastje,Hrastje,,HR,hrastje
+B45421,Komin,Komin,,HR,komin
+B45431,Bisag,Bisag,,HR,bisag
+B45441,Breznica,Breznica,,HR,breznica
+B45451,Paka,Paka,,HR,paka
+B45461,Presečno,Presečno,,HR,preseno
+B45471,Varaždin Breg,Varaždin Breg,,HR,varadin breg
+B45481,Kuršanec,Kuršanec,,HR,kuranec
+B45491,Pušćine,Pušćine,,HR,puine
+B45501,Nedelišće,Nedelišće,,HR,nedelie
+B45741,Nova Bila,Nova Bila,,BA,nova bila
+B45831,Otočac,Otočac,,HR,otoac
+B45981,Golubac,Golubac,,RS,golubac
+B45991,Trajanova Tabla,Trajanova Tabla,,RS,trajanova tabla
+B46001,Kruševac,Kruševac,,RS,kruevac
+B46011,Berane,Berane,,ME,berane
+B46021,Mojkovac,Mojkovac,,ME,mojkovac
+B46031,Kolašin,Kolašin,,ME,kolain
+B46041,Prijepolje,Prijepolje,,RS,prijepolje
+B46051,Bijelo Polje,Bijelo Polje,,ME,bijelo polje
+B46061,Cetinje,Cetinje,,ME,cetinje
+B46071,Podgorica,Podgorica,,ME,podgorica
+B46081,Rožaje,Rožaje,,ME,roaje
+B46101,Yasinya,Yasinya,,UA,yasinya
+B46121,Ražanj,Ražanj,,RS,raanj
+B46131,Požega (Serbia),Požega (Serbia),,RS,poega serbia
+B46141,Trstenik,Trstenik,,RS,trstenik
+B46151,Vrnjačka Banja,Vrnjačka Banja,,RS,vrnjaka banja
+B46161,Ribariće,Ribariće,,RS,ribarie
+B46171,Nova Varoš,Nova Varoš,,RS,nova varo
+B46531,Altınova (Ayvalík),Altınova (Ayvalík),,TR,altnova ayvalk
+B46541,Leicester,Leicester,,GB,leicester
+B46561,Newcastle-upon-Tyne,Newcastle-upon-Tyne,,GB,newcastle upon tyne
+B46571,Derby,Derby,,GB,derby
+B46581,Nottingham,Nottingham,,GB,nottingham
+B46591,Bradford,Bradford,,GB,bradford
+B46601,Cambridge,Cambridge,,GB,cambridge
+B46611,Norwich,Norwich,,GB,norwich
+B46621,York,York,,GB,york
+B46631,Middlesbrough,Middlesbrough,,GB,middlesbrough
+B46641,Sunderland,Sunderland,,GB,sunderland
+B46651,Thetford,Thetford,,GB,thetford
+B46661,Poole,Poole,,GB,poole
+B46671,Southampton,Southampton,,GB,southampton
+B46681,Swansea,Swansea,,GB,swansea
+B46691,Cardiff,Cardiff,,GB,cardiff
+B46701,Brighton,Brighton,,GB,brighton
+B46721,Loughborough,Loughborough,,GB,loughborough
+B46872,Dębno,Dębno,,PL,debno
+B46882,Kostrzyn nad Odrá,Kostrzyn nad Odrá,,PL,kostrzyn nad odra
+B46891,Glasgow,Glasgow,,GB,glasgow
+B46901,Plymouth,Plymouth,,GB,plymouth
+B46911,Bournemouth,Bournemouth,,GB,bournemouth
+B46921,Edimburgo,Edimburgo,,GB,edinburgh
+B46931,Cheltenham,Cheltenham,,GB,cheltenham
+B46941,Bath,Bath,,GB,bath
+B46951,Oxford,Oxford,,GB,oxford
+B46981,Nevesinje,Nevesinje,,BA,nevesinje
+B46991,Trebinje,Trebinje,,BA,trebinje
+B47001,Bileća,Bileća,,BA,bilea
+B47011,Gacko,Gacko,,BA,gacko
+B47021,Višegrad,Višegrad,,BA,viegrad
+B47031,Foča,Foča,,BA,foa
+B47041,Goražde,Goražde,,BA,gorade
+B47111,Kula,Kula,,RS,kula rs
+B47121,Vrbas,Vrbas,,RS,vrbas
+B47131,Srbobran,Srbobran,,RS,srbobran
+B47351,Bridgend,Bridgend,,GB,bridgend
+B47361,Newport (Gales del Sur),Newport (Gales del Sur),,GB,newport south wales
+B47371,Estación TCDD de Eskişehir,Estación TCDD de Eskişehir,,TR,eskiehir tcdd gar
+B47391,Ljig,Ljig,,RS,ljig
+B47701,Čimelice,Čimelice,,CZ,imelice
+B47711,Protivín,Protivín,,CZ,protivn
+B47881,Castrovillari-Frascineto,Castrovillari-Frascineto,,IT,castrovillari frascineto
+B47891,Aeropuerto de Londres Heathrow (LHR),Aeropuerto de Londres Heathrow (LHR),,GB,london heathrow airport
+B47901,Aeropuerto de Londres Stansted,Aeropuerto de Londres Stansted,,GB,london stansted airport
+B47911,Aeropuerto de Londres Gatwick,Aeropuerto de Londres Gatwick,,GB,london gatwick airport
+B47921,Aeropuerto de Londres Luton,Aeropuerto de Londres Luton,,GB,london luton airport
+B47931,Aeropuerto de Manchester,Aeropuerto de Manchester,,GB,manchester airport
+B47951,Armação de Pera,Armação de Pera,,PT,armacao de pera
+B47961,Chester,Chester,,GB,chester
+B47971,Warrington,Warrington,,GB,warrington
+B48321,Sandanski,Sandanski,,BG,sandanski
+B50871,Wellington,Wellington,,GB,wellington
+B50881,Taunton,Taunton,,GB,taunton
+B50891,North Petherton,North Petherton,,GB,north petherton
+B50951,Bridgwater,Bridgwater,,GB,bridgwater
+B50961,Glastonbury,Glastonbury,,GB,glastonbury
+B50971,Wells,Wells,,GB,wells
+B50981,Shepton Mallet,Shepton Mallet,,GB,shepton mallet
+B50991,Ilminster,Ilminster,,GB,ilminster
+B51001,Frome,Frome,,GB,frome
+B51011,South Petherton,South Petherton,,GB,south petherton
+B51021,Yeovil,Yeovil,,GB,yeovil
+B51031,Ilchester,Ilchester,,GB,ilchester
+B51041,Wincanton,Wincanton,,GB,wincanton
+B51051,Calle,Calle,,GB,street
+B51061,Municipio de Warminster,Municipio de Warminster,,GB,warminster
+B51071,Codford,Codford,,GB,codford
+B51081,Amesbury,Amesbury,,GB,amesbury
+B52761,Aljezur,Aljezur,,PT,aljezur
+B52821,Batalha,Batalha,,PT,batalha
+B52911,Elvas,Elvas,,PT,elvas
+B52921,Famalicão,Famalicão,,PT,famalicao
+B52951,Lagoa,Lagoa,,PT,lagoa
+B52971,Marinha Grande,Marinha Grande,,PT,marinha grande
+B52991,Monte Gordo,Monte Gordo,,PT,monte gordo
+B53011,Montemor-o-Novo,Montemor-o-Novo,,PT,montemor o novo
+B53031,Odeceixe,Odeceixe,,PT,odeceixe
+B53051,Olhão,Olhão,,PT,olhao
+B53081,Peniche,Peniche,,PT,peniche
+B53111,Proença-a-Nova,Proença-a-Nova,,PT,proenca a nova
+B53121,Quarteira,Quarteira,,PT,quarteira
+B53151,Río Maior,Río Maior,,PT,rio maior
+B53201,São Martinho do Porto,São Martinho do Porto,,PT,so martinho do porto
+B53211,São Pedro do Sul,São Pedro do Sul,,PT,so pedro do sul
+B53221,Sertã,Sertã,,PT,sert
+B53241,Sines,Sines,,PT,sines
+B53271,Vila Nova de Milfontes,Vila Nova de Milfontes,,PT,vila nova milfontes
+B53301,Vilamoura,Vilamoura,,PT,vilamoura
+B53311,Vouzela,Vouzela,,PT,vouzela
+B53321,Zambujeira do Mar,Zambujeira do Mar,,PT,zambujeira do mar
+B53331,Chesterfield,Chesterfield,,GB,chesterfield
+B53361,Chippenham,Chippenham,,GB,chippenham
+B53371,Swindon,Swindon,,GB,swindon
+B53381,Reading,Reading,,GB,reading
+B53391,Finisterre,Finisterre,,ES,finisterre
+B53401,Stryi,Stryi,,UA,stryi
+B53421,Othery,Othery,,GB,othery
+B53441,Pančevo,Pančevo,,RS,panevo
+B53451,Lauria - Galdo,Lauria - Galdo,,IT,lauria galdo
+B53491,Montecassiano,Montecassiano,,IT,montecassiano
+B53501,Montefano,Montefano,,IT,montefano
+B53511,Passatempo,Passatempo,,IT,passatempo
+B53521,San Biagio,San Biagio,,IT,san biagio
+B53531,Morrovalle,Morrovalle,,IT,morrovalle
+B53541,Montecosaro,Montecosaro,,IT,montecosaro
+B53551,Santa María Aparente,Santa María Aparente,,IT,santa maria apparente
+B53561,Bolognola,Bolognola,,IT,bolognola
+B53571,San Lorenzo al Lago,San Lorenzo al Lago,,IT,san lorenzo al lago
+B53581,Fiastra,Fiastra,,IT,fiastra
+B53601,Nemi,Nemi,,IT,nemi
+B53611,Fiordimonte,Fiordimonte,,IT,fiordimonte
+B53621,Pievebovigliana,Pievebovigliana,,IT,pievebovigliana
+B53631,Visso,Visso,,IT,visso
+B53651,Pieve Torina,Pieve Torina,,IT,pieve torina
+B53661,Caldarola,Caldarola,,IT,caldarola
+B53671,Belforte del Chienti,Belforte del Chienti,,IT,belforte del chienti
+B56671,Járkov,Járkov,,UA,kharkiv
+B56681,Poltava,Poltava,,UA,poltava
+B56691,Montalto,Montalto,,IT,montalto
+B59531,Pessat-Villeneuve,Pessat-Villeneuve,,FR,pessat villeneuve
+B59551,Kalush,Kalush,,UA,kalush
+B59581,Ipswich,Ipswich,,GB,ipswich
+B59771,Oporto (Aeropuerto),Oporto (Aeropuerto),,PT,porto airport
+B59991,Helsinki,Helsinki,,FI,helsinki
+B60061,Tromsø,Tromsø,,NO,troms
+B60091,Bergen,Bergen,,NO,bergen
+B60111,Enånger,Enånger,,SE,enanger
+B60121,Torsboda,Torsboda,,SE,torsboda
+B60131,Stirling,Stirling,,GB,stirling
+B60141,Perth,Perth,,GB,perth
+B60151,Aberdeen,Aberdeen,,GB,aberdeen
+B60881,Aeropuerto de Varsovia (WAW),Aeropuerto de Varsovia (WAW),,PL,warsaw airport 1
+B60891,Aeropuerto de Gdańsk,Aeropuerto de Gdańsk,,PL,gdansk airport
+B60941,Zaporizhzhia,Zaporizhzhia,,UA,zaporizhzhia
+B60951,Dnipro,Dnipro,,UA,dnipro
+B60961,Lubny,Lubny,,UA,lubny
+B60991,Piriatin,Piriatin,,UA,pyriatyn
+B61011,Mykolaiv,Mykolaiv,,UA,mykolaiv
+B61051,Kuševac,Kuševac,,HR,kusevac
+B61061,Tomašanci,Tomašanci,,HR,tomasanci
+B61071,Široko Polje,Široko Polje,,HR,siroko polje
+B61081,Vuka,Vuka,,HR,vuka
+B61091,Beketinci,Beketinci,,HR,beketinci
+B61101,Čepin,Čepin,,HR,cepin
+B61111,Kneževo,Kneževo,,HR,knezevo
+B61121,Branjin Vrh,Branjin Vrh,,HR,branjin vrh
+B61131,Kozarac,Kozarac,,HR,kozarac
+B61141,Čeminac,Čeminac,,HR,ceminac
+B61151,Darda,Darda,,HR,darda
+B61161,Mece,Mece,,HR,mece
+B61171,Bilje,Bilje,,HR,bilje
+B61181,Petrinja,Petrinja,,HR,petrinja
+B61191,Beravci,Beravci,,HR,beravci
+B61201,Gundinci,Gundinci,,HR,gundinci
+B61211,Štitar,Štitar,,HR,stitar
+B61221,Cerna,Cerna,,HR,cerna
+B61231,Andrijaševci,Andrijaševci,,HR,andrijasevci
+B61241,Rokovci,Rokovci,,HR,rokovci
+B61251,Piškorevci,Piškorevci,,HR,piskorevci
+B61271,Kelkit,Kelkit,,TR,kelkit
+B61381,Trsteno,Trsteno,,HR,trsteno
+B61391,Orašac,Orašac,,HR,orasac
+B61401,Zaton Veliki (Condado de Dubrovnik-Neretva),Zaton Veliki (Condado de Dubrovnik-Neretva),,HR,zaton veliki dub ner zup
+B61421,Sombor,Sombor,,RS,sombor
+B61601,Vladičin Han,Vladičin Han,,RS,vladicin han
+B61671,Netretić,Netretić,,HR,netretic
+B61681,Drage,Drage,,HR,drage
+B61691,Podorljak,Podorljak,,HR,podorljak
+B61701,Marina,Marina,,HR,marina
+B61711,Prosika,Prosika,,HR,prosika
+B61731,Doli,Doli,,HR,doli
+B61741,Rogotin,Rogotin,,HR,rogotin
+B61751,Zaostrog,Zaostrog,,HR,zaostrog
+B61761,Promajna,Promajna,,HR,promajna
+B61771,Grebaštica,Grebaštica,,HR,grebastica
+B61781,Brodarica,Brodarica,,HR,brodarica
+B61791,Kärdla,Kärdla,,EE,kardla
+B61801,Aaspere,Aaspere,,EE,aaspere
+B61811,Abja-Paluoja,Abja-Paluoja,,EE,abja paluoja
+B61821,Aburi,Aburi,,EE,aburi
+B61831,Ääsmäe,Ääsmäe,,EE,aasmae
+B61841,Ala,Ala,,EE,ala
+B61871,Assamalla,Assamalla,,EE,assamalla
+B61881,Ebavere,Ebavere,,EE,ebavere
+B61891,Ellamaa,Ellamaa,,EE,ellamaa
+B61911,Haapsalu,Haapsalu,,EE,haapsalu
+B61941,Hummuli,Hummuli,,EE,hummuli
+B61951,Jaanika,Jaanika,,EE,jaanika
+B61961,Jädivere,Jädivere,,EE,jadivere
+B61991,Jõelähtme,Jõelähtme,,EE,joelahtme
+B62011,Jõgeva,Jõgeva,,EE,jogeva
+B62021,Jõgisoo,Jõgisoo,,EE,jogisoo
+B62031,Kaarepere,Kaarepere,,EE,kaarepere
+B62051,Kabila,Kabila,,EE,kabila
+B62061,Jaakna,Jaakna,,EE,jaakna
+B62081,Kaera,Kaera,,EE,kaera
+B62091,Kahala,Kahala,,EE,kahala
+B62101,Kassinurme,Kassinurme,,EE,kassinurme
+B62111,Kerema,Kerema,,EE,kerema
+B62121,Kisuvere,Kisuvere,,EE,kisuvere
+B62151,Õssu,Õssu,,EE,ossu
+B62161,Painküla,Painküla,,EE,painkula
+B62171,Paluküla,Paluküla,,EE,palukula
+B62181,Sauga,Sauga,,EE,sauga
+B62191,Tagametsa,Tagametsa,,EE,tagametsa
+B62201,Vana-Vigala,Vana-Vigala,,EE,vana vigala
+B62211,Vigala-Vanamõisa,Vigala-Vanamõisa,,EE,vigala vanamoisa
+B62231,Valga,Valga,,EE,valga
+B62241,Haiba,Haiba,,EE,haiba
+B62261,Hellamaa,Hellamaa,,EE,hellamaa
+B62271,Helme,Helme,,EE,helme
+B62281,Heltermaa,Heltermaa,,EE,heltermaa
+B62291,Herjava,Herjava,,EE,herjava
+B62311,Erala,Erala,,EE,erala
+B62321,Ilmastalu,Ilmastalu,,EE,ilmastalu
+B62331,Käbiküla,Käbiküla,,EE,kabikula
+B62351,Kanaküla,Kanaküla,,EE,kanakula
+B62361,Kangru,Kangru,,EE,kangru
+B62371,Kärde,Kärde,,EE,karde
+B62381,Karjatnurme,Karjatnurme,,EE,karjatnurme
+B62391,Karksi,Karksi,,EE,karksi
+B62401,Karksi-Nuia,Karksi-Nuia,,EE,karksi nuia
+B62421,Kõmsi,Kõmsi,,EE,komsi
+B62431,Kemba,Kemba,,EE,kemba
+B62451,Kiiu,Kiiu,,EE,kiiu
+B62461,Kilingi-Nõmme,Kilingi-Nõmme,,EE,kilingi nomme
+B62471,Kivi-Vigala,Kivi-Vigala,,EE,kivi vigala
+B62481,Kivitammi,Kivitammi,,EE,kivitammi
+B62501,Kodasoo,Kodasoo,,EE,kodasoo
+B62511,Kodesmaa,Kodesmaa,,EE,kodesmaa
+B62531,Koonu,Koonu,,EE,koonu
+B62541,Kõpu,Kõpu,,EE,kopu
+B62561,Kuivastu,Kuivastu,,EE,kuivastu
+B62571,Kullamaa,Kullamaa,,EE,kullamaa
+B62581,Kuressaare,Kuressaare,,EE,kuressaare
+B62591,Kurista,Kurista,,EE,kurista
+B62611,Kuusalu,Kuusalu,,EE,kuusalu
+B62631,Märjamaa,Märjamaa,,EE,marjamaa
+B62651,Põlli,Põlli,,EE,polli
+B62661,Ringuta,Ringuta,,EE,ringuta
+B62671,Rummu,Rummu,,EE,rummu
+B62681,Tänassilma,Tänassilma,,EE,tanassilma
+B62701,Tarva,Tarva,,EE,tarva
+B62711,Tolli,Tolli,,EE,tolli
+B62721,Tõnumaa,Tõnumaa,,EE,tonumaa
+B62731,Vahastu,Vahastu,,EE,vahastu
+B62741,Vaimõisa,Vaimõisa,,EE,vaimoisa
+B62761,Viljandi,Viljandi,,EE,viljandi
+B62771,Are,Are,,EE,are 1
+B62781,Kadarpiku,Kadarpiku,,EE,kadarpiku
+B62791,Lähte,Lähte,,EE,lahte
+B62801,Laitse,Laitse,,EE,laitse
+B62811,Langerma,Langerma,,EE,langerma
+B62821,Lasari,Lasari,,EE,lasari
+B62831,Leszna,Leszna,,EE,lasna
+B62851,Leie,Leie,,EE,leie
+B62861,Levala,Levala,,EE,levala
+B62871,Libatse,Libatse,,EE,libatse
+B62881,Lihula,Lihula,,EE,lihula
+B62891,Liiapeksi,Liiapeksi,,EE,liiapeksi
+B62901,Liiguste,Liiguste,,EE,liiguste
+B62911,Liiva,Liiva,,EE,liiva
+B62931,Linnuse,Linnuse,,EE,linnuse
+B62941,Loomse,Loomse,,EE,loomse
+B62981,Metsalaane,Metsalaane,,EE,metsalaane
+B62991,Metsanurga,Metsanurga,,EE,metsanurga
+B63001,Mullavere,Mullavere,,EE,mullavere
+B63021,Nava,Nava,,EE,nava
+B63041,Nõo,Nõo,,EE,noo
+B63051,Nurme,Nurme,,EE,nurme
+B63061,Rakvere,Rakvere,,EE,rakvere
+B63091,Linna,Linna,,EE,linna
+B63101,Allikmaa,Allikmaa,,EE,allikmaa
+B63111,Aruküla,Aruküla,,EE,arukula
+B63121,Hingu,Hingu,,EE,hingu
+B63131,Kuke,Kuke,,EE,kuke
+B63151,Leibre,Leibre,,EE,leibre
+B63161,Vilumäe,Vilumäe,,EE,vilumae
+B63171,Vaimastvere,Vaimastvere,,EE,vaimastvere
+B63181,Tõrva,Tõrva,,EE,torva
+B63191,Sõtke,Sõtke,,EE,sotke
+B63201,Saunja,Saunja,,EE,saunja
+B63211,Sääla,Sääla,,EE,saala
+B63221,Risti,Risti,,EE,risti
+B63241,Rehemäe,Rehemäe,,EE,rehemae
+B63251,Ratla,Ratla,,EE,ratla
+B63261,Rakke,Rakke,,EE,rakke
+B63281,Puhtaleiva,Puhtaleiva,,EE,puhtaleiva
+B63291,Puhja,Puhja,,EE,puhja
+B63301,Pikkjärve,Pikkjärve,,EE,pikkjarve
+B63311,Pikasilla,Pikasilla,,EE,pikasilla
+B63321,Piiri,Piiri,,EE,piiri
+B63331,Pihla,Pihla,,EE,pihla
+B63371,Pälli,Pälli,,EE,palli
+B63381,Palivere,Palivere,,EE,palivere
+B63391,Palade,Palade,,EE,palade
+B63401,Päide,Päide,,EE,paide
+B63411,Paeküla,Paeküla,,EE,paekula
+B63421,Orissaare,Orissaare,,EE,orissaare
+B63431,Orgita,Orgita,,EE,orgita
+B63441,Oese,Oese,,EE,oese
+B63451,Mustla,Mustla,,EE,mustla
+B63461,Turba,Turba,,EE,turba
+B63471,Võntküla,Võntküla,,EE,vontkula
+B63491,Vana-Võidu,Vana-Võidu,,EE,vana voidu
+B63501,Valgejõe,Valgejõe,,EE,valgejoe
+B63521,Tõrremäe,Tõrremäe,,EE,torremae
+B63531,Tihemetsa,Tihemetsa,,EE,tihemetsa
+B63541,Tiduvere,Tiduvere,,EE,tiduvere
+B63551,Tagavere,Tagavere,,EE,tagavere
+B63561,Taebla,Taebla,,EE,taebla
+B63571,Tabivere,Tabivere,,EE,tabivere
+B63581,Suuremõisa,Suuremõisa,,EE,suuremoisa
+B63591,Sultsi,Sultsi,,EE,sultsi
+B63611,Selli,Selli,,EE,selli
+B63621,Saikla,Saikla,,EE,saikla
+B63631,Ruu,Ruu,,EE,ruu
+B63661,Rõngu,Rõngu,,EE,rongu
+B63671,Rõmeda,Rõmeda,,EE,romeda
+B63681,Rohuküla,Rohuküla,,EE,rohukula
+B63691,Rõhu,Rõhu,,EE,rohu
+B63701,Loobu,Loobu,,EE,loobu
+B63711,Lestima,Lestima,,EE,lestima
+B63721,Kurena,Kurena,,EE,kurena
+B63731,Karitsa,Karitsa,,EE,karitsa
+B63741,Voldi,Voldi,,EE,voldi
+B63751,Võerdla,Võerdla,,EE,voerdla
+B63761,Virtsu,Virtsu,,EE,virtsu
+B63771,Viitna,Viitna,,EE,viitna
+B63781,Värssu,Värssu,,EE,varssu
+B63791,Varbola,Varbola,,EE,varbola
+B63801,Valjala,Valjala,,EE,valjala
+B63821,Väike-Rakke,Väike-Rakke,,EE,vaike rakke
+B63831,Väike-Maarja,Väike-Maarja,,EE,vaike maarja
+B63841,Vägeva,Vägeva,,EE,vageva
+B63861,Soomevere,Soomevere,,EE,soomevere
+B63871,Ridaküla,Ridaküla,,EE,ridakula
+B63881,Pühalepa,Pühalepa,,EE,puhalepa
+B63891,Päärdu,Päärdu,,EE,paardu
+B63921,Uuemõisa,Uuemõisa,,EE,uuemoisa
+B63971,Himma,Himma,,EE,himma
+B63981,Kambja,Kambja,,EE,kambja
+B63991,Leevijõe,Leevijõe,,EE,leevijoe
+B64001,Mammaste,Mammaste,,EE,mammaste
+B64011,Põlva,Põlva,,EE,polva
+B64021,Taevaskoja,Taevaskoja,,EE,taevaskoja
+B64031,Talvike,Talvike,,EE,talvikese
+B64041,Uhti,Uhti,,EE,uhti
+B64051,Ülenurme,Ülenurme,,EE,ulenurme
+B64061,Väimela,Väimela,,EE,vaimela
+B64071,Vana-Kuuste,Vana-Kuuste,,EE,vana kuuste
+B64081,Võru,Võru,,EE,voru
+B64091,Vissi,Vissi,,EE,vissi
+B64101,Vaibla,Vaibla,,EE,vaibla
+B64111,Vagula,Vagula,,EE,vagula
+B64121,Uusna,Uusna,,EE,uusna
+B64141,Sulaoja,Sulaoja,,EE,sulaoja
+B64161,Saverna,Saverna,,EE,saverna
+B64171,Raanitsa,Raanitsa,,EE,raanitsa
+B64181,Peetrimõisa,Peetrimõisa,,EE,peetrimoisa
+B64191,Paali,Paali,,EE,paali
+B64201,Oiu,Oiu,,EE,oiu
+B64211,Märja,Märja,,EE,marja
+B64221,Mäekülä,Mäekülä,,EE,maekula
+B64231,Maaritsa,Maaritsa,,EE,maaritsa
+B64261,Kanepi,Kanepi,,EE,kanepi
+B64271,Jõksi,Jõksi,,EE,joksi
+B64281,Alakülä,Alakülä,,EE,alakula
+B64291,Abissaar,Abissaar,,EE,abissaare
+B66391,Varberg,Varberg,,SE,varberg
+B66401,Padborg,Padborg,,DK,padborg
+B66411,Landskrona,Landskrona,,SE,landskrona
+B66421,Hațeg,Hațeg,,RO,hateg
+B66451,Gloucester,Gloucester,,GB,gloucester
+B66471,Pärnu-Jaagupi,Pärnu-Jaagupi,,EE,parnu jaagupi
+B66481,Ryki,Ryki,,PL,ryki
+B66491,Garwolin,Garwolin,,PL,garwolin
+B66551,Brestovsko,Brestovsko,,BA,brestovsko
+B66681,Monselice,Monselice,,IT,monselice
+B67063,Apatin,Apatin,,RS,apatin
+B67073,Batajnica,Batajnica,,RS,batajnica
+B67083,Crvenka,Crvenka,,RS,crvenka
+B67093,Maradik,Maradik,,RS,maradik
+B67103,Gračac,Gračac,,RS,gracac 1
+B67113,Inđija,Inđija,,RS,indija
+B67123,Kljajićevo,Kljajićevo,,RS,kljajicevo
+B67143,Nova Pazova,Nova Pazova,,RS,nova pazova
+B67153,Novo Selo,Novo Selo,,RS,novo selo
+B67163,Petrovaradin,Petrovaradin,,RS,petrovaradin
+B67173,Podunavci,Podunavci,,RS,podunavci
+B67183,Ratina,Ratina,,RS,ratina
+B67193,Sirig,Sirig,,RS,sirig
+B67203,Stara Pazova,Stara Pazova,,RS,stara pazova
+B67213,Sivac,Sivac,,RS,sivac
+B67223,Zemun,Zemun,,RS,zemun
+B67233,Vrba,Vrba,,RS,vrba
+B67243,Sremski Karlovci,Sremski Karlovci,,RS,sremski karlovci
+B67293,Avesta,Avesta,,SE,avesta
+B67303,Älvdalen,Älvdalen,,SE,alvdalen
+B67313,Lemeš,Lemeš,,RS,lemes
+B67323,Aleksa Šantić,Aleksa Šantić,,RS,aleksa santic
+B67333,Bajmok,Bajmok,,RS,bajmok
+B67343,Mišićevo,Mišićevo,,RS,misicevo
+B67353,Mala Bosna,Mala Bosna,,RS,mala bosna
+B67363,Vukovina,Vukovina,,HR,vukovina
+B67373,Buševec,Buševec,,HR,busevec
+B67383,Ogulinec,Ogulinec,,HR,ogulinec
+B67393,Dužica,Dužica,,HR,duzica
+B67403,Sela,Sela,,HR,sela
+B67413,Donji Vukojevac,Donji Vukojevac,,HR,donji vukojevac
+B67433,Brest Pokupski,Brest Pokupski,,HR,brest pokupski
+B67443,Mala Gorica,Mala Gorica,,HR,mala gorica
+B67453,Petrovec,Petrovec,,HR,petrovec
+B67463,Žažina,Žažina,,HR,zazina
+B67473,Beauvais,Beauvais,,FR,beauvais
+B67493,Idre,Idre,,SE,idre
+B67503,Särna,Särna,,SE,sarna 1
+B67523,Säter,Säter,,SE,sater
+B67533,Topusko,Topusko,,HR,topusko
+B67543,Šatornja,Šatornja,,HR,satornja
+B67553,Glina,Glina,,HR,glina
+B67563,Prekopa,Prekopa,,HR,prekopa
+B67573,Marinbrod,Marinbrod,,HR,marinbrod
+B67583,Graberje,Graberje,,HR,graberje
+B67593,Gora,Gora,,HR,gora
+B67603,Župić,Župić,,HR,zupic
+B67613,Novo Selište,Novo Selište,,HR,novo seliste
+B67623,Exeter,Exeter,,GB,exeter 1
+B67633,Preston,Preston,,GB,preston
+B67643,Donja Čemernica,Donja Čemernica,,HR,donja cemernica
+B67653,Blatuša,Blatuša,,HR,blatusa
+B67663,Gvozd,Gvozd,,HR,gvozd
+B67693,Prokuplje,Prokuplje,,RS,prokuplje
+B67713,Donja Budičina,Donja Budičina,,HR,donja budicina
+B67723,Moštanica,Moštanica,,HR,mostanica
+B67733,Blinja,Blinja,,HR,blinja
+B67743,Bijelnik,Bijelnik,,HR,bijelnik
+B67913,Mali Jarak,Mali Jarak,,HR,mali jarak
+B67923,Knezovljani,Knezovljani,,HR,knezovljani
+B67933,Umetić,Umetić,,HR,umetic
+B67943,Donji Kukuruzari,Donji Kukuruzari,,HR,donji kukuruzari
+B67963,Panjani,Panjani,,HR,panjani
+B67973,Hrvatska Kostajnica,Hrvatska Kostajnica,,HR,hrvatska kostajnica
+B68023,Volinja,Volinja,,HR,volinja
+B68033,Kuljani,Kuljani,,HR,kuljani
+B68043,Kirišnica,Kirišnica,,HR,kirisnica
+B68053,Kozibrod,Kozibrod,,HR,kozibrod
+B68063,Divuša,Divuša,,HR,divusa
+B68073,Golubovac Divuški,Golubovac Divuški,,HR,golubovac divuski
+B68083,Unčani,Unčani,,HR,uncani
+B68093,Struga Banska,Struga Banska,,HR,struga banska
+B68103,Dvor,Dvor,,HR,dvor
+B68113,Matijevići,Matijevići,,HR,matijevici
+B68123,Taborište,Taborište,,HR,taboriste
+B89473,Elbasan,Elbasan,,AL,elbasan
+B89493,Lezhe,Lezhe,,AL,lezhe
+B89503,Shkodra,Shkodra,,AL,shkoder
+B89513,Nikšić,Nikšić,,ME,niksic
+B89523,Banovići,Banovići,,BA,banovici
+B89533,Ugljevik,Ugljevik,,BA,ugljevik
+B89543,Bogatić,Bogatić,,RS,bogatic
+B94503,Františkovy Lázně,Františkovy Lázně,,CZ,frantiskovy lazne
+B94563,Șimand,Șimand,,RO,simand
+B94573,Dorohoi,Dorohoi,,RO,dorohoi
+B94663,Simeria,Simeria,,RO,simeria
+B94683,Oltenița,Oltenița,,RO,oltenita
+B94783,Moinești,Moinești,,RO,moinesti
+B94843,Simleu Silvaniei,Simleu Silvaniei,,RO,simleu silvanei
+B95353,Silifke,Silifke,,TR,silifke
+B95483,La Jonquera,La Jonquera,,ES,la jonquera
+B95593,Tomelloso,Tomelloso,,ES,tomelloso
+B95603,Valdepeñas,Valdepeñas,,ES,valdepenas
+B95613,Pilas,Pilas,,ES,pilas
+B95633,Almonte,Almonte,,ES,almonte
+B95643,El Rocío,El Rocío,,ES,el rocio
+B95653,Tuttlingen,Tuttlingen,,DE,tuttlingen
+B95663,Rociana del Condado,Rociana del Condado,,ES,rociana del condado
+B95673,Lucena del Puerto,Lucena del Puerto,,ES,lucena del puerto
+B95683,Moguer,Moguer,,ES,moguer
+B102823,Montoro,Montoro,,ES,montoro
+B102853,Roquetas de Mar,Roquetas de Mar,,ES,roquetas del mar
+B102913,Játiva,Játiva,,ES,jativa
+B102953,Aeropuerto de Riga,Aeropuerto de Riga,,LV,riga airport
+B103003,Alcalá de los Gazules,Alcalá de los Gazules,,ES,alcala de los gazules
+B103013,Podbrezová,Podbrezová,,SK,podbrezova
+B103133,Aeropuerto de Split (Kaštel Štafilić),Aeropuerto de Split (Kaštel Štafilić),,HR,split airport
+B103153,FRAGA,FRAGA,,ES,fraga
+B103163,Calatayud,Calatayud,,ES,calatayud
+B103173,Meco,Meco,,ES,meco
+B103193,Tarancon,Tarancon,,ES,tarancon
+B103223,Kurtalan,Kurtalan,,TR,kurtalan
+B103233,Siirt,Siirt,,TR,siirt
+B103243,Batman,Batman,,TR,batman
+B103253,Bismil,Bismil,,TR,bismil
+B103263,Diyarbakir,Diyarbakir,,TR,diyarbakir
+B103273,Siverek,Siverek,,TR,siverek
+B103293,Şanlıurfa,Şanlıurfa,,TR,sanliurfa
+B103313,Ergani,Ergani,,TR,ergani
+B103353,Štefanje,Štefanje,,HR,stefanje
+B103363,Narta,Narta,,HR,narta
+B103373,Dundee,Dundee,,GB,dundee
+B103403,Blackpool,Blackpool,,GB,blackpool
+B103443,Sanski Most,Sanski Most,,BA,sanski most
+B103493,Bargłów Kościelny,Bargłów Kościelny,,PL,barglow koscielny
+B103503,Rajgród,Rajgród,,PL,rajgrod
+B103523,Szczuczyn,Szczuczyn,,PL,szczuczyn
+B103533,Staviski,Staviski,,PL,stawiski
+B103543,Koogi,Koogi,,EE,koogi
+B103553,Haljala,Haljala,,EE,haljala
+B103563,Rebala,Rebala,,EE,rebala
+B103573,Kabala,Kabala,,EE,kabala
+B103583,Türi,Türi,,EE,turi 1
+B103603,Säravere,Säravere,,EE,saravere
+B103653,Krei,Krei,,EE,krei
+B112113,Kilis,Kilis,,TR,kilis
+B112143,Mohyliv-Podilskyi,Mohyliv-Podilskyi,,UA,mohyliv podilskyi
+B112173,Orhei,Orhei,,MD,orhei
+B112183,Évian-les-Bains,Évian-les-Bains,,FR,evian les bains
+B112193,Thonon-les-Bains,Thonon-les-Bains,,FR,thonon les bains
+B112203,Lublin Aeropuerto,Lublin Aeropuerto,,PL,lublin airport
+B112213,Kufstein,Kufstein,,AT,kufstein
+B112223,Wörgl,Wörgl,,AT,worgl
+B112253,Gevgelija,Gevgelija,,MK,gevgelija
+B112333,Ardu,Ardu,,EE,ardu
+B113603,Yerköy,Yerköy,,TR,yerkoy
+B113613,Sarıkaya,Sarıkaya,,TR,sarikaya
+B113623,Boğazlıyan,Boğazlıyan,,TR,bogazliyan
+B113633,Çandır,Çandır,,TR,candir
+B113653,Zile,Zile,,TR,zile
+B113663,Çayıralan,Çayıralan,,TR,cayiralan
+B114023,Kloštar Ivanić,Kloštar Ivanić,,HR,klostar ivanic
+B114033,Caginec,Caginec,,HR,caginec
+B114043,Graberje Ivanićko,Graberje Ivanićko,,HR,graberje ivanicko
+B114053,Šumećani,Šumećani,,HR,sumecani
+B114063,Dapci,Dapci,,HR,dapci
+B114073,Palančani,Palančani,,HR,palancani
+B114083,Općevac,Općevac,,HR,opcevac
+B114093,Bosiljevo (Čazma),Bosiljevo (Čazma),,HR,bosiljevo cazma
+B114103,Gornji Draganec,Gornji Draganec,,HR,gornji draganec
+B114113,Vagovina,Vagovina,,HR,vagovina
+B114123,Daskatica,Daskatica,,HR,daskatica
+B114133,Blatnica,Blatnica,,HR,blatnica
+B114143,Korenovo,Korenovo,,HR,korenovo
+B114153,Sredice,Sredice,,HR,sredice
+B114183,Viljevo,Viljevo,,HR,viljevo
+B114193,Podravska Moslavina,Podravska Moslavina,,HR,podravska moslavina
+B114203,Gezinci,Gezinci,,HR,gezinci
+B114213,Čađavički Lug,Čađavički Lug,,HR,cadavicki lug
+B114223,Čađavica,Čađavica,,HR,cadavica
+B114233,Šaševo,Šaševo,,HR,sasevo
+B114243,Starin,Starin,,HR,starin
+B114253,Vraneševci,Vraneševci,,HR,vranesevci
+B114263,Novi Senkovac,Novi Senkovac,,HR,novi senkovac
+B114273,Medinci,Medinci,,HR,medinci
+B114283,Sladojevci,Sladojevci,,HR,sladojevci
+B114293,Donji Meljani,Donji Meljani,,HR,donji meljani
+B114303,Bistrica,Bistrica,,HR,bistrica
+B114313,Cabuna,Cabuna,,HR,cabuna
+B114323,Jugovo Polje,Jugovo Polje,,HR,jugovo polje
+B114333,Suhopolje,Suhopolje,,HR,suhopolje
+B114343,Ovčara Suhopoljska,Ovčara Suhopoljska,,HR,ovcara suhopoljska
+B114353,Korosten,Korosten,,UA,korosten
+B114363,Čemernica VT,Čemernica VT,,HR,cemernica vt
+B114373,Sarny,Sarny,,UA,sarny
+B114393,Špišić Bukovica,Špišić Bukovica,,HR,spisic bukovica
+B114403,Korija,Korija,,HR,korija
+B114413,Lozan,Lozan,,HR,lozan
+B114423,Rogovac,Rogovac,,HR,rogovac
+B114433,Stari Gradac,Stari Gradac,,HR,stari gradac
+B114443,Kladare,Kladare,,HR,kladare
+B114453,Kloštar Podravski,Kloštar Podravski,,HR,klostar podravski
+B114463,Budančevica,Budančevica,,HR,budancevica
+B114473,Kalinovac,Kalinovac,,HR,kalinovac
+B114483,Virje,Virje,,HR,virje
+B114493,Šemovci,Šemovci,,HR,semovci
+B114503,Hampovica,Hampovica,,HR,hampovica
+B114513,Rakitnica,Rakitnica,,HR,rakitnica
+B114523,Ćurlovac,Ćurlovac,,HR,curlovac
+B114533,Kupinovac,Kupinovac,,HR,kupinovac
+B114543,Letičani,Letičani,,HR,leticani
+B114553,Trojstveni Markovac,Trojstveni Markovac,,HR,trojstveni markovac
+B114563,Derežani,Derežani,,HR,derezani
+B114573,Wilkasy,Wilkasy,,PL,wilkasy
+B114593,Ryn,Ryn,,PL,ryn
+B114613,Popovača,Popovača,,HR,popovaca
+B114623,Veliko Brdo,Veliko Brdo,,HR,veliko brdo
+B114633,Voloder,Voloder,,HR,voloder
+B114643,Krivaj Voloder,Krivaj Voloder,,HR,krivaj voloder
+B114653,Gračenica,Gračenica,,HR,gracenica
+B114663,Repušnica,Repušnica,,HR,repusnica
+B114673,Kutinska Slatina,Kutinska Slatina,,HR,kutinska slatina
+B114683,Šartovac,Šartovac,,HR,sartovac
+B114693,Brinjani,Brinjani,,HR,brinjani
+B114703,Stupovača,Stupovača,,HR,stupovaca
+B114713,Rogoža,Rogoža,,HR,rogoza
+B114723,Kapelica,Kapelica,,HR,kapelica
+B114733,Garešnica,Garešnica,,HR,garesnica
+B114743,Uljanik,Uljanik,,HR,uljanik
+B114753,Hrastovac,Hrastovac,,HR,hrastovac
+B114773,Blagorodovac,Blagorodovac,,HR,blagorodovac
+B114783,Dežanovac,Dežanovac,,HR,dezanovac
+B114793,Ivanovo Polje,Ivanovo Polje,,HR,ivanovo polje
+B114803,Daruvar,Daruvar,,HR,daruvar
+B114813,Gornji Daruvar,Gornji Daruvar,,HR,gornji daruvar
+B114853,Garešnički Brestovac,Garešnički Brestovac,,HR,garesnicki brestovac
+B114863,Zdenčac,Zdenčac,,HR,zdencac
+B114873,Mali Zdenci,Mali Zdenci,,HR,mali zdenci
+B114883,Orlovac Zdenački,Orlovac Zdenački,,HR,orlovac zdenacki
+B114893,Veliki Zdenci,Veliki Zdenci,,HR,veliki zdenci
+B114903,Palešnik,Palešnik,,HR,palesnik
+B114913,Hercegovac,Hercegovac,,HR,hercegovac
+B114923,Grubišno Polje,Grubišno Polje,,HR,grubisno polje
+B114933,Dapčevački Brđani,Dapčevački Brđani,,HR,dapcevacki brdani
+B114943,Velika Dapčevica,Velika Dapčevica,,HR,velika dapcevica
+B114953,Lončarica,Lončarica,,HR,loncarica
+B114963,Lisboa (Aeropuerto),Lisboa (Aeropuerto),,PT,lisbon airport
+B116283,Ždralovi,Ždralovi,,HR,zdralovi
+B116293,Novoseljani,Novoseljani,,HR,novoseljani
+B116303,Prespa,Prespa,,HR,prespa
+B116313,Patkovac,Patkovac,,HR,patkovac
+B116323,Severin,Severin,,HR,severin
+B116333,Bulinac,Bulinac,,HR,bulinac
+B116343,Drljanovac,Drljanovac,,HR,drljanovac
+B116353,Mala Pisanica,Mala Pisanica,,HR,mala pisanica
+B116363,Veliki Grđevac,Veliki Grđevac,,HR,veliki grdevac
+B116373,Pavlovac,Pavlovac,,HR,pavlovac
+B116383,Zdenački Gaj,Zdenački Gaj,,HR,zdenacki gaj
+B116403,Končanica,Končanica,,HR,koncanica
+B116413,Dioš,Dioš,,HR,dios
+B116423,Gračec,Gračec,,HR,gracec
+B116433,Lonjica,Lonjica,,HR,lonjica
+B116443,Peskovec,Peskovec,,HR,peskovec
+B116453,Pirakovec,Pirakovec,,HR,pirakovec
+B116463,Cugovec,Cugovec,,HR,cugovec
+B116473,Stari Glog,Stari Glog,,HR,stari glog
+B116483,Škrinjari,Škrinjari,,HR,skrinjari
+B116493,Kuštani,Kuštani,,HR,kustani
+B116503,Markovac Križevački,Markovac Križevački,,HR,markovac krizevacki
+B116523,Predavac,Predavac,,HR,predavac
+B116623,Doncaster,Doncaster,,GB,doncaster
+B116633,Hohenems,Hohenems,,AT,hohenems
+B116643,Aeropuerto de Catania,Aeropuerto de Catania,,IT,catania airport
+B116673,Dunfermline,Dunfermline,,GB,dunfermline
+B116683,Carlisle,Carlisle,,GB,carlisle
+B116923,Penrith,Penrith,,GB,penrith
+B117053,Bela Palanka,Bela Palanka,,RS,bela palanka
+B117063,Pirot,Pirot,,RS,pirot
+B117073,"Dimitrovgrad, [Nombre del estado]","Dimitrovgrad, [Nombre del estado]",,RS,dimitrovgrad
+B117083,Miejsce Piastowe,Miejsce Piastowe,,PL,miejsce piastowe
+B117103,Iwonicz,Iwonicz,,PL,iwonicz
+B117333,Jug Bogdanovac,Jug Bogdanovac,,RS,jug bogdanovac
+B117343,Merošina,Merošina,,RS,merosina
+B117353,Prosek,Prosek,,RS,prosek
+B117363,Dolac,Dolac,,RS,dolac
+B117373,Crvena Reka,Crvena Reka,,RS,crvena reka
+B117383,Vrgudinac,Vrgudinac,,RS,vrgudinac
+B117393,Mokra,Mokra,,RS,mokra
+B117403,Donja Koritnica,Donja Koritnica,,RS,donja koritnica
+B117413,Gornja Koritnica,Gornja Koritnica,,RS,gornja koritnica
+B117423,Bežište,Bežište,,RS,beziste
+B117433,Resnik,Resnik,,RS,resnik
+B117443,Bela Voda,Bela Voda,,RS,bela voda
+B117453,Provaljenik,Provaljenik,,RS,provaljenik
+B117463,Izvor,Izvor,,RS,izvor
+B117473,Donji Striževac,Donji Striževac,,RS,donji strizevac
+B117483,Gornji Striževac,Gornji Striževac,,RS,gornji strizevac
+B117493,Divljana,Divljana,,RS,divljana
+B117503,Weston-super-Mare,Weston-super-Mare,,GB,weston super mare
+B117523,Kryvyi Rih,Kryvyi Rih,,UA,kryvyi rih
+B117533,Kropyvnytskyi,Kropyvnytskyi,,UA,kropyvnytskyi
+B117543,Newquay,Newquay,,GB,newquay
+B117603,"Penzance, Cornwall","Penzance, Cornwall",,GB,penzance
+B117613,Drama,Drama,,GR,drama
+B117623,Bansko,Bansko,,BG,bansko
+B117733,Gotse Delchev,Gotse Delchev,,BG,gotse delchev
+B117813,Mikulov,Mikulov,,CZ,mikulov
+B117823,Pasohlávky,Pasohlávky,,CZ,pasohlavky
+B117873,Aeropuerto de Trapani,Aeropuerto de Trapani,,IT,trapani airport
+B117883,Port Talbot,Port Talbot,,GB,port talbot
+B117893,Emilianów (Wołomin county),Emilianów (Wołomin county),,PL,emilianow woomin county
+B118043,Strătjära,Strătjära,,SE,stratjara
+B118153,Watford,Watford,,GB,watford
+B118183,Darlington,Darlington,,GB,darlington
+B118203,Salo,Salo,,FI,salo
+B118213,Turku,Turku,,FI,turku
+B118233,Rauma,Rauma,,FI,rauma
+B118243,Pori,Pori,,FI,pori
+B118263,Vaasa,Vaasa,,FI,vaasa
+B118273,Nový Jičín,Nový Jičín,,CZ,novy jicin
+B118283,Příbor,Příbor,,CZ,pribor
+B118723,Novi Grad,Novi Grad,,BA,novi grad
+B118733,Kozarska Dubica,Kozarska Dubica,,BA,kozarska dubica
+B118753,Kalesija,Kalesija,,BA,kalesija
+B118763,Bratunac,Bratunac,,BA,bratunac
+B118773,Srebrenica,Srebrenica,,BA,srebrenica
+B118893,Strömstad,Strömstad,,SE,stromstad
+B118933,Snapparp,Snapparp,,SE,snapparp
+B118943,Fiumicino,Fiumicino,,IT,fiumicino
+B118953,Ciampino,Ciampino,,IT,ciampino
+B119133,Sangineto,Sangineto,,IT,sangineto
+B119143,Acquappesa,Acquappesa,,IT,acquappesa
+B119153,Intavolata,Intavolata,,IT,intavolata
+B119233,Fuscaldo,Fuscaldo,,IT,fuscaldo
+B119453,Coreca,Coreca,,IT,coreca
+B119463,Nocera Terinese,Nocera Terinese,,IT,nocera terinese
+B119473,Aeropuerto de Lamezia Terme,Aeropuerto de Lamezia Terme,,IT,lamezia terme airport
+B119653,Aeropuerto de Verona,Aeropuerto de Verona,,IT,verona airport
+B119713,Eschweiler,Eschweiler,,DE,eschweiler
+B119863,Pultusk,Pultusk,,PL,pultusk
+B119903,Różan,Różan,,PL,rozan
+B119913,Myszyniec,Myszyniec,,PL,myszyniec
+B119923,Ruciane-Nida,Ruciane-Nida,,PL,ruciane nida
+B119933,Mikołajki,Mikołajki,,PL,mikolajki
+B119943,Sędziszów Małopolski,Sędziszów Małopolski,,PL,sedziszow malopolski
+B119973,Székesfehérvár,Székesfehérvár,,HU,szekesfehervar
+B119983,Beroun,Beroun,,CZ,beroun
+B119993,Ivančice,Ivančice,,CZ,ivancice
+B120003,Moravský Krumlov,Moravský Krumlov,,CZ,moravsky krumlov
+B120013,Dukovany,Dukovany,,CZ,dukovany
+B120023,Hrotovice,Hrotovice,,CZ,hrotovice
+B120033,Valeč,Valeč,,CZ,valec
+B120063,Truro,Truro,,GB,truro
+B120073,Penryn,Penryn,,GB,penryn
+B120323,Nitrianske Pravno,Nitrianske Pravno,,SK,nitrianske pravno
+B120343,Klačno,Klačno,,SK,klacno
+B120353,Fačkov,Fačkov,,SK,fackov
+B120363,Rajecká Lesná,Rajecká Lesná,,SK,rajecka lesna
+B120373,Rajec,Rajec,,SK,rajec
+B120383,Rajecké Teplice,Rajecké Teplice,,SK,rajecke teplice
+B120403,Mardin,Mardin,,TR,mardin
+B120413,Kızıltepe,Kızıltepe,,TR,kiziltepe
+B120423,Viranşehir,Viranşehir,,TR,viransehir
+B120523,Aeropuerto de Bristol,Aeropuerto de Bristol,,GB,bristol airport
+B120533,Bilo,Bilo,,HR,bilo
+B120543,Oglavci,Oglavci,,HR,oglavci
+B120553,Stupin,Stupin,,HR,stupin
+B120563,Kočeta,Kočeta,,HR,koceta
+B120583,Krvavica,Krvavica,,HR,krvavica
+B120593,Duba,Duba,,HR,duba
+B120603,Podača,Podača,,HR,podaca
+B120613,Brist,Brist,,HR,brist
+B120623,Baćina,Baćina,,HR,bacina
+B120733,Frastanz,Frastanz,,AT,frastanz
+B120743,Rankweil,Rankweil,,AT,rankweil
+B120753,Götzis,Götzis,,AT,gotzis
+B120763,Altach,Altach,,AT,altach
+B120783,Imst-Pitztal,Imst-Pitztal,,AT,imst pitztal
+B120793,Venas di Cadore,Venas di Cadore,,IT,venas di cadore
+B120803,Valle di Cadore,Valle di Cadore,,IT,valle di cadore
+B120813,Vodo di Cadore,Vodo di Cadore,,IT,vodo di cadore
+B120823,Peaio,Peaio,,IT,peaio
+B120873,Fiames,Fiames,,IT,fiames
+B120883,Cimabanche,Cimabanche,,IT,cimabanche
+B121013,Klášterec nad Ohří,Klášterec nad Ohří,,CZ,klasterec nad ohri
+B121153,Aeropuerto de Sofía,Aeropuerto de Sofía,,BG,sofia airport
+B121203,Banya,Banya,,BG,banya
+B121213,Beli Iskar,Beli Iskar,,BG,beli iskar
+B121223,Borovets,Borovets,,BG,borovets
+B121233,Dobrinishte,Dobrinishte,,BG,dobrinishte
+B121243,Govedartsi,Govedartsi,,BG,govedartsi
+B121263,Koprivshtitsa,Koprivshtitsa,,BG,koprivshtitsa
+B121273,Razlog,Razlog,,BG,razlog
+B121283,Monasterio de Rila,Monasterio de Rila,,BG,rila monastery
+B121293,Aeropuerto de Plovdiv,Aeropuerto de Plovdiv,,BG,plovdiv airport
+B121323,Samokov,Samokov,,BG,samokov
+B121333,Separeva Banya,Separeva Banya,,BG,separeva banya
+B121353,Livigno,Livigno,,IT,livigno
+B121363,Valdidentro,Valdidentro,,IT,valdidentro
+B121373,Bormio,Bormio,,IT,bormio
+B121383,Babina Greda AC,Babina Greda AC,,HR,babina greda ac
+B121403,Sopot R.,Sopot R.,,HR,sopot r
+B121443,Sapri,Sapri,,IT,sapri
+B121453,Santa Marina,Santa Marina,,IT,santa marina
+B121463,Caselle In Pittari,Caselle In Pittari,,IT,caselle in pittari
+B121473,Sanza,Sanza,,IT,sanza
+B121523,Sinalunga,Sinalunga,,IT,sinalunga
+B121533,Pontedera,Pontedera,,IT,pontedera
+B121553,Desenzano del Garda,Desenzano del Garda,,IT,desenzano del garda
+B121573,Valmontone,Valmontone,,IT,valmontone
+B121603,Laureana,Laureana,,IT,laureana
+B121613,Monsoreto,Monsoreto,,IT,monsoreto
+B121623,Fabrizia,Fabrizia,,IT,fabrizia
+B121633,Serra San Bruno,Serra San Bruno,,IT,serra san bruno
+B121643,Pollegio,Pollegio,,CH,pollegio
+B121653,Caianello,Caianello,,IT,caianello
+B121683,Bilbao (Aeropuerto),Bilbao (Aeropuerto),,ES,bilbao airport
+B121703,Aeropuerto de Lille,Aeropuerto de Lille,,FR,lille airport
+B121713,San Miniato,San Miniato,,IT,san miniato
+B121723,Vlore,Vlore,,AL,vlore
+B121733,Fier,Fier,,AL,fier
+B121743,Lushnje,Lushnje,,AL,lushnje
+B121753,Kavaje,Kavaje,,AL,kavaje
+B121783,Cherkasy,Cherkasy,,UA,cherkasy
+B121793,Schattdorf,Schattdorf,,CH,schattdorf
+B121803,Brunnen,Brunnen,,CH,brunnen
+B121813,Frauenfeld,Frauenfeld,,CH,frauenfeld
+B122043,Böhlen (cerca de Leipzig),Böhlen (cerca de Leipzig),,DE,bohlen b leipzig
+B122173,Adare,Adare,,IE,adare
+B122183,Killarney,Killarney,,IE,killarney
+B122193,Newcastle West,Newcastle West,,IE,newcastle west
+B122203,Aeropuerto de Dublín,Aeropuerto de Dublín,,IE,dublin airport
+B122213,Abbeyfeale,Abbeyfeale,,IE,abbeyfeale
+B122223,Farranfore,Farranfore,,IE,farranfore
+B122233,Limerick,Limerick,,IE,limerick
+B122243,Ennis,Ennis,,IE,ennis
+B122273,Dublín,Dublín,,IE,dublin 1
+B122483,Waterford,Waterford,,IE,waterford
+B123113,Aeropuerto de Estocolmo Arlanda,Aeropuerto de Estocolmo Arlanda,,SE,stockholm arlanda airport
+B123123,Inverness,Inverness,,GB,inverness
+B123133,Aviemore,Aviemore,,GB,aviemore
+B123143,Pitlochry,Pitlochry,,GB,pitlochry
+B123163,Rovaniemi,Rovaniemi,,FI,rovaniemi
+B123173,Aeropuerto de Helsinki-Vantaa,Aeropuerto de Helsinki-Vantaa,,FI,helsinki vantaa airport
+B123183,Jyväskylä,Jyväskylä,,FI,jyvaskyla
+B123193,Lahti,Lahti,,FI,lahti
+B123203,Oulu,Oulu,,FI,oulu
+B123233,Kuopio,Kuopio,,FI,kuopio
+B123243,Kemi,Kemi,,FI,kemi
+B123253,Joensuu,Joensuu,,FI,joensuu
+B123313,Danilovgrad,Danilovgrad,,ME,danilovgrad
+B123323,Risan,Risan,,ME,risan
+B123333,Brajići,Brajići,,ME,brajici
+B123393,Morzine,Morzine,,FR,morzine
+B123403,Meribel Village,Meribel Village,,FR,meribel village
+B123413,Méribel - Mottaret,Méribel - Mottaret,,FR,meribel mottaret
+B123423,Le Praz,Le Praz,,FR,le praz
+B123433,Courchevel 1550,Courchevel 1550,,FR,courchevel 1550
+B123443,Courchevel 1600,Courchevel 1600,,FR,courchevel 1600
+B123453,Courchevel 1850,Courchevel 1850,,FR,courchevel 1850
+B123463,La Daille,La Daille,,FR,la daille
+B123473,Les Brevieres,Les Brevieres,,FR,les brevieres
+B123483,Tignes 1800,Tignes 1800,,FR,tignes 1800
+B123493,Le Lac,Le Lac,,FR,le lac
+B123513,La Plagne 1800,La Plagne 1800,,FR,la plagne 1800
+B123523,Plagne Bellecôte,Plagne Bellecôte,,FR,plagne bellecote
+B123533,La Plagne Centro,La Plagne Centro,,FR,la plagne centre
+B123543,Belle Plagne,Belle Plagne,,FR,belle plagne
+B123563,La Plagne Soleil,La Plagne Soleil,,FR,la plagne soleil
+B123573,La Plagne Village,La Plagne Village,,FR,la plagne village
+B123583,Les Arcs 1800,Les Arcs 1800,,FR,les arcs 1800
+B123593,Les Arcs 1600,Les Arcs 1600,,FR,les arcs 1600
+B123603,Les Arcs 1950,Les Arcs 1950,,FR,les arcs 1950
+B123613,Les Arcs 2000,Les Arcs 2000,,FR,les arcs 2000
+B123623,Yambol,Yambol,,BG,yambol
+B123693,Volos,Volos,,GR,volos
+B123703,Nova Zagora,Nova Zagora,,BG,nova zagora
+B123713,Pireo,Pireo,,GR,piraeus
+B123733,Aeropuerto de Düsseldorf,Aeropuerto de Düsseldorf,,DE,dusseldorf airport
+B123803,Bila Tserkva,Bila Tserkva,,UA,bila tserkva
+B123913,Estocolmo (St Eriksplan),Estocolmo (St Eriksplan),,SE,stockholm st eriksplan
+B123923,Estocolmo (Frösunda),Estocolmo (Frösunda),,SE,stockholm frosunda
+B123943,Estocolmo (Järva Krog),Estocolmo (Järva Krog),,SE,stockholm jarva krog
+B123953,Estocolmo (Norra Stationsgatan),Estocolmo (Norra Stationsgatan),,SE,stockholm norra stationsgatan
+B123963,Estocolmo (Haga Norra),Estocolmo (Haga Norra),,SE,stockholm haga norra
+B124063,Kilsheelan,Kilsheelan,,IE,kilsheelan
+B124083,Clonmel,Clonmel,,IE,clonmel
+B124533,Aeropuerto de Turín Caselle,Aeropuerto de Turín Caselle,,IT,turin caselle airport
+B124553,San Giorgio del Sannio,San Giorgio del Sannio,,IT,san giorgio del sannio
+B124563,Dragoni,Dragoni,,IT,dragoni
+B124573,Castello del Lago,Castello del Lago,,IT,castello del lago
+B124583,Mercogliano,Mercogliano,,IT,mercogliano
+B124593,Baiano,Baiano,,IT,baiano
+B124603,Sant'Andrea di Conza,Sant'Andrea di Conza,,IT,santandrea di conza
+B124613,Conza della Campania,Conza della Campania,,IT,conza della campania
+B124623,Lioni,Lioni,,IT,lioni
+B124633,Nusco,Nusco,,IT,nusco
+B124643,Montella,Montella,,IT,montella
+B124653,Volturara Irpina,Volturara Irpina,,IT,volturara irpina
+B124693,Colledara,Colledara,,IT,colledara
+B124703,Aeropuerto de Glasgow,Aeropuerto de Glasgow,,GB,glasgow airport
+B124853,Estación de Lysaker,Estación de Lysaker,,NO,lysaker stasjon
+B124923,Fokserød (Sandefjord),Fokserød (Sandefjord),,NO,fokserod sandefjord
+B124933,Tangen (Kragerø),Tangen (Kragerø),,NO,tangen kragero
+B124943,Vinterkjær (Risør),Vinterkjær (Risør),,NO,vinterkjaer risor
+B124953,Lillesand - Terminal de Autobuses Gaupemyr,Lillesand - Terminal de Autobuses Gaupemyr,,NO,lillesand gaupemyr bussterminal
+B124963,Vigeland (Livoll E39),Vigeland (Livoll E39),,NO,vigeland livoll e39
+B124973,Lyngdal (Terminal Rom),Lyngdal (Terminal Rom),,NO,lyngdal rom terminal
+B124983,Terminal Feda,Terminal Feda,,NO,feda terminal
+B124993,"Flekkefjord, Terminal de autobuses","Flekkefjord, Terminal de autobuses",,NO,flekkefjord rutebilstasjon
+B125003,"Moi, Estación de Autobuses","Moi, Estación de Autobuses",,NO,moi busstasjon
+B125023,Ualand (Lund),Ualand (Lund),,NO,ualand lund
+B125063,"Helleland (Skjerpeveien) - Eigersund, Rogaland","Helleland (Skjerpeveien) - Eigersund, Rogaland",,NO,helleland skjerpeveien eigersund rogaland
+B125073,Bjerkreim E39,Bjerkreim E39,,NO,bjerkreim e39
+B125083,Vikeså,Vikeså,,NO,vikesa
+B125093,Ålgård E39,Ålgård E39,,NO,algard e39
+B125103,Sandnes,Sandnes,,NO,sandnes
+B125113,Casavecchia,Casavecchia,,IT,casavecchia
+B125133,Šid,Šid,,RS,sid
+B125153,Oisu,Oisu,,EE,oisu 1
+B125163,Paide,Paide,,EE,paide 1
+B125173,Aeropuerto de Santiago de Compostela,Aeropuerto de Santiago de Compostela,,ES,santiago de compostela airport
+B125203,Kukujevci,Kukujevci,,RS,kukujevci
+B125213,Bačinci,Bačinci,,RS,bacinci
+B125223,Gibarac,Gibarac,,RS,gibarac
+B125233,Teora,Teora,,IT,teora
+B125243,Vairano scalo,Vairano scalo,,IT,vairano scalo
+B125263,Val Vibrata,Val Vibrata,,IT,val vibrata
+B125273,Marotta,Marotta,,IT,marotta
+B125283,Pescopagano,Pescopagano,,IT,pescopagano
+B125293,Ruvo del Monte,Ruvo del Monte,,IT,ruvo del monte
+B125303,San Fele,San Fele,,IT,san fele
+B125313,Atella,Atella,,IT,atella
+B125323,Rionero,Rionero,,IT,rionero
+B125333,Vallata,Vallata,,IT,vallata
+B125353,Trivento,Trivento,,IT,trivento
+B125363,Poggio Imperiale,Poggio Imperiale,,IT,poggio imperiale
+B125373,Morra de Sanctis,Morra de Sanctis,,IT,morra de sanctis
+B125383,Montemarano,Montemarano,,IT,montemarano
+B125393,San Potito Ultra,San Potito Ultra,,IT,san potito ultra
+B125413,Estocolmo (Liljeholmen),Estocolmo (Liljeholmen),,SE,stockholm liljeholmen
+B125443,Schwaan,Schwaan,,DE,schwaan
+B125453,Bad Kleinen,Bad Kleinen,,DE,bad kleinen
+B125473,Boizenburg (Elbe),Boizenburg (Elbe),,DE,boizenburg elbe
+B125483,Bützow,Bützow,,DE,butzow
+B125713,Hunzenschwil,Hunzenschwil,,CH,hunzenschwil
+B125723,Šventoji,Šventoji,,LT,sventoji
+B125733,Kryžkalnis,Kryžkalnis,,LT,kryzkalnis
+B125743,Paliepiai,Paliepiai,,LT,sujainiai
+B126253,Payerne,Payerne,,CH,payerne
+B126523,Langen (Hess),Langen (Hess),,DE,langen hess
+B126723,Gronau (Westfalia),Gronau (Westfalia),,DE,gronau westf
+B127353,Versciaco,Versciaco,,IT,versciaco
+B127363,Aeropuerto de Berlín,Aeropuerto de Berlín,,DE,berlin airport
+B127463,Lacedonia,Lacedonia,,IT,lacedonia
+B127493,Ukmerge,Ukmerge,,LT,ukmerge
+B127503,Kalvarija,Kalvarija,,LT,kalvarija
+B127613,Les Deux Alpes,Les Deux Alpes,,FR,les deux alpes
+B127733,Vizela,Vizela,,PT,vizela
+B127783,Favara,Favara,,IT,favara
+B127793,Woking,Woking,,GB,woking
+B127893,Erbach,Erbach,,DE,erbach
+B127903,Bad König,Bad König,,DE,bad konig
+B127923,Karben,Karben,,DE,karben
+B128373,Argentière,Argentière,,FR,argentiere
+B128423,Les Gets,Les Gets,,FR,les gets 1
+B128433,La Rosière,La Rosière,,FR,la rosiere 1
+B128473,Avoriaz,Avoriaz,,FR,avoriaz 1
+B128513,Oura,Oura,,PT,oura
+B128523,Bóbeda,Bóbeda,,PT,bobeda
+B128533,Outeiro Jusão,Outeiro Jusão,,PT,outeiro jusao
+B128543,Vila Nova de Veiga,Vila Nova de Veiga,,PT,vila nova de veiga
+B128553,Vilela Do Tâmega,Vilela Do Tâmega,,PT,vilela do tamega
+B128563,Vilarinho das Paranheiras,Vilarinho das Paranheiras,,PT,vilarinho das paranheiras
+B128573,Sabroso,Sabroso,,PT,sabroso
+B128583,Vilarinho de Samardã,Vilarinho de Samardã,,PT,vilarinho de samarda
+B128593,Carrica,Carrica,,PT,carrica
+B128603,Soutelo de Aguiar,Soutelo de Aguiar,,PT,soutelo de aguiar
+B128613,Telões,Telões,,PT,teloes
+B128623,Bornes de Aguiar,Bornes de Aguiar,,PT,bornes de aguiar
+B128633,Adoufe,Adoufe,,PT,adoufe
+B128643,Vila Chã,Vila Chã,,PT,vila cha
+B128723,Ostrov,Ostrov,,CZ,ostrov
+B128813,Vernon,Vernon,,FR,vernon
+B128873,Deta,Deta,,RO,deta
+B128903,Åstorp,Åstorp,,SE,astorp
+B128963,Busca,Busca,,IT,busca
+B128973,Verzuolo,Verzuolo,,IT,verzuolo
+B128983,Costigliole Saluzzo,Costigliole Saluzzo,,IT,costigliole saluzzo
+B128993,Manta,Manta,,IT,manta
+B129003,Saluzzo,Saluzzo,,IT,saluzzo
+B129013,Savigliano,Savigliano,,IT,savigliano
+B129023,Lapovo,Lapovo,,RS,lapovo
+B129033,Herbertingen,Herbertingen,,DE,herbertingen
+B129123,Tachov,Tachov,,CZ,tachov
+B129133,Stříbro,Stříbro,,CZ,stribro
+B129143,Rokycany,Rokycany,,CZ,rokycany
+B129353,Kaldenkirchen,Kaldenkirchen,,DE,kaldenkirchen
+B129433,Poronin,Poronin,,PL,poronin
+B129983,Aeropuerto de Edimburgo,Aeropuerto de Edimburgo,,GB,edinburgh airport
+B130583,Herten,Herten,,DE,herten
+B130813,Golling an der Salzach,Golling an der Salzach,,AT,golling an der salzach
+B130823,Bischofshofen,Bischofshofen,,AT,bischofshofen
+B130833,Puch Urstein,Puch Urstein,,AT,puch urstein
+B130843,Pfarrwerfen,Pfarrwerfen,,AT,pfarrwerfen
+B130853,St. Johann im Pongau,St. Johann im Pongau,,AT,st johann im pongau
+B130963,Sicignano degli Alburni,Sicignano degli Alburni,,IT,sicignano degli alburni
+B132163,Rennesøy (Mortavika),Rennesøy (Mortavika),,NO,rennesoy mortavika
+B132173,Bokn (Arsvågen),Bokn (Arsvågen),,NO,bokn arsvagen
+B132183,Haugesund,Haugesund,,NO,haugesund
+B132193,Stord (Heiane),Stord (Heiane),,NO,stord heiane
+B132203,Fitjar (Sandvikvåg),Fitjar (Sandvikvåg),,NO,fitjar sandvikvag
+B132213,Halhjem (Bjørnafjorden),Halhjem (Bjørnafjorden),,NO,halhjem bjrnafjorden
+B132223,Grenstøl Bussterminal (Tvedestrand),Grenstøl Bussterminal (Tvedestrand),,NO,grenstl bussterminal tvedestrand
+B132333,Lancon - Provenza,Lancon - Provenza,,FR,lancon provence
+B132343,Arenzano,Arenzano,,IT,arenzano
+B132363,Zbytiny,Zbytiny,,CZ,zbytiny
+B132373,Prachatice,Prachatice,,CZ,prachatice
+B132383,Těšovice,Těšovice,,CZ,tesovice
+B132393,Strunkovice,Strunkovice,,CZ,strunkovice
+B132403,Bavorov,Bavorov,,CZ,bavorov
+B132413,Hájek,Hájek,,CZ,hajek
+B132433,Blanice,Blanice,,CZ,blanice
+B132473,Witzenhausen,Witzenhausen,,DE,witzenhausen
+B132523,Hann Münden,Hann Münden,,DE,hann munden
+B132583,Leinefelde,Leinefelde,,DE,leinefelde
+B132793,Schönebeck (Elba),Schönebeck (Elba),,DE,schonebeck elbe
+B132853,Riscani,Riscani,,MD,riscani
+B133583,Les Belleville,Les Belleville,,FR,les belleville
+B133593,Taninges,Taninges,,FR,taninges
+B133663,Iğdır Melekli,Iğdır Melekli,,TR,igdr melekli
+B133673,Tuzluca,Tuzluca,,TR,tuzluca
+B133683,Kağızman,Kağızman,,TR,kagzman
+B133733,Istanbul Anadolu,Istanbul Anadolu,,TR,istanbul anadolu
+B133963,Kars,Kars,,TR,kars
+B133973,Selim (Kars),Selim (Kars),,TR,selim kars
+B133983,Håneskrysset E18,Håneskrysset E18,,NO,haneskrysset e18
+B133993,Lagunen Rådal (Bergen),Lagunen Rådal (Bergen),,NO,lagunen radal bergen
+B134043,Lousada,Lousada,,PT,lousada
+B134633,Kremenchuk,Kremenchuk,,UA,kremenchuk
+B134643,Smila,Smila,,UA,smila
+B134653,Shpola,Shpola,,UA,shpola
+B134663,Zvenyhorodka,Zvenyhorodka,,UA,zvenyhorodka
+B134673,Talne,Talne,,UA,talne
+B135853,Lauda-Königshofen,Lauda-Königshofen,,DE,lauda konigshofen
+B136333,Doğubeyazıt,Doğubeyazıt,,TR,dogubeyazt
+B136603,Aeropuerto de Chisinau,Aeropuerto de Chisinau,,MD,chisinau airport
+B136813,Azuga,Azuga,,RO,azuga
+B136853,Predeal,Predeal,,RO,predeal
+B137213,Syke,Syke,,DE,syke
+B137223,Bassum,Bassum,,DE,bassum
+B137973,Allensbach,Allensbach,,DE,allensbach
+B138983,Predejane,Predejane,,RS,predejane
+B138993,Grdelica,Grdelica,,RS,grdelica
+B139003,Ćićevac,Ćićevac,,RS,cicevac
+B139013,Stalać,Stalać,,RS,stalac
+B139023,Vrnjci,Vrnjci,,RS,vrnjci
+B139033,Gruža,Gruža,,RS,gruza
+B139043,Polom,Polom,,RS,polom
+B139053,Vrbovo,Vrbovo,,RS,vrbovo
+B139063,Gramađe,Gramađe,,RS,gramae
+B139253,Pampow,Pampow,,DE,pampow
+B139813,Busteni,Busteni,,RO,busteni
+B139843,Rymanów-Zdrój,Rymanów-Zdrój,,PL,rymanow zdroj
+B139873,Mittelberg (Kleinwalsertal),Mittelberg (Kleinwalsertal),,AT,mittelberg kleinwalsertal
+B140053,Sala,Sala,,SE,sala
+B140103,Corsham,Corsham,,GB,corsham
+B140583,Irshava,Irshava,,UA,irshava
+B140593,Khust,Khust,,UA,khust
+B140603,Tiachiv,Tiachiv,,UA,tiachiv
+B140613,Velykyi Bychkiv,Velykyi Bychkiv,,UA,velykyi bychkiv
+B140623,Rachiv,Rachiv,,UA,rachiv
+B140673,Adıyaman,Adıyaman,,TR,adyaman
+B140683,Kahta,Kahta,,TR,kahta
+B140693,Gölbaşı (Adıyaman),Gölbaşı (Adıyaman),,TR,golbas adyaman
+B140863,Nadvirna,Nadvirna,,UA,nadvirna
+B140873,Delyatyn,Delyatyn,,UA,delyatyn
+B140883,Dolyna,Dolyna,,UA,dolyna
+B140933,Iğdır,Iğdır,,TR,igdr
+B141193,Beşiri,Beşiri,,TR,besiri
+B141733,Les Praz,Les Praz,,FR,les praz
+B141743,Les Carroz,Les Carroz,,FR,les carroz
+B141753,Flaine,Flaine,,FR,flaine
+B141883,Aeropuerto de Grenoble,Aeropuerto de Grenoble,,FR,grenoble airport
+B142273,Reshetylivka,Reshetylivka,,UA,reshetylivka
+B142283,Khorol,Khorol,,UA,khorol
+B142373,Maidenhead,Maidenhead,,GB,maidenhead
+B142393,Szolnok,Szolnok,,HU,szolnok
+B142553,Saint-Jean-de-Maurienne,Saint-Jean-de-Maurienne,,FR,saint jean de maurienne
+B142563,Horodyshche,Horodyshche,,UA,horodyshche
+B142573,Korsún-Shevchenkivski,Korsún-Shevchenkivski,,UA,korsun shevchenkivskyi
+B142583,Kaharlyk,Kaharlyk,,UA,kaharlyk
+B142593,Heerenveen,Heerenveen,,NL,heerenveen
+B142613,Pakruojis,Pakruojis,,LT,pakruojis
+B142623,Paluknys,Paluknys,,LT,paluknys
+B142633,Papilė,Papilė,,LT,papile
+B142643,Pasvalys,Pasvalys,,LT,pasvalys
+B142663,Pašventys,Pašventys,,LT,pasventys
+B142693,Pavirčiuvė,Pavirčiuvė,,LT,pavirciuve
+B142713,Pervalka,Pervalka,,LT,pervalka
+B142753,Piktuižiai,Piktuižiai,,LT,piktuiziai
+B142763,Pirčiupiai,Pirčiupiai,,LT,pirciupiai
+B142783,Jurkštai,Jurkštai,,LT,jurkstai
+B142793,Pivoriūnai,Pivoriūnai,,LT,pivoriunai
+B142823,Pociūnai,Pociūnai,,LT,pociunai
+B142833,Neringa,Neringa,,LT,neringa
+B142853,Pumpėnai,Pumpėnai,,LT,pumpenai
+B142863,Pūtvė,Pūtvė,,LT,putve
+B142873,Radeikiai,Radeikiai,,LT,radeikiai
+B142883,Radviliškis,Radviliškis,,LT,radviliskis
+B142893,Radžiuliai,Radžiuliai,,LT,radziuliai
+B142913,Raguva,Raguva,,LT,raguva
+B142923,Raubonys,Raubonys,,LT,raubonys
+B142943,Raseiniai,Raseiniai,,LT,raseiniai
+B142973,Kalnėnai,Kalnėnai,,LT,kalnenai
+B142983,Kaniūkai,Kaniūkai,,LT,kaniukai
+B142993,Kaltinėnai,Kaltinėnai,,LT,kaltinenai
+B143003,Raudonė,Raudonė,,LT,raudone
+B143013,Kalviai,Kalviai,,LT,kalviai
+B143023,Rečionys,Rečionys,,LT,recionys
+B143033,Kamajai,Kamajai,,LT,kamajai
+B143053,Rietavas,Rietavas,,LT,rietavas
+B143063,Rimdžiūnai,Rimdžiūnai,,LT,rimdziunai
+B143083,Rimšoniai,Rimšoniai,,LT,rimsoniai
+B143093,Ročkiai,Ročkiai,,LT,rockiai
+B143103,Rokiškis,Rokiškis,,LT,rokiskis
+B143113,Rotuliai,Rotuliai,,LT,rotuliai
+B143123,Rozalimas,Rozalimas,,LT,rozalimas
+B143133,Rudokai,Rudokai,,LT,rudokai
+B143143,Rumšiškės,Rumšiškės,,LT,rumsiskes
+B143153,Sakalinė,Sakalinė,,LT,sakaline
+B143163,Salamiestis,Salamiestis,,LT,salamiestis
+B143213,Seiliūnai,Seiliūnai,,LT,seiliunai
+B143223,Seirijai,Seirijai,,LT,seirijai
+B143233,Seredžius,Seredžius,,LT,seredzius
+B143243,Simnas,Simnas,,LT,simnas
+B143253,Skabeikiai,Skabeikiai,,LT,skabeikiai
+B143263,Skaudvilė,Skaudvilė,,LT,skaudvile
+B143273,Skirsnemunė,Skirsnemunė,,LT,skirsnemune
+B143303,Smailiai,Smailiai,,LT,smailiai
+B143313,Smalininkai,Smalininkai,,LT,smalininkai
+B143323,Smilgiai,Smilgiai,,LT,smilgiai
+B143333,Spengla,Spengla,,LT,spengla
+B143363,Stoniškiai,Stoniškiai,,LT,stoniskiai
+B143373,Straigiai,Straigiai,,LT,straigiai
+B143393,Strošiūnai,Strošiūnai,,LT,strosiunai
+B143403,Suginčiai,Suginčiai,,LT,suginciai
+B143413,Sungailiškiai,Sungailiškiai,,LT,sungailiskiai
+B143423,Lewknor,Lewknor,,GB,lewknor
+B143433,High Wycombe,High Wycombe,,GB,high wycombe
+B143463,Kavarskas,Kavarskas,,LT,kavarskas
+B143493,Kepaliai,Kepaliai,,LT,kepaliai
+B143513,Kirdonys,Kirdonys,,LT,kirdonys
+B143543,Kratiškiai,Kratiškiai,,LT,kratiskiai
+B143563,Kraupėnai,Kraupėnai,,LT,kraupenai
+B143583,Kriukai,Kriukai,,LT,kriukai
+B143593,Krosna,Krosna,,LT,krosna
+B143603,Kruopiai,Kruopiai,,LT,kruopiai
+B143613,"Kupiškis,AS","Kupiškis,AS",,LT,kupiskisas
+B143623,Kurėnai,Kurėnai,,LT,kurenai
+B143633,Kursenai,Kursenai,,LT,kursenai
+B143653,Lazdijai,Lazdijai,,LT,lazdijai
+B143663,Lekėčiai,Lekėčiai,,LT,lekeciai
+B143673,Levaniškiai,Levaniškiai,,LT,levaniskiai
+B143703,Linkuva,Linkuva,,LT,linkuva
+B143713,Luksnėnai,Luksnėnai,,LT,luksnenai
+B143723,Lukšiai,Lukšiai,,LT,luksiai
+B143733,Lumpėnai,Lumpėnai,,LT,lumpenai
+B143763,Madžiūnai,Madžiūnai,,LT,madziunai
+B143773,Mankūnai,Mankūnai,,LT,mankunai
+B143783,Mažeikiai (Mažeikių rajono),Mažeikiai (Mažeikių rajono),,LT,mazeikiai mazeikiu rajono
+B143793,Mėdginai,Mėdginai,,LT,medginai
+B143803,Mediniškiai,Mediniškiai,,LT,mediniskiai
+B143823,Menturiai,Menturiai,,LT,menturiai
+B143833,Margalaukis,Margalaukis,,LT,margalaukis
+B143843,Mieliūnai,Mieliūnai,,LT,mieliunai
+B143853,Miežiškiai,Miežiškiai,,LT,mieziskiai
+B143863,Mikytai,Mikytai,,LT,mikytai
+B143883,Molėtai,Molėtai,,LT,moletai
+B143903,Naujoji Akmenė,Naujoji Akmenė,,LT,naujoji akmene
+B143913,Naujieji Valkininkai,Naujieji Valkininkai,,LT,naujieji valkininkai
+B143923,Narkūnai,Narkūnai,,LT,narkunai
+B143933,Naujasėdžiai,Naujasėdžiai,,LT,naujasedziai
+B143943,Naujiena,Naujiena,,LT,naujiena
+B143953,Nemajūnai,Nemajūnai,,LT,nemajunai
+B143963,Nemakščiai,Nemakščiai,,LT,nemaksciai
+B143983,Nida,Nida,,LT,nida
+B143993,Obeliai,Obeliai,,LT,obeliai
+B144013,Pabiržė,Pabiržė,,LT,pabirze
+B144043,Pagramantis,Pagramantis,,LT,pagramantis
+B144053,Pakalniškiai,Pakalniškiai,,LT,pakalniskiai
+B144093,Balandžiai,Balandžiai,,LT,balandziai
+B144113,Akademijos,Akademijos,,LT,akademijos
+B144133,Alionys,Alionys,,LT,alionys
+B144143,Alovės,Alovės,,LT,aloves
+B144193,Andriūnai,Andriūnai,,LT,andriunai
+B144213,Ogulin,Ogulin,,HR,ogulin
+B144233,Anykščiai,Anykščiai,,LT,anyksciai
+B144263,Ąžuolpamūšė,Ąžuolpamūšė,,LT,azuolpamuse
+B144273,Antalieptė,Antalieptė,,LT,antaliepte
+B144283,Ariogala,Ariogala,,LT,ariogala
+B144333,Babriškių,Babriškių,,LT,babriskiu
+B144343,Babtai,Babtai,,LT,babtai
+B144353,Baibiai,Baibiai,,LT,baibiai
+B144363,Baleliai,Baleliai,,LT,baleliai
+B144373,Baltrušaičiai,Baltrušaičiai,,LT,baltrusaiciai
+B144403,Bariūnai,Bariūnai,,LT,bariunai
+B144413,Bebrusai,Bebrusai,,LT,bebrusai
+B144423,Bijutiškis,Bijutiškis,,LT,bijutiskis
+B144453,Biržai,Biržai,,LT,birzai
+B144463,Blauzdžiūnai,Blauzdžiūnai,,LT,blauzdziunai
+B144473,Blinstrubiškiai,Blinstrubiškiai,,LT,blinstrubiskiai
+B144503,Bulinskiai,Bulinskiai,,LT,bulinskiai
+B144513,Cinkiškiai,Cinkiškiai,,LT,cinkiskiai
+B144543,Dargužiai,Dargužiai,,LT,darguziai
+B144553,Daugai,Daugai,,LT,daugai
+B144563,Daugailiai,Daugailiai,,LT,daugailiai
+B144573,Degučiai,Degučiai,,LT,deguciai
+B144603,Diržiai,Diržiai,,LT,dirziai
+B144613,Drąsėnai,Drąsėnai,,LT,drasenai
+B144633,Dusetos,Dusetos,,LT,dusetos
+B144643,Eičiai,Eičiai,,LT,eiciai
+B144653,Elektrėnai,Elektrėnai,,LT,elektrenai
+B144663,Endriejavas,Endriejavas,,LT,endriejavas
+B144673,Gargždai,Gargždai,,LT,gargzdai
+B144683,Garliava,Garliava,,LT,garliava
+B144703,Gegiedžiai,Gegiedžiai,,LT,gegiedziai
+B144723,Geištarai,Geištarai,,LT,geistarai
+B144743,Giluičiai,Giluičiai,,LT,giluiciai
+B144753,Gindviliai,Gindviliai,,LT,gindviliai
+B144763,Girkalnis,Girkalnis,,LT,girkalnis
+B144793,Graužėnai,Graužėnai,,LT,grauzenai
+B144803,Gruzdžiai,Gruzdžiai,,LT,gruzdziai
+B144813,Gudžių,Gudžių,,LT,gudziu
+B144823,Guopstos,Guopstos,,LT,guopstos
+B144863,Jačionys,Jačionys,,LT,jacionys
+B144873,Jakėnai,Jakėnai,,LT,jakenai
+B144893,Jaurai,Jaurai,,LT,jaurai
+B144903,Svėdasai,Svėdasai,,LT,svedasai
+B144913,Šakiai,Šakiai,,LT,sakiai
+B144943,Šeduva,Šeduva,,LT,seduva
+B144953,Šeštokai,Šeštokai,,LT,sestokai
+B144963,Šilai,Šilai,,LT,silai
+B144973,Šilalė,Šilalė,,LT,silale
+B144983,Šilutė,Šilutė,,LT,silute
+B145003,Širvintos,Širvintos,,LT,sirvintos
+B145013,Šiukštiškėliai,Šiukštiškėliai,,LT,siukstiskeliai
+B145023,Šventežeris,Šventežeris,,LT,sventezeris
+B145033,Šventininkai,Šventininkai,,LT,sventininkai
+B145043,Šventupė,Šventupė,,LT,sventupe
+B145053,Talačkoniai,Talačkoniai,,LT,talackoniai
+B145063,Taujėnai,Taujėnai,,LT,taujenai
+B145083,Joniškis,Joniškis,,LT,joniskis
+B145093,Tauragė,Tauragė,,LT,taurage
+B145103,Telšiai,Telšiai,,LT,telsiai
+B145123,Tolkūnai,Tolkūnai,,LT,tolkunai
+B145133,Triškoniai,Triškoniai,,LT,triskoniai
+B145143,Troškūnai,Troškūnai,,LT,troskunai
+B145153,Ūdekai,Ūdekai,,LT,udekai
+B145163,Usėnai,Usėnai,,LT,usenai
+B145173,Utena,Utena,,LT,utena
+B145193,Vabalninkas,Vabalninkas,,LT,vabalninkas
+B145213,Vaikutėnai,Vaikutėnai,,LT,vaikutenai
+B145223,Vaitkūnai,Vaitkūnai,,LT,vaitkunai
+B145233,Valenčiūnai,Valenčiūnai,,LT,valenciunai
+B145243,Valkininkų,Valkininkų,,LT,valkininku
+B145303,Veliuona,Veliuona,,LT,veliuona
+B145323,Venta,Venta,,LT,venta
+B145333,Juodėnai,Juodėnai,,LT,juodenai
+B145353,Juodkrantė,Juodkrantė,,LT,juodkrante
+B145363,Jurbarkas,Jurbarkas,,LT,jurbarkas
+B145373,Vėžaičiai,Vėžaičiai,,LT,vezaiciai
+B145383,Jureliškis,Jureliškis,,LT,jureliskis
+B145393,Jurgėnai,Jurgėnai,,LT,jurgenai
+B145403,Vėžionys,Vėžionys,,LT,vezionys
+B145413,Jurgiškiai,Jurgiškiai,,LT,jurgiskiai
+B145423,Vidiškiai,Vidiškiai,,LT,vidiskiai
+B145433,Viduklė,Viduklė,,LT,vidukle
+B145443,Viekšniai,Viekšniai,,LT,vieksniai
+B145453,Viesos,Viesos,,LT,viesos
+B145473,Viešvilė,Viešvilė,,LT,viesvile
+B145483,Vievis,Vievis,,LT,vievis
+B145493,Vilkaviškis,Vilkaviškis,,LT,vilkaviskis
+B145503,Vilkija,Vilkija,,LT,vilkija
+B145513,Vilkyškiai,Vilkyškiai,,LT,vilkyskiai
+B145523,Virbalis,Virbalis,,LT,virbalis
+B145533,Visalaukė,Visalaukė,,LT,visalauke
+B145543,Vyžuonos,Vyžuonos,,LT,vyzuonos
+B145553,Vytėnai,Vytėnai,,LT,vytenai
+B145563,Zaduoja,Zaduoja,,LT,zaduoja
+B145583,Zapyškis,Zapyškis,,LT,zapyskis
+B145613,Žalioji,Žalioji,,LT,zalioji
+B145623,Žeimelis,Žeimelis,,LT,zeimelis
+B145633,Žemaitėliai,Žemaitėliai,,LT,zemaiteliai
+B145643,Žiediškė,Žiediškė,,LT,ziediske
+B145653,Žiežmariai,Žiežmariai,,LT,ziezmariai
+B145663,Žygėnai,Žygėnai,,LT,zygenai
+B145673,Žilinėliai,Žilinėliai,,LT,zilineliai
+B145693,Gyvakarai,Gyvakarai,,LT,gyvakarai
+B145703,Paažuoliai,Paažuoliai,,LT,paazuoliai
+B145733,"Raudondvaris, distrito de Kaunas","Raudondvaris, distrito de Kaunas",,LT,raudondvaris kauno r
+B145813,Kanjiža,Kanjiža,,RS,kanjiza
+B146183,Ilava,Ilava,,SK,ilava
+B146193,Bytča,Bytča,,SK,bytca
+B146203,Dubnica nad Váhom,Dubnica nad Váhom,,SK,dubnica nad vahom
+B146213,Beluša,Beluša,,SK,belusa
+B146323,Lagos Siete Rila,Lagos Siete Rila,,BG,seven rila lakes
+B146413,Beranje,Beranje,,RS,beranje
+B146423,Topolovnik,Topolovnik,,RS,topolovnik
+B146433,Majilovac,Majilovac,,RS,majilovac
+B146443,Sirakovo,Sirakovo,,RS,sirakovo
+B146463,Djurakovo Popovac,Djurakovo Popovac,,RS,djurakovo popovac
+B146473,Veliko Gradište,Veliko Gradište,,RS,veliko gradiste
+B146483,Bare,Bare,,RS,bare
+B146503,Utva,Utva,,RS,utva
+B146513,Kusice,Kusice,,RS,kusice
+B146543,Donji Milanovac,Donji Milanovac,,RS,donji milanovac
+B146553,Bikinje,Bikinje,,RS,bikinje
+B146573,Boljetin,Boljetin,,RS,boljetin
+B146593,Radosevac,Radosevac,,RS,radosevac
+B146603,Brnjica,Brnjica,,RS,brnjica
+B146613,Dobra,Dobra,,RS,dobra
+B146623,Porecka Most,Porecka Most,,RS,porecka most
+B146633,Golo Brdo,Golo Brdo,,RS,golo brdo
+B146643,Golubinje,Golubinje,,RS,golubinje
+B146653,Dafin,Dafin,,RS,dafin
+B146663,Tekija,Tekija,,RS,tekija
+B146673,Davidovac,Davidovac,,RS,davidovac
+B146683,Kladovo,Kladovo,,RS,kladovo
+B146693,Kladusnica,Kladusnica,,RS,kladusnica
+B146703,Malo Golubinje,Malo Golubinje,,RS,malo golubinje
+B146713,Bele Vode,Bele Vode,,RS,bele vode
+B146913,Dudince,Dudince,,SK,dudince
+B146923,Hrabušice,Hrabušice,,SK,hrabusice
+B146933,Oravice,Oravice,,SK,oravice
+B146943,Vitanová,Vitanová,,SK,vitanova
+B146973,Witów,Witów,,PL,witow
+B147023,Saalfelden,Saalfelden,,AT,saalfelden
+B147033,Maishofen,Maishofen,,AT,maishofen
+B147043,Bruck a.d. Großglockner,Bruck a.d. Großglockner,,AT,bruck ad groglockner
+B147053,Schwarzach im Pongau,Schwarzach im Pongau,,AT,schwarzach im pongau
+B147063,Lend,Lend,,AT,lend
+B147073,Taxenbach,Taxenbach,,AT,taxenbach
+B147093,Libourne,Libourne,,FR,libourne
+B147203,Isaccea,Isaccea,,RO,isaccea
+B147363,Kostolac,Kostolac,,RS,kostolac
+B147373,Ćirikovac,Ćirikovac,,RS,cirikovac
+B147383,Klenovnik,Klenovnik,,RS,klenovnik
+B147403,Kruska,Kruska,,RS,kruska
+B147413,Sapine,Sapine,,RS,sapine
+B147423,Salakovac,Salakovac,,RS,salakovac
+B147433,Zabrega,Zabrega,,RS,zabrega
+B147443,Kobilje,Kobilje,,RS,kobilje
+B147453,Makce,Makce,,RS,makce
+B147463,Bozevac,Bozevac,,RS,bozevac
+B147473,Velika Bresnica,Velika Bresnica,,RS,velika bresnica
+B147483,Ljesnica,Ljesnica,,RS,ljesnica
+B147493,Kucevo,Kucevo,,RS,kucevo
+B147503,Kaona,Kaona,,RS,kaona
+B147513,Mustapić,Mustapić,,RS,mustapic
+B147523,Sena,Sena,,RS,sena
+B147533,Rabrovo,Rabrovo,,RS,rabrovo
+B147543,Turija,Turija,,RS,turija
+B147553,Misljenovac,Misljenovac,,RS,misljenovac
+B147563,Popovac,Popovac,,RS,popovac
+B147573,Neresnica,Neresnica,,RS,neresnica
+B147583,Krst,Krst,,RS,krst
+B147593,Brodica,Brodica,,RS,brodica
+B147603,Železnik,Železnik,,RS,zeleznik
+B147613,Duboka,Duboka,,RS,duboka
+B147623,Debeli Lug,Debeli Lug,,RS,debeli lug
+B147633,Voluja,Voluja,,RS,voluja
+B147643,Bosiljkovac,Bosiljkovac,,RS,bosiljkovac
+B147653,Majdanpek,Majdanpek,,RS,majdanpek
+B147663,Blagojev Kamen,Blagojev Kamen,,RS,blagojev kamen
+B147673,Kaliste,Kaliste,,RS,kaliste
+B147683,Malo Crnice,Malo Crnice,,RS,malo crnice
+B147693,Veliko Crnice,Veliko Crnice,,RS,veliko crnice
+B147703,Batusa,Batusa,,RS,batusa
+B147713,Breznicka Reka,Breznicka Reka,,RS,breznicka reka
+B147723,Ravniste,Ravniste,,RS,ravniste
+B147733,Stamnicka Reka,Stamnicka Reka,,RS,stamnicka reka
+B147743,Kamenovo,Kamenovo,,RS,kamenovo
+B147753,Bistrica,Bistrica,,RS,bistrica
+B147763,Malo Laole,Malo Laole,,RS,malo laole
+B147773,Petrovac,Petrovac,,RS,petrovac
+B147783,Veliko Selo,Veliko Selo,,RS,veliko selo
+B147793,Zdrelo,Zdrelo,,RS,zdrelo
+B147803,Gornjak,Gornjak,,RS,gornjak
+B147813,Trnovce,Trnovce,,RS,trnovce
+B147823,Rasanac,Rasanac,,RS,rasanac
+B147833,Dubocka,Dubocka,,RS,dubocka
+B147843,Osanica,Osanica,,RS,osanica
+B147853,Milatovac,Milatovac,,RS,milatovac
+B147863,Izvarica,Izvarica,,RS,izvarica
+B147873,Ceretar,Ceretar,,RS,ceretar
+B147883,Krepoljin,Krepoljin,,RS,krepoljin
+B147893,Zagubica,Zagubica,,RS,zagubica
+B147903,Ribare,Ribare,,RS,ribare
+B147913,Donja Trska,Donja Trska,,RS,donja trska
+B147923,Vukovac,Vukovac,,RS,vukovac
+B147933,Suvi Do,Suvi Do,,RS,suvi do
+B148413,Linkenheim-Hochstetten,Linkenheim-Hochstetten,,DE,linkenheim hochstetten
+B148463,Tryškių kelias,Tryškių kelias,,LT,tryskiu kelias
+B148473,Kartena,Kartena,,LT,kartena
+B148483,Kretinga,Kretinga,,LT,kretinga
+B148493,Aleksandravas,Aleksandravas,,LT,aleksandravas
+B148503,Aeropuerto de Charleroi,Aeropuerto de Charleroi,,BE,charleroi airport
+B149353,Blankenberg,Blankenberg,,DE,blankenberg
+B149363,Ventschow,Ventschow,,DE,ventschow
+B149373,Pritzier,Pritzier,,DE,pritzier
+B149383,Brahlstorf,Brahlstorf,,DE,brahlstorf
+B149403,Schwanheide,Schwanheide,,DE,schwanheide
+B149593,Bräunlingen,Bräunlingen,,DE,braunlingen
+B149673,Chelmsford,Chelmsford,,GB,chelmsford
+B149683,Colchester,Colchester,,GB,colchester
+B149693,Huddersfield,Huddersfield,,GB,huddersfield
+B149763,Halifax,Halifax,,GB,halifax
+B149793,Mittersill,Mittersill,,AT,mittersill
+B149803,Kirchberg in Tirol,Kirchberg in Tirol,,AT,kirchberg in tirol
+B149813,Kaprun,Kaprun,,AT,kaprun
+B150083,Sevilla (Aeropuerto),Sevilla (Aeropuerto),,ES,sevilla airport
+B150323,Kungsportsplatsen (Gotemburgo Göteborg),Kungsportsplatsen (Gotemburgo Göteborg),,SE,kungsportsplatsen gothenburg goteborg
+B150333,"Berzeliigatan (Södra Vägen, Gothenburg Göteborg)","Berzeliigatan (Södra Vägen, Gothenburg Göteborg)",,SE,berzeliigatan sodra vagen gothenburg goteborg
+B150343,Koman,Koman,,AL,koman
+B150353,Theth,Theth,,AL,theth
+B150363,Valbone,Valbone,,AL,valbone
+B150523,Aeropuerto de Beauvais-Tillé,Aeropuerto de Beauvais-Tillé,,FR,paris beauvais airport
+B151083,Hotell Landvetterhotellet (Härryda),Hotell Landvetterhotellet (Härryda),,SE,hotell landvetterhotellet harryda
+B151093,Šipovo,Šipovo,,BA,sipovo
+B151103,Aeropuerto de Birmingham,Aeropuerto de Birmingham,,GB,birmingham airport
+B151113,Gümüşhacıköy,Gümüşhacıköy,,TR,gumushackoy
+B151163,Mažeikiai (distrito de Molėtai),Mažeikiai (distrito de Molėtai),,LT,mazeikiai moletu rajono
+B151243,Verbier,Verbier,,CH,verbier
+B151353,Chirpán,Chirpán,,BG,chirpan
+B151423,Borba,Borba,,PT,borba
+B151633,Fierze,Fierze,,AL,fierze
+B151863,Vlasotince,Vlasotince,,RS,vlasotince
+B151873,Brestovac,Brestovac,,RS,brestovac
+B151943,Dereli,Dereli,,TR,dereli
+B152053,Vantaa,Vantaa,,FI,vantaa
+B152083,Iwonicz-Zdrój,Iwonicz-Zdrój,,PL,iwonicz zdroj
+B152103,Vršac,Vršac,,RS,vrsac
+B152113,Rho,Rho,,IT,rho
+B152233,Lipovljani,Lipovljani,,HR,lipovljani
+B152253,Radzyń Chełmiński,Radzyń Chełmiński,,PL,radzyn cheminski
+B152273,Jabłonowo Pomorskie,Jabłonowo Pomorskie,,PL,jabonowo pomorskie
+B152313,Rypin,Rypin,,PL,rypin
+B152323,Drobin,Drobin,,PL,drobin
+B152333,Sierpc,Sierpc,,PL,sierpc
+B152373,Nowy Dwór Gdański,Nowy Dwór Gdański,,PL,nowy dwor gdanski
+B152893,Semogo,Semogo,,IT,semogo
+B152923,Rathvilly,Rathvilly,,IE,rathvilly
+B152943,Threecastles,Threecastles,,IE,threecastles
+B152953,Nenagh,Nenagh,,IE,nenagh
+B152963,Baltinglass,Baltinglass,,IE,baltinglass
+B152973,Killamery,Killamery,,IE,killamery
+B152983,Portlaoise,Portlaoise,,IE,portlaoise
+B152993,Paulstown,Paulstown,,IE,paulstown
+B153003,Clomantagh,Clomantagh,,IE,clomantagh
+B153013,Urlingford,Urlingford,,IE,urlingford
+B153023,Freshford,Freshford,,IE,freshford
+B153033,Tullow,Tullow,,IE,tullow
+B153043,Kiltegan,Kiltegan,,IE,kiltegan
+B153053,Kilkenny,Kilkenny,,IE,kilkenny
+B153063,Roscrea,Roscrea,,IE,roscrea
+B153073,Grangemockler,Grangemockler,,IE,grangemockler
+B153083,Johnstown,Johnstown,,IE,johnstown
+B153103,Callan,Callan,,IE,callan
+B153113,Tubbrid,Tubbrid,,IE,tubbrid
+B153163,Bocsa,Bocsa,,RO,bocsa
+B153193,Kernanstown,Kernanstown,,IE,kernanstown
+B153383,Puertollano,Puertollano,,ES,puertollano
+B153593,Rieseby,Rieseby,,DE,rieseby
+B153703,Aeropuerto de Rovaniemi,Aeropuerto de Rovaniemi,,FI,rovaniemi airport
+B153753,Ovar,Ovar,,PT,ovar
+B153793,Montijo,Montijo,,PT,montijo
+B154143,Acqualagna,Acqualagna,,IT,acqualagna
+B154393,Edirne,Edirne,,TR,edirne
+B154693,Senec,Senec,,SK,senec
+B154703,Hlohovec,Hlohovec,,SK,hlohovec
+B155023,Hincesti,Hincesti,,MD,hincesti
+B155213,Royal Naval AS Yeovil,Royal Naval AS Yeovil,,GB,royal naval as yeovil
+B155313,Klagenfurt am Wörthersee,Klagenfurt am Wörthersee,,AT,klagenfurt am worthersee
+B155333,Semmering,Semmering,,AT,semmering
+B155833,Tarnogród,Tarnogród,,PL,tarnogrod
+B155863,Hamburg-Neugraben-Fischbek,Hamburg-Neugraben-Fischbek,,DE,hamburg neugraben fischbek
+B155903,Tuliszków,Tuliszków,,PL,tuliszkow
+B155913,Uniejów,Uniejów,,PL,uniejow
+B155923,Wilkowo,Wilkowo,,PL,wilkowo
+B155943,Piecki,Piecki,,PL,piecki
+B155953,Nawiady,Nawiady,,PL,nawiady
+B155963,Mojtyny,Mojtyny,,PL,mojtyny
+B155973,Spychowo,Spychowo,,PL,spychowo
+B155983,Stare Kiełbonki,Stare Kiełbonki,,PL,stare kiebonki
+B155993,Rozogi,Rozogi,,PL,rozogi
+B156033,Łaś,Łaś,,PL,as
+B156043,Szelków Stary,Szelków Stary,,PL,szelkow stary
+B156063,Zegrze,Zegrze,,PL,zegrze
+B156103,Ukta,Ukta,,PL,ukta
+B156113,Kolno,Kolno,,PL,kolno
+B156143,Szczucin,Szczucin,,PL,szczucin
+B156153,Stopnica,Stopnica,,PL,stopnica
+B156173,Grójec,Grójec,,PL,grojec
+B156203,Babsk,Babsk,,PL,babsk
+B156223,Wielbark,Wielbark,,PL,wielbark
+B156233,Chorzele,Chorzele,,PL,chorzele
+B156243,Bogate,Bogate,,PL,bogate
+B156253,Serock,Serock,,PL,serock
+B156293,Lubochnia,Lubochnia,,PL,lubochnia
+B156373,Kamianske,Kamianske,,UA,kamianske
+B156383,Volodymyr,Volodymyr,,UA,volodymyr
+B156403,Kilpisjärvi,Kilpisjärvi,,FI,kilpisjarvi
+B156413,Levi,Levi,,FI,levi
+B156423,Kittilä,Kittilä,,FI,kittila
+B156433,Kirkcaldy,Kirkcaldy,,GB,kirkcaldy
+B156443,Glenrothes,Glenrothes,,GB,glenrothes
+B156453,Vlasenica,Vlasenica,,BA,vlasenica
+B156463,Sokolac,Sokolac,,BA,sokolac
+B156823,Emilianów (Tomaszów county),Emilianów (Tomaszów county),,PL,emilianow tomaszow county
+B156833,Lechów,Lechów,,PL,lechow
+B156843,Czerniewice,Czerniewice,,PL,czerniewice
+B156863,Wólka Jagielczyńska,Wólka Jagielczyńska,,PL,wolka jagielczynska
+B156873,Zubki Duże,Zubki Duże,,PL,zubki duze
+B156903,Muonio,Muonio,,FI,muonio
+B156943,Inari,Inari,,FI,inari
+B156973,Ruka,Ruka,,FI,ruka
+B156983,Kuusamo,Kuusamo,,FI,kuusamo
+B156993,Taivalkoski,Taivalkoski,,FI,taivalkoski
+B157043,Ivalo,Ivalo,,FI,ivalo
+B157093,Hetta,Hetta,,FI,hetta
+B157203,Cumbernauld,Cumbernauld,,GB,cumbernauld
+B157343,Oslavany,Oslavany,,CZ,oslavany
+B158313,Wasserbilig,Wasserbilig,,LU,wasserbilig
+B158333,Aeropuerto de Suceava,Aeropuerto de Suceava,,RO,suceava airport

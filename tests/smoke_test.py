@@ -4,7 +4,7 @@ Sustituye el navegador y los proveedores por datos simulados y comprueba de extr
 guardado de precios, reglas de aviso, enlaces con fecha, mensajes, la API del panel (sesión, permisos,
 vigilancias, gráficas, canales, usuarios, ajustes), lugares y cobertura de rutas, escalas y monedas, la
 revalidación semanal, los proveedores (incluidos, scripts, prueba con consola, exportar e importar paquetes y
-prueba de acceso), los viajes de ida y vuelta, el alojamiento y los viajeros (2.1) y que el servidor entrega el panel
+prueba de acceso), los viajes de ida y vuelta, el alojamiento y los viajeros (2.1), los barcos, trenes y buses (3.0) y que el servidor entrega el panel
 compilado.
 """
 import base64
@@ -1106,7 +1106,8 @@ def bundle_flow(admin: Api):
         scripted.load(p["key"], p["code"], p["coverage"], kind=p.get("kind") or "flight")
         loaded.append(p["key"])
     offered = [c["url"] for c in admin.get("/providers").json()["catalogs"]]
-    check(loaded == ["vueling", "ryanair", "wizzair", "aireuropa", "iberiaexpress", "binter", "airbnb"]
+    check(loaded == ["vueling", "ryanair", "wizzair", "aireuropa", "iberiaexpress", "binter", "airbnb",
+                     "fredolsen", "renfe", "ouigo", "flixbus"]
           and offered == [bundle.CATALOG_URL + "providers.fwp"] and sorted(p.name for p in bundle.CATALOG_DIR.glob("*.fwp")) == ["providers.fwp"],
           "catálogo: providers.fwp tiene todos los proveedores, sus scripts cargan y el panel lo ofrece")
     check(bundle.raw_url("https://github.com/katarem/flight-watcher/blob/main/app/providers/catalog/sin-verificar.fwp")
@@ -1132,7 +1133,8 @@ def bundle_flow(admin: Api):
     check(r.status_code == 200 and prev["source"] == bundle.CATALOG_URL + "providers.fwp"
           and [(p["key"], p["status"], p["errors"]) for p in prev["providers"]]
           == [("vueling", "same", []), ("ryanair", "same", []), ("wizzair", "new", []), ("aireuropa", "new", []),
-              ("iberiaexpress", "new", []), ("binter", "new", []), ("airbnb", "new", [])]
+              ("iberiaexpress", "new", []), ("binter", "new", []), ("airbnb", "new", []),
+              ("fredolsen", "new", []), ("renfe", "new", []), ("ouigo", "new", []), ("flixbus", "new", [])]
           and "def fetch_route" in prev["providers"][2]["code"], "vista previa de un enlace: qué trae y qué haría")
     bad = admin.post("/providers/import/preview", {"url": "https://ejemplo.test/nada.fwp"})
     check(bad.status_code == 422 and "no existe" in errors(bad), "un enlace que no existe")
@@ -1468,15 +1470,188 @@ def airbnb_flow():
     check([c[1] for c in CALLS] == [osm], "Airbnb: con un destino desconocido no se consulta Airbnb ni se repite el mapa")
 
 
+def transports_flow(admin: Api, admin_chan: int):
+    """Viajes en barco (3.0) de principio a fin: nombres de los lugares, vehículo, fechas que se consultan y aviso."""
+    # --- lugares: el catálogo real de puertos, estaciones y paradas
+    for query, mode, code in (("tenerife", "ship", "TCI"), ("madrid", "train", "madrid"), ("santa justa", "train", "51003"),
+                              ("lisboa", "bus", "B13938"), ("gran canaria", "ship", "gran-canaria")):
+        found = admin.get("/places", params={"q": query, "kind": mode}).json()["places"]
+        check(found and found[0]["code"] == code, f"lugares: «{query}» en {mode} es {code}")
+    check(places.routes("51003", "madrid", "train") == [("51003", "60000"), ("51003", "17000")]
+          and places.route_label("51003", "71801", "train") == "Sevilla-Santa Justa→Barcelona-Sants"
+          and places.route_label("SVQ", "TCI") == "SVQ→TCI", "una ruta de tren lleva los nombres; una de vuelos, los códigos")
+
+    fakes.import_transports()
+    ferry = PROVIDERS["ferry"]
+    check(ferry.window_aware and ferry.party_aware and ferry.stops_filter, "el contrato se lee de la firma (window)")
+    start, end = fakes.TODAY + timedelta(days=20), fakes.TODAY + timedelta(days=22)
+    body = {"min_nights": 2, "max_nights": 3, "max_total": 500, "channel_ids": [admin_chan],
+            "date_from": start.isoformat(), "date_to": end.isoformat(),
+            "party": {"travelers": [{"age": None, "resident": ""}, {"age": "8", "resident": ""}], "vehicle": "car"},
+            "outbound": leg("ESTCI", "ESAGA", ["ferry"], "ship"), "return": leg("ESAGA", "ESTCI", ["ferry"], "ship")}
+    r = admin.post("/trips", body)
+    trip = r.json().get("trip") or {}
+    check(r.status_code == 201 and trip["kind"] == "ship" and trip["name"] == "Santa Cruz de Tenerife ⇄ Agaete"
+          and trip["outbound"]["name"] == "Santa Cruz de Tenerife → Agaete"
+          and trip["outbound"]["origin_place"]["name"] == "Santa Cruz de Tenerife"
+          and trip["party"]["vehicle"] == "car" and "con coche" in trip["party"]["label"], "crear un viaje en barco con coche")
+
+    SENT.clear()
+    checker.run_checks(trigger="manual", trip_id=trip["id"])
+    seen = ferry.ns["SEEN"]
+    check(sorted(seen) == sorted([("ESTCI", "ESAGA", start, end, "car", 2),
+                                  ("ESAGA", "ESTCI", start + timedelta(days=2), end + timedelta(days=3), "car", 2)]),
+          "la web recibe solo las fechas del viaje (la vuelta, con las noches) y el vehículo")
+
+    def cheapest():
+        return next(t for t in admin.get("/trips").json()["trips"] if t["id"] == trip["id"])["best"]
+
+    best = cheapest()
+    check(best["total"] == 180 and best["per_person"] == 90 and not best["out"]["estimated"]
+          and best["out"]["departs_at"].endswith("09:00"), "combinación más barata: el precio de todos, con el coche")
+    text_ = "\n".join(SENT[-1][0]) if SENT else ""
+    check("Santa Cruz de Tenerife" in text_ and "con coche" in text_ and "ESTCI⇄" not in text_,
+          "el aviso dice los nombres de los puertos y el vehículo")
+
+    # --- el vehículo solo va en barco, y el transporte de un viaje se puede cambiar
+    bad = admin.post("/trips", {"party": {"travelers": [{"age": None}], "vehicle": "car"}, "outbound": leg("AGP", "BCN", ["mockweb"])})
+    check(bad.status_code == 422 and "vehículo en los barcos" in errors(bad), "un vuelo no lleva coche")
+    bad = admin.post("/trips", {**body, "party": {"travelers": [{"age": None}], "vehicle": "patinete"}})
+    check(bad.status_code == 422 and "Vehículo desconocido" in errors(bad), "vehículo desconocido")
+    bad = admin.post("/trips", {**body, "outbound": leg("ESTCI", "MAD", ["ferry"], "ship"), "return": None})
+    check(bad.status_code == 422 and "no tiene ningún puerto" in errors(bad), "un aeropuerto no vale en barco")
+    r = admin.put(f"/trips/{trip['id']}", {**body, "party": {}, "outbound": leg("51003", "60000", ["trenes"], "train"),
+                                           "return": leg("60000", "51003", ["trenes"], "train")})
+    changed = r.json().get("trip") or {}
+    check(r.status_code == 200 and changed["kind"] == "train" and changed["outbound"]["providers"] == ["trenes"]
+          and cheapest() is None, "cambiar un viaje de barco a tren (sin arrastrar los precios del barco)")
+    checker.run_checks(trigger="manual", trip_id=trip["id"])
+    best = cheapest()
+    check(best["total"] == 50 and best["out"]["provider"] == "trenes", "los precios del tren")
+    check(admin.delete(f"/trips/{trip['id']}").status_code == 204, "borrar el viaje")
+    for key in ("ferry", "trenes"):
+        check(admin.delete(f"/providers/{key}").status_code == 204, f"borrar el proveedor de pruebas {key}")
+
+
+def catalog_transports_flow():
+    """Los scripts de barco, tren y bus del catálogo contra webs simuladas (respuestas como las reales del 2026-12-30)."""
+    rows = {p["key"]: p for p in bundle.loads(bundle.CATALOG.read_text("utf-8"))}
+
+    def provider(key):
+        prov = scripted.ScriptedProvider({"key": key, **bundle.values(rows[key]), "enabled": 1})
+        prov.min_interval = prov.jitter = 0
+        CALLS.clear()
+        return prov
+
+    scripted.ScriptedProvider.new_session = lambda self: FakeHttp()
+    day = fakes.TODAY + timedelta(days=30)
+    group = party.Party((party.Traveler(None, "canarias"), party.Traveler(8, "canarias"), party.Traveler(1, "canarias")),
+                        "general", "car")
+
+    # --- Renfe: un mes por petición; 404 = no está en su calendario
+    url = "https://wsrestcorp.renfe.es/api/wsrviajeros/vhi_priceCalendar"
+    HTTP[url] = (200, {"journeysPriceCalendar": [
+        {"date": day.isoformat(), "minPriceAvailable": True, "minPrice": 19.5},
+        {"date": (day + timedelta(days=1)).isoformat(), "minPriceAvailable": False, "minPrice": None}]})
+    renfe = provider("renfe")
+    found = renfe.fetch_prices(None, "51003", "60000", 3, None)
+    spans = [(date.fromisoformat(c[3]["endDate"]) - date.fromisoformat(c[3]["initDate"])).days for c in CALLS]
+    check([(p.day, p.price, p.stops) for p in found] == [(day, 19.5, None)] and len(spans) >= 3 and max(spans) <= 30
+          and renfe.probe(FakeHttp(), "51003", "60000") and not renfe.party_aware, "Renfe: calendario por meses")
+    HTTP[url] = (404, {"codeError": "08"})
+    check(not renfe.probe(FakeHttp(), "51003", "51405") and renfe.fetch_prices(None, "51003", "51405", 3, None) == [],
+          "Renfe: una ruta que no está en su calendario")
+
+    # --- Ouigo: la configuración sale de su JavaScript; precio de todos los viajeros
+    api_ = "https://mdw01.api-es.ouigo.com/api"
+    HTTP.update({
+        "https://ventas.ouigo.com/es-ES": (200, '<script type="module" src="/assets/index-Ab1.js"></script>'),
+        "https://ventas.ouigo.com/assets/index-Ab1.js": (200, 'x={VITE__API_USERNAME:"web",VITE__API_PASSWORD:"publica"}'),
+        api_ + "/Token/login": (200, {"token": "t0"}),
+        api_ + "/Data/GetStations": (200, [{"_u_i_c_station_code": "7160000", "connected_stations": ["7151003", "MT1"]}]),
+        api_ + "/Calendar/prices": (200, [{"date": day.isoformat(), "price": 22}, {"date": day.isoformat(), "price": None}]),
+    })
+    ouigo = provider("ouigo")
+    found = ouigo.fetch_prices(None, "60000", "51003", 11, None, passengers=group)
+    sent = next(c for c in CALLS if c[1].endswith("/Calendar/prices"))
+    login = next(c for c in CALLS if c[1].endswith("/Token/login"))
+    check([(p.day, p.price) for p in found] == [(day, 22.0)] and ouigo.network(FakeHttp(), "60000") == {"51003"}
+          and login[3] == {"username": "web", "password": "publica"} and sent[4]["Authorization"] == "Bearer t0"
+          and [t["type"] for t in sent[3]["passengers"]] == ["A", "C", "B"], "Ouigo: token, viajeros y conexiones")
+
+    # --- FlixBus: un día por petición, solo dentro de la ventana y como mucho 60
+    flix = "https://global.api.flixbus.com"
+
+    def ride(price, legs=1, status="available"):
+        return {"status": status, "price": {"total": price}, "legs": [{}] * legs,
+                "departure": {"date": f"{day.isoformat()}T09:05:00+01:00"}, "arrival": {"date": f"{day.isoformat()}T15:55:00+01:00"}}
+
+    HTTP.update({
+        flix + "/cms/cities": (200, {"result": [{"id": 13508, "uuid": "mad"}, {"id": 13938, "uuid": "lis"}]}),
+        flix + "/cms/cities/mad/reachable": (200, {"result": [{"id": 13938, "uuid": "lis"}, {"id": 88, "uuid": "x"}]}),
+        flix + "/search/service/v4/search": (200, {"trips": [{"results": {
+            "a": ride(30), "b": ride(12, legs=2), "c": ride(5, status="full")}}]}),
+    })
+    bus = provider("flixbus")
+    window = (day, day + timedelta(days=1))
+    direct = bus.fetch_prices(None, "B13508", "B13938", 3, None, max_stops=0, passengers=group, window=window)
+    searches = [c for c in CALLS if c[1].endswith("/search")]
+    free = bus.fetch_prices(None, "B13508", "B13938", 3, None, max_stops=None, window=window)
+    check([(p.day, p.price, p.stops, str(p.departure)[11:16]) for p in direct] == [(day, 30.0, 0, "09:05")]
+          and [(p.price, p.stops) for p in free] == [(12.0, 1)] and len(searches) == 2
+          and json.loads(searches[0][2]["products"]) == {"adult": 3}, "FlixBus: precios, transbordos y ventana de fechas")
+    CALLS.clear()
+    bus.fetch_prices(None, "B13508", "B13938", 11, None, max_stops=0, window=None)
+    check(sum(c[1].endswith("/search") for c in CALLS) == 60
+          and bus.network(FakeHttp(), "B13508") == {"B13938", "B0088"}, "FlixBus: como mucho 60 días por ronda, y su red")
+
+    # --- Fred. Olsen: isla a isla, un día por petición, y las salidas se reparten entre los puertos
+    fred = "https://compra.fredolsen.es"
+
+    def sailing(a, b, amount, hour="09:00"):
+        return {"departureHarbourID": a, "arrivalHarbourID": b, "departureTime": f"{day.isoformat()}T{hour}:00",
+                "arrivalTime": f"{day.isoformat()}T10:20:00", "isCombined": False, "isStopOver": False,
+                "fare": {"amount": amount} if amount else None}
+
+    HTTP.update({
+        fred + "/action/init": (200, "ok"),
+        fred + "/api2/search/availabilityDates": (200, {"result": {"dates": [{"date": day.isoformat(), "hasDepartures": True}]}}),
+        fred + "/api2/search/save": (200, {"result": True}),
+        fred + "/api2/availability/schedule/get": (200, {"result": {"schedule": {"departures": [
+            sailing("TCI", "AGA", 50.6), sailing("TCI", "AGA", 40.2, "07:00"), sailing("TCI", "LPA", None)]}}}),
+    })
+    ship = provider("fredolsen")
+    found = ship.fetch_prices(None, "ESTCI", "ESAGA", 3, None, max_stops=0, passengers=group, window=window)
+    info = next(c for c in CALLS if c[1].endswith("/save"))[3]["SearchInfo"]
+    check([(p.day, p.price, str(p.departure)[11:16]) for p in found] == [(day, 40.2, "07:00")]
+          and [p["type"] for p in info["detallePasajeros"]["pasajeros"]] == ["A", "N", "I"]
+          and info["bonificaciones"]["residente"] and info["bonificaciones"]["fnGeneral"]
+          and info["vehiculo"]["vehiculo"] == "T" and (info["origen"], info["destino"]) == (4, 1),
+          "Fred. Olsen: viajeros, descuentos, coche y la salida más barata")
+    before = len(CALLS)
+    other = ship.fetch_prices(None, "ESTCI", "ESLPA", 3, None, max_stops=0, passengers=group, window=window)
+    check(other == [] and not any(c[1].endswith("schedule/get") for c in CALLS[before:]),
+          "Fred. Olsen: otro puerto de las mismas islas no repite la consulta")
+    mixed = party.Party((party.Traveler(None, "canarias"), party.Traveler()))
+    CALLS.clear()
+    ship.fetch_prices(None, "ESTCI", "ESAGA", 3, None, max_stops=0, passengers=mixed, window=window)
+    check(not next(c for c in CALLS if c[1].endswith("/save"))[3]["SearchInfo"]["bonificaciones"]["residente"],
+          "Fred. Olsen: tarifa de residente solo si todos lo son")
+    check(ship.probe(FakeHttp(), "ESTCI", "ESAGA") and not ship.probe(FakeHttp(), "ESTCI", "ESLPA")
+          and not ship.probe(FakeHttp(), "ESLPA", "ESAGA"), "Fred. Olsen: cobertura por puerto, no por isla")
+
+
 def kinds_flow(admin: Api):
     """Tipos de transporte y de proveedor (1.9) y lugares genéricos (estaciones, puertos y la ciudad que los agrupa)."""
     meta = admin.get("/meta").json()
     by_kind = {k["key"]: k for k in meta["kinds"]}
-    check(by_kind["flight"]["available"] and "section" not in by_kind["flight"] and not by_kind["train"]["available"]
-          and by_kind["train"]["since"] == "3.1" and {p["kind"] for p in meta["providers"]} == {"flight"},
-          "/meta: transportes (solo vuelos disponibles) y el tipo de cada proveedor")
+    check(by_kind["flight"]["available"] and "section" not in by_kind["flight"]
+          and all(by_kind[k]["available"] for k in ("ship", "train", "bus")) and by_kind["train"]["stop"] == "transbordo"
+          and [k for k in by_kind if by_kind[k]["vehicle"]] == ["ship"] and {p["kind"] for p in meta["providers"]} == {"flight"},
+          "/meta: transportes disponibles y el tipo de cada proveedor")
     bad = oneway(admin, ["vueling"], origin="SVQ", destination="MAD", kind="train")
-    check(bad.status_code == 422 and "llegan en la 3.1" in errors(bad), "aún no hay viajes de trenes")
+    check(bad.status_code == 422 and "Solo se pueden elegir webs de trenes" in errors(bad)
+          and "no tiene ninguna estación" in errors(bad), "un viaje en tren no usa webs de vuelos")
     check("Tipo de transporte desconocido" in errors(admin.post("/trips", {"outbound": {"kind": "cohete"}})), "transporte desconocido")
     check(all(t["kind"] == "flight" for t in admin.get("/trips").json()["trips"]),
           "los viajes son de vuelos (el transporte se deriva del tramo de ida)")
@@ -1495,7 +1670,7 @@ def kinds_flow(admin: Api):
     try:
         tci = places.get("TCI")
         check(tci.nodes_for("flight") == ("TFN", "TFS") and tci.nodes_for("ship") == ("ESSCT",)
-              and "Puertos: ESSCT" in tci.detail and set(tci.modes) == {"flight", "ship"},
+              and "Puertos: Puerto de Santa Cruz" in tci.detail and set(tci.modes) == {"flight", "ship"},
               "la ciudad agrupa sus aeropuertos y su puerto")
         check(places.routes("TCI", "SVQ") == [("TFN", "SVQ"), ("TFS", "SVQ")] and places.nodes("TCI", "ship") == ("ESSCT",)
               and places.routes("TCI", "SVQSJ", "ship") == [] and places.routes("TCI", "SVQSJ", "train") == []
@@ -1508,7 +1683,7 @@ def kinds_flow(admin: Api):
         r = admin.get("/places", params={"q": "santa justa", "kind": "flight"}).json()["places"]
         check(r == [] and admin.get("/places", params={"q": "santa justa"}).json()["places"][0]["kind_label"] == "Estación",
               "API de lugares con el transporte")
-        check("Estaciones: SVQSJ" in places.get("ES").detail, "el país incluye sus lugares de cada transporte")
+        check("Estaciones: Sevilla-Santa Justa" in places.get("ES").detail, "el país incluye sus lugares de cada transporte")
         bad = admin.post("/route-check", {"origin": "SVQSJ", "destination": "TCI"})
         check(bad.status_code == 422 and "no tiene ningún aeropuerto" in errors(bad), "una estación no vale en una vigilancia de vuelos")
 
@@ -1798,6 +1973,8 @@ def main():
         scripts_flow(client, admin_chan)
         stays_flow(client, admin_chan)
         airbnb_flow()
+        transports_flow(client, admin_chan)
+        catalog_transports_flow()
         users_flow(client, admin_id)
         with db.connect() as con:
             check(db.get_trip(con, tid) is not None, "el viaje sigue ahí tras las demás pruebas")

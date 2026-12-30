@@ -5,8 +5,8 @@ vez (`bundle.seed()`) y se pueden editar, exportar o borrar desde el panel.
 
 Contrato
 --------
-Cada proveedor es de un tipo (`kind`, ver `app/kinds.py`): vuelos (`flight`) y alojamiento (`hotel`); barcos, trenes
-y buses comparten el contrato de los vuelos. Un script de transporte es un módulo de Python que define:
+Cada proveedor es de un tipo (`kind`, ver `app/kinds.py`): vuelos (`flight`), barcos (`ship`), trenes (`train`), buses
+(`bus`) y alojamiento (`hotel`). Los transportes comparten contrato. Un script de transporte es un módulo de Python que define:
 
     def fetch_route(api, origin, destination, start, max_months):
         # Precios de origin→destination (aeropuertos IATA en los vuelos; estaciones, puertos o paradas en los demás)
@@ -19,7 +19,11 @@ y buses comparten el contrato de los vuelos. Un script de transporte es un módu
         # Si acepta `passengers` (fetch_route(…, passengers=None)), recibe los viajeros del viaje (`app/party.py`:
         # passengers.adults, .children —edades—, .infants, .seats, .residents —{"canarias": 1}—, .large_family) y
         # devuelve el precio de todos ellos con sus descuentos. Si no lo acepta, su precio es el de un adulto y el
-        # checker lo multiplica por las plazas (marcado como estimado, sin descuentos).
+        # checker lo multiplica por las plazas (marcado como estimado, sin descuentos). En los barcos,
+        # passengers.vehicle dice si llevan vehículo ("", "car" o "motorbike").
+        # Si acepta `window` (fetch_route(…, window=None)), recibe (desde, hasta): las fechas que le interesan al
+        # viaje (cada una, date o None). Para las webs que solo dan un día por petición: así no gastan consultas
+        # en días que nadie mira.
 
 y, según la cobertura elegida en el formulario:
 
@@ -447,6 +451,8 @@ class ScriptedProvider(ApiProvider):
         self.stops_filter = "max_stops" in params
         #: Si `fetch_route` acepta `passengers`, recibe los viajeros del viaje y da el precio de todos.
         self.party_aware = "passengers" in params
+        #: Si `fetch_route` acepta `window`, recibe las fechas que le interesan al viaje.
+        self.window_aware = "window" in params
         if self.stealth:
             self.trace("info", stealth.describe(self.stealth, self.browser_page))
 
@@ -489,6 +495,8 @@ class ScriptedProvider(ApiProvider):
         extra = {"max_stops": kw.get("max_stops")} if self.stops_filter else {}
         if self.party_aware:
             extra["passengers"] = kw.get("passengers")
+        if self.window_aware:
+            extra["window"] = kw.get("window")
         return normalize(self._call("fetch_route", api, origin, destination, start, max_months, **extra), self.label)
 
     def fetch_stays(self, destination: str, checkin: date, nights: int, guests, filters,

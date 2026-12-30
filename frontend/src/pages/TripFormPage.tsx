@@ -15,7 +15,7 @@ import { PlaceCombobox } from '@/components/watch/PlaceCombobox'
 import { cn } from '@/lib/cn'
 import { useTitle } from '@/lib/hooks'
 import { tripPath } from '@/lib/paths'
-import { useKind } from '@/lib/kinds'
+import { KIND_ICONS, useKind } from '@/lib/kinds'
 
 /** Estado de un tramo del viaje (una vigilancia interna). */
 interface LegState {
@@ -49,6 +49,8 @@ interface TravelerState {
 
 interface FormState {
   name: string
+  /** Transporte de la ida y de la vuelta. */
+  kind: KindKey
   /** Vigila el transporte (ida y, si no es solo ida, vuelta). */
   transport: boolean
   oneWay: boolean
@@ -59,6 +61,8 @@ interface FormState {
   stay: StayState
   travelers: TravelerState[]
   large_family: string
+  /** Vehículo que se lleva ('' = ninguno); solo cuenta en los barcos. */
+  vehicle: string
   min_nights: string
   max_nights: string
   date_from: string
@@ -92,11 +96,11 @@ const legFrom = (l: TripLeg): LegState => ({
 })
 
 const fromTrip = (t: Trip): FormState => ({
-  name: t.name, transport: !!t.outbound, oneWay: !t.return,
+  name: t.name, kind: t.outbound?.kind ?? 'flight', transport: !!t.outbound, oneWay: !t.return,
   outbound: t.outbound ? legFrom(t.outbound) : { ...BLANK_LEG }, ret: t.return ? legFrom(t.return) : { ...BLANK_LEG },
   withStay: !!t.stay, stay: t.stay ? stayFrom(t.stay) : { ...BLANK_STAY },
   travelers: t.party.travelers.map((x) => ({ age: x.age == null ? '' : String(x.age), resident: x.resident })),
-  large_family: t.party.large_family,
+  large_family: t.party.large_family, vehicle: t.party.vehicle,
   min_nights: String(t.min_nights), max_nights: String(t.max_nights), date_from: t.date_from ?? '',
   date_to: t.date_to ?? '', max_total: t.max_total != null ? String(t.max_total) : '',
   max_per_person: t.max_per_person != null ? String(t.max_per_person) : '',
@@ -104,15 +108,28 @@ const fromTrip = (t: Trip): FormState => ({
 })
 
 const BLANK: FormState = {
-  name: '', transport: true, oneWay: false, outbound: { ...BLANK_LEG }, ret: { ...BLANK_LEG }, withStay: false,
-  stay: { ...BLANK_STAY }, travelers: [{ age: '', resident: '' }], large_family: '', min_nights: '3', max_nights: '7',
-  date_from: '', date_to: '', max_total: '', max_per_person: '', discount_pct: '30', enabled: true, channel_ids: [],
+  name: '', kind: 'flight', transport: true, oneWay: false, outbound: { ...BLANK_LEG }, ret: { ...BLANK_LEG }, withStay: false,
+  stay: { ...BLANK_STAY }, travelers: [{ age: '', resident: '' }], large_family: '', vehicle: '', min_nights: '3',
+  max_nights: '7', date_from: '', date_to: '', max_total: '', max_per_person: '', discount_pct: '30', enabled: true, channel_ids: [],
 }
 
 /** La vuelta de un tramo: la misma ruta al revés, con las mismas webs y escalas. */
 const reversed = (l: LegState): LegState => ({
   ...l, origin: l.destination, destination: l.origin, originPlace: l.destinationPlace, destinationPlace: l.originPlace,
 })
+
+/** El tramo con otro transporte: se queda con los lugares que también lo tienen (una ciudad, un grupo) y suelta las webs. */
+const withKind = (l: LegState, kind: KindKey): LegState => {
+  const o = l.originPlace?.modes.includes(kind) ? l.originPlace : null
+  const d = l.destinationPlace?.modes.includes(kind) ? l.destinationPlace : null
+  return { ...BLANK_LEG, origin: o?.code ?? '', destination: d?.code ?? '', originPlace: o, destinationPlace: d }
+}
+
+/** Ejemplos de origen y destino de cada transporte. */
+const EXAMPLES: Partial<Record<KindKey, [string, string]>> = {
+  flight: ['Sevilla, SVQ…', 'Tenerife, TCI…'], ship: ['Santa Cruz de Tenerife…', 'Agaete, Gran Canaria…'],
+  train: ['Sevilla…', 'Madrid…'], bus: ['Madrid…', 'Lisboa…'],
+}
 
 /** Lugar por código (para precargar el formulario); null si no existe. */
 const fetchPlace = (code: string) =>
@@ -149,7 +166,7 @@ function ProviderOption({ p, checked, onChange, result, checking, kept }: {
       <Checkbox checked={checked && !(unavailable && !kept)} onChange={onChange} disabled={!!unavailable && !kept} describedBy={id}>
         <span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: p.color }} />
         {p.label}
-        {p.coverage === 'universal' && <Badge>cualquier aerolínea</Badge>}
+        {p.coverage === 'universal' && <Badge>cualquier ruta</Badge>}
       </Checkbox>
       <p id={id} className="mt-1.5 flex gap-1.5 pl-7.5 text-xs text-muted">
         {checking ? (
@@ -171,7 +188,7 @@ function ProviderOption({ p, checked, onChange, result, checking, kept }: {
   )
 }
 
-/** Sub-formulario de un tramo: ruta, webs (con comprobación de la ruta) y escalas. `of` («de la ida») distingue los
+/** Sub-formulario de un tramo: ruta, webs (con comprobación de la ruta) y escalas o transbordos. `of` («de la ida») distingue los
  *  campos de cada tramo. */
 function LegFields({ of, kind, leg, onChange, isNew, keptProviders }: {
   of: string
@@ -214,7 +231,7 @@ function LegFields({ of, kind, leg, onChange, isNew, keptProviders }: {
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
-        <PlaceCombobox key={`o${swaps}`} kind={kind} label={`Origen ${of}`} code={leg.origin} place={leg.originPlace} placeholder="Sevilla, SVQ…"
+        <PlaceCombobox key={`o${swaps}`} kind={kind} label={`Origen ${of}`} code={leg.origin} place={leg.originPlace} placeholder={EXAMPLES[kind]?.[0]}
           onChange={(code, place) => onChange({ ...leg, origin: code, originPlace: place })} />
         <Button variant="ghost" size="icon" className="self-center sm:mt-7" aria-label={`Intercambiar origen y destino ${of}`}
           onClick={() => {
@@ -223,7 +240,7 @@ function LegFields({ of, kind, leg, onChange, isNew, keptProviders }: {
           }}>
           <ArrowLeftRight className="rotate-90 sm:rotate-0" />
         </Button>
-        <PlaceCombobox key={`d${swaps}`} kind={kind} label={`Destino ${of}`} code={leg.destination} place={leg.destinationPlace} placeholder="Tenerife, TCI…"
+        <PlaceCombobox key={`d${swaps}`} kind={kind} label={`Destino ${of}`} code={leg.destination} place={leg.destinationPlace} placeholder={EXAMPLES[kind]?.[1]}
           onChange={(code, place) => onChange({ ...leg, destination: code, destinationPlace: place })} />
       </div>
       <ErrorBox errors={checkError} />
@@ -234,18 +251,24 @@ function LegFields({ of, kind, leg, onChange, isNew, keptProviders }: {
             onChange={(v) => { touched.current = true; onChange({ ...leg, providers: toggle(leg.providers, p.key, v) }) }} />
         ))}
       </div>
+      {meta && !providers.length && (
+        <p className="rounded-xl border border-warn/30 bg-warn/10 p-3 text-sm text-warn">
+          Todavía no hay webs de {k.plural}. Un administrador puede importarlas del catálogo en Proveedores.
+        </p>
+      )}
       {routeKey && (
         <Button variant="ghost" size="sm" onClick={() => check.refetch()} disabled={check.isFetching}>
           <RefreshCw /> Volver a comprobar
         </Button>
       )}
-      <Field label={`Escalas ${of}`} hint={`La mayoría de las webs solo venden ${k.plural} directos; algunas también con escala.`}>
+      <Field label={`${k.stop.charAt(0).toUpperCase()}${k.stop.slice(1)}s ${of}`}
+        hint={`Algunas webs solo venden ${k.plural} directos; otras no dicen cuáles lo son.`}>
         {(id, hint) => (
           <Select id={id} aria-describedby={hint} value={leg.max_stops} onChange={(e) => onChange({ ...leg, max_stops: e.target.value })}
             className="sm:max-w-64">
             <option value="0">Solo directos</option>
-            <option value="1">Hasta 1 escala</option>
-            <option value="2">Hasta 2 escalas</option>
+            <option value="1">Hasta 1 {k.stop}</option>
+            <option value="2">Hasta 2 {k.stop}s</option>
             <option value="">Sin límite</option>
           </Select>
         )}
@@ -351,11 +374,14 @@ function StayFields({ stay, onChange, isNew }: { stay: StayState; onChange: (nex
 }
 
 /** Los viajeros del viaje: edad (o adulto) y residencia de cada uno, y familia numerosa. */
-function TravelersFields({ travelers, largeFamily, onChange, onLargeFamily }: {
+function TravelersFields({ travelers, largeFamily, vehicle, onChange, onLargeFamily, onVehicle }: {
   travelers: TravelerState[]
   largeFamily: string
+  /** null = el transporte no lleva vehículos. */
+  vehicle: string | null
   onChange: (next: TravelerState[]) => void
   onLargeFamily: (v: string) => void
+  onVehicle: (v: string) => void
 }) {
   const options = useMeta().data?.party_options
   const max = options?.max_travelers ?? 9
@@ -401,15 +427,46 @@ function TravelersFields({ travelers, largeFamily, onChange, onLargeFamily }: {
             </Select>
           )}
         </Field>
+        {vehicle != null && (
+          <Field label="Vehículo en el barco" className="w-full sm:w-56">
+            {(id) => (
+              <Select id={id} value={vehicle} onChange={(e) => onVehicle(e.target.value)}>
+                {(options?.vehicles ?? [{ key: '', label: 'Sin vehículo' }]).map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
+              </Select>
+            )}
+          </Field>
+        )}
       </div>
     </div>
   )
 }
 
-function TripForm({ initial, tripId, kind, keptOut, keptRet }: {
+/** Transporte de la ida y de la vuelta: vuelo, barco, tren o bus. */
+function KindPicker({ value, onChange }: { value: KindKey; onChange: (k: KindKey) => void }) {
+  const kinds = (useMeta().data?.kinds ?? []).filter((k) => k.transport && k.available)
+  const name = useId()
+  return (
+    <fieldset className="space-y-2">
+      <legend className="text-sm font-medium">Medio de transporte</legend>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {kinds.map((k) => {
+          const Icon = KIND_ICONS[k.key]
+          return (
+            <label key={k.key} className={cn('flex cursor-pointer items-center justify-center gap-2 rounded-xl border p-3 text-sm font-medium transition',
+              'has-focus-visible:ring-2 has-focus-visible:ring-accent', value === k.key ? 'border-accent bg-accent-soft/50' : 'border-line')}>
+              <input type="radio" name={name} value={k.key} checked={value === k.key} onChange={() => onChange(k.key)} className="sr-only" />
+              <Icon className="size-4" aria-hidden="true" /> {k.noun.charAt(0).toUpperCase() + k.noun.slice(1)}
+            </label>
+          )
+        })}
+      </div>
+    </fieldset>
+  )
+}
+
+function TripForm({ initial, tripId, keptOut, keptRet }: {
   initial: FormState
   tripId?: number
-  kind: KindKey
   keptOut: string[]
   keptRet: string[]
 }) {
@@ -421,6 +478,9 @@ function TripForm({ initial, tripId, kind, keptOut, keptRet }: {
   const [f, setF] = useState(initial)
   // Al rellenar la vuelta desde fuera, sus campos se vuelven a montar (los lugares toman su texto al montarse).
   const [retKey, setRetKey] = useState(0)
+  const kind = useKind(f.kind)
+  // Con otro transporte, los tramos empiezan de cero: ni webs de antes ni rutas de temporada que conservar.
+  const fresh = isNew || f.kind !== initial.kind
   const [errors, setErrors] = useState<string[]>([])
   const errorRef = useRef<HTMLDivElement>(null)
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setF((s) => ({ ...s, [k]: v }))
@@ -435,7 +495,7 @@ function TripForm({ initial, tripId, kind, keptOut, keptRet }: {
   }, [channelData])
 
   const legBody = (l: LegState) => ({
-    kind, origin: l.origin, destination: l.destination, providers: l.providers, max_stops: l.max_stops,
+    kind: f.kind, origin: l.origin, destination: l.destination, providers: l.providers, max_stops: l.max_stops,
   })
 
   const stayBody = (st: StayState) => ({
@@ -457,7 +517,7 @@ function TripForm({ initial, tripId, kind, keptOut, keptRet }: {
         stay: f.withStay ? stayBody(f.stay) : null,
         party: {
           travelers: f.travelers.map((t) => ({ age: t.age === '' ? null : t.age, resident: t.resident })),
-          large_family: f.large_family,
+          large_family: f.large_family, vehicle: f.transport && kind.vehicle ? f.vehicle : '',
         },
       }
       return isNew ? post<{ trip: Trip }>('/trips', body) : put<{ trip: Trip }>(`/trips/${tripId}`, body)
@@ -514,17 +574,22 @@ function TripForm({ initial, tripId, kind, keptOut, keptRet }: {
         {!f.transport && !f.withStay && (
           <p className="text-sm text-warn">Marca el transporte, el alojamiento o los dos.</p>
         )}
+        {f.transport && (
+          <KindPicker value={f.kind} onChange={(k) => {
+            setF((s) => ({ ...s, kind: k, outbound: withKind(s.outbound, k), ret: withKind(s.ret, k) }))
+          }} />
+        )}
       </FormSection>
 
       <FormSection title="Viajeros"
         description="Cambian el precio: los transportes se buscan para todos (con sus descuentos si la web los admite) y el alojamiento, para el grupo.">
-        <TravelersFields travelers={f.travelers} largeFamily={f.large_family} onChange={(v) => set('travelers', v)}
-          onLargeFamily={(v) => set('large_family', v)} />
+        <TravelersFields travelers={f.travelers} largeFamily={f.large_family} vehicle={f.transport && kind.vehicle ? f.vehicle : null}
+          onChange={(v) => set('travelers', v)} onLargeFamily={(v) => set('large_family', v)} onVehicle={(v) => set('vehicle', v)} />
       </FormSection>
 
       {f.transport && (
-        <FormSection title="Tramo de ida" description="La ruta, las webs y las escalas de la ida. El viaje usa sus precios.">
-          <LegFields of="de la ida" kind={kind} leg={f.outbound} onChange={(l) => set('outbound', l)} isNew={isNew} keptProviders={keptOut} />
+        <FormSection title="Tramo de ida" description={`La ruta, las webs y los límites de ${kind.stop}s de la ida. El viaje usa sus precios.`}>
+          <LegFields key={f.kind} of="de la ida" kind={f.kind} leg={f.outbound} onChange={(l) => set('outbound', l)} isNew={fresh} keptProviders={fresh ? [] : keptOut} />
         </FormSection>
       )}
 
@@ -538,7 +603,7 @@ function TripForm({ initial, tripId, kind, keptOut, keptRet }: {
               <Repeat /> Al revés que la ida
             </Button>
           )}
-          <LegFields key={retKey} of="de la vuelta" kind={kind} leg={f.ret} onChange={(l) => set('ret', l)} isNew={isNew} keptProviders={keptRet} />
+          <LegFields key={`${f.kind}${retKey}`} of="de la vuelta" kind={f.kind} leg={f.ret} onChange={(l) => set('ret', l)} isNew={fresh} keptProviders={fresh ? [] : keptRet} />
         </FormSection>
       )}
 
@@ -661,7 +726,6 @@ export function TripFormPage() {
     originPlace: prefill.data.origin, destinationPlace: prefill.data.destination,
   } : null
   const initial = trip ? fromTrip(trip) : preOut ? { ...BLANK, outbound: preOut, ret: reversed(preOut) } : BLANK
-  const kind = trip?.outbound?.kind ?? 'flight'
   // Al editar, los proveedores de temporada (inactivos) de cada tramo se conservan aunque la ruta no los opere.
   const keptOut = trip?.outbound ? trip.outbound.providers : []
   const keptRet = trip?.return ? trip.return.providers : []
@@ -672,7 +736,7 @@ export function TripFormPage() {
         title={id ? 'Editar viaje' : 'Nuevo viaje'}
         description={id ? trip?.name : 'Elige el transporte (ida y vuelta), el alojamiento o los dos, los viajeros y cuándo quieres que te avisemos.'}
       />
-      <TripForm key={id ?? 'new'} initial={initial} tripId={id} kind={kind} keptOut={keptOut} keptRet={keptRet} />
+      <TripForm key={id ?? 'new'} initial={initial} tripId={id} keptOut={keptOut} keptRet={keptRet} />
     </div>
   )
 }

@@ -22,7 +22,7 @@ from datetime import date, timedelta
 
 import requests
 
-from . import images
+from . import images, places
 from .party import load as load_party
 from .stays import offer_text
 from .fmt import fmt_clock, fmt_day, fmt_nights, fmt_nights_range, fmt_price, fmt_short_day
@@ -362,7 +362,7 @@ def trip_message(trip: dict, outbound: dict | None, ret: dict | None, deals: lis
     group = load_party(trip.get("party"))
     nights_on = bool(ret or stay)
     if outbound:
-        route = f"{outbound['origin']}{'⇄' if ret else '→'}{outbound['destination']}"
+        route = places.route_label(outbound["origin"], outbound["destination"], outbound["kind"], "⇄" if ret else "→")
         if stay:
             route += f" · 🏨 {stay['destination']}"
     else:

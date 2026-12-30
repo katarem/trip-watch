@@ -1,5 +1,23 @@
 # Cambios
 
+## 3.0.0 — 2026-12-30
+
+**Barcos, trenes y buses.** Un viaje puede ir en avión, barco, tren o bus: lo eliges al crearlo, y todo lo demás (ida y vuelta, alojamiento, viajeros, reglas y avisos) funciona igual.
+
+### Añadido
+- **Medio de transporte del viaje**: vuelo, barco, tren o bus, para la ida y la vuelta. Se puede cambiar al editar: se conservan las ciudades que también lo tengan y se eligen sus webs de nuevo.
+- **Cuatro proveedores nuevos en el catálogo**, verificados contra su web real y sin medidas anti-bot (impórtalos desde **Proveedores → Importar**):
+  - **Fred. Olsen Express** (barco): las islas Canarias y Huelva, con horas, residentes, familia numerosa, niños y bebés, y coche o moto.
+  - **Renfe** (tren): AVE, Avlo, Alvia… de su calendario de precios (las rutas de alta velocidad y larga distancia más vendidas).
+  - **Ouigo** (tren): casi un año en una petición, con la tarifa de niños y bebés.
+  - **FlixBus** (bus): España y Europa, con horas y transbordos.
+- **Coche o moto en el barco**: se elige con los viajeros y cambia el precio.
+- **Lugares**: 1.006 estaciones de tren (códigos de Renfe), 35 puertos y 3.585 ciudades europeas con parada de bus. Las ciudades, islas y grupos (Madrid, Gran Canaria, Canarias…) juntan los de cada transporte. En los barcos, trenes y buses las rutas se escriben con el nombre del lugar, no con su código.
+- Los scripts de transporte pueden aceptar `window=None`: las fechas que le interesan al viaje. Es para las webs que solo dan un día por petición: Fred. Olsen consulta como mucho 45 días por ronda y FlixBus 60, los primeros de la ventana. **Acota las fechas del viaje** para que cubran las que quieres.
+
+### Cambiado
+- En trenes y buses se habla de transbordos en vez de escalas.
+
 ## 2.1.0 — 2026-12-22
 
 **Alojamiento y viajeros.** Un viaje puede vigilar también el alojamiento (o solo el alojamiento, para una escapada sin transporte) y sabe cuántos viajáis, con vuestras edades y descuentos.

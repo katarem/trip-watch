@@ -171,6 +171,48 @@ CASAS = bundle.dumps([{
 }])
 
 
+#: Barco y tren de pruebas (scripts de verdad, sin red). El barco apunta en SEEN lo que recibe y cobra 40 € por persona y
+#: 10 € por el vehículo; el tren, 25 € por adulto, sin admitir viajeros.
+TRANSPORTS = bundle.dumps([{
+    "key": "ferry", "kind": "ship", "label": "Ferry de prueba", "color": "#0369a1", "coverage": "probe",
+    "health_origin": "ESTCI", "health_destination": "ESAGA", "link_template": "https://ferry.test/{origin}/{destination}/{date}",
+    "notes": "Solo para los tests.", "min_interval": 0, "stealth": 0,
+    "code": '''SEEN = []
+
+
+def probe(api, origin, destination):
+    return {origin, destination} == {"ESTCI", "ESAGA"}
+
+
+def fetch_route(api, origin, destination, start, max_months, max_stops=None, passengers=None, window=None):
+    SEEN.append((origin, destination, *window, passengers.vehicle, passengers.size))
+    lo = window[0] or start + timedelta(days=5)
+    hi = window[1] or lo + timedelta(days=30)
+    price = 40 * passengers.size + (10 if passengers.vehicle else 0)
+    return [DayPrice(lo + timedelta(days=i), price, departure="09:00", arrival="10:20") for i in range((hi - lo).days + 1)]
+''',
+}, {
+    "key": "trenes", "kind": "train", "label": "Trenes de prueba", "color": "#7c3aed", "coverage": "probe",
+    "health_origin": "51003", "health_destination": "60000", "link_template": "https://trenes.test/{origin}/{destination}/{date}",
+    "notes": "Solo para los tests.", "min_interval": 0, "stealth": 0,
+    "code": '''def probe(api, origin, destination):
+    return {origin, destination} == {"51003", "60000"}
+
+
+def fetch_route(api, origin, destination, start, max_months):
+    return {start + timedelta(days=i): 25 for i in range(40)}
+''',
+}])
+
+
+def import_transports():
+    """El barco y el tren de pruebas, directamente en la BD, como si se hubieran importado."""
+    with db.connect() as con:
+        for p in bundle.loads(TRANSPORTS):
+            db.save_provider_script(con, p["key"], bundle.values(p) | {"enabled": 1}, "admin")
+    scripted.reload()
+
+
 def import_extra():
     """Wizz Air (del catálogo), el Buscador y las Casas de prueba directamente en la BD, como si se hubieran
     importado."""

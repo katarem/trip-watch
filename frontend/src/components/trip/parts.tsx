@@ -1,25 +1,20 @@
-import { ArrowLeftRight, ArrowRight, ArrowUpRight, Hotel, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Hotel, Sparkles } from 'lucide-react'
 import { Link } from 'react-router'
 import { useProviders } from '@/api/queries'
 import type { Trip, TripCombo, TripPrice } from '@/api/types'
 import { Badge } from '@/components/ui/card'
+import { RoutePill } from '@/components/watch/rules'
 import { cn } from '@/lib/cn'
-import { fmtDay, fmtNights, fmtNightsRange, fmtPrice, priceExtras } from '@/lib/format'
+import { fmtDay, fmtNights, fmtNightsRange, fmtPrice } from '@/lib/format'
+import { usePriceExtras } from '@/lib/kinds'
 import { legPath } from '@/lib/paths'
 import { useOfferText } from '@/lib/stays'
 
 /** «SVQ ⇄ TCI» (ida y vuelta), «SVQ → TCI» (solo ida) y, con alojamiento, su destino; con aspecto de billete. */
 export function TripPill({ trip }: { trip: Trip }) {
-  const Arrow = trip.return ? ArrowLeftRight : ArrowRight
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5">
-      {trip.outbound && (
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-surface-2 px-2 py-0.5 font-mono text-xs font-semibold tracking-wider">
-          {trip.outbound.origin}
-          <Arrow className="size-3 text-muted" aria-label={trip.return ? 'ida y vuelta' : 'solo ida'} />
-          {trip.outbound.destination}
-        </span>
-      )}
+      {trip.outbound && <RoutePill leg={trip.outbound} roundTrip={!!trip.return} />}
       {trip.stay && (
         <span className="inline-flex items-center gap-1.5 rounded-lg bg-surface-2 px-2 py-0.5 text-xs font-semibold">
           <Hotel className="size-3 text-muted" aria-label="alojamiento en" />
@@ -72,7 +67,8 @@ export function TripLegs({ trip, className }: { trip: Trip; className?: string }
 export function LegLink({ leg }: { leg: TripPrice }) {
   const provider = useProviders()
   const offerText = useOfferText()
-  const extras = [leg.route, leg.offer ? offerText(leg.offer) : '', priceExtras(leg)].filter(Boolean).join(' · ')
+  const extrasOf = usePriceExtras()
+  const extras = [leg.route, leg.offer ? offerText(leg.offer) : '', extrasOf(leg)].filter(Boolean).join(' · ')
   return (
     <>
       <a href={leg.link} target="_blank" rel="noopener noreferrer"

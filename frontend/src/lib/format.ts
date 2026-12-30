@@ -72,10 +72,10 @@ export function fmtMoney(value: number, currency: string): string {
   return `${dec ? `${grouped},${dec}` : grouped} ${currency}`
 }
 
-/** «directo», «1 escala», «2 escalas» o '' si no se sabe. */
-export function fmtStops(stops: number | null | undefined): string {
+/** «directo», «1 escala», «2 transbordos» o '' si no se sabe (`noun`: `KindMeta.stop`). */
+export function fmtStops(stops: number | null | undefined, noun = 'escala'): string {
   if (stops == null) return ''
-  return stops === 0 ? 'directo' : `${stops} ${stops === 1 ? 'escala' : 'escalas'}`
+  return stops === 0 ? 'directo' : `${stops} ${noun}${stops === 1 ? '' : 's'}`
 }
 
 /** «06:35–08:10», «22:40–00:15 (+1)», «sale 06:35» o '' (el mismo criterio que `fmt_clock` de los avisos). */
@@ -90,10 +90,10 @@ export function fmtClock(departs: string | null | undefined, arrives?: string | 
 export function priceExtras(p: {
   currency?: string; orig_price?: number | null; stops?: number | null; departs_at?: string | null; arrives_at?: string | null
   estimated?: boolean
-}): string {
+}, stop = 'escala'): string {
   const parts = []
   if (p.currency && p.currency !== 'EUR' && p.orig_price != null) parts.push(fmtMoney(p.orig_price, p.currency))
-  if (p.stops) parts.push(fmtStops(p.stops))
+  if (p.stops) parts.push(fmtStops(p.stops, stop))
   const clock = fmtClock(p.departs_at, p.arrives_at)
   if (clock) parts.push(clock)
   if (p.estimated) parts.push('estimado')
@@ -101,9 +101,9 @@ export function priceExtras(p: {
 }
 
 /** «solo directos», «hasta 1 escala», «sin límite de escalas». */
-export function stopsRule(maxStops: number | null): string {
-  if (maxStops == null) return 'con o sin escalas'
-  return maxStops === 0 ? 'solo directos' : `hasta ${maxStops} ${maxStops === 1 ? 'escala' : 'escalas'}`
+export function stopsRule(maxStops: number | null, noun = 'escala'): string {
+  if (maxStops == null) return `con o sin ${noun}s`
+  return maxStops === 0 ? 'solo directos' : `hasta ${maxStops} ${noun}${maxStops === 1 ? '' : 's'}`
 }
 
 /** «1 noche», «3 noches». */

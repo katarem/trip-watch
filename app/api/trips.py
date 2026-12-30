@@ -42,9 +42,11 @@ def _warnings(out_w: dict, ret_w: dict) -> list[str]:
         return set(places.nodes(code, w["kind"]))
 
     if not nodes(out_w["destination"], out_w) & nodes(ret_w["origin"], ret_w):
-        out.append(f"La vuelta sale de {ret_w['origin']} y la ida llega a {out_w['destination']}.")
+        out.append(f"La vuelta sale de {places.route_name(ret_w['origin'], ret_w['kind'])} y la ida llega a "
+                   f"{places.route_name(out_w['destination'], out_w['kind'])}.")
     if not nodes(ret_w["destination"], ret_w) & nodes(out_w["origin"], out_w):
-        out.append(f"La vuelta llega a {ret_w['destination']} y la ida sale de {out_w['origin']}.")
+        out.append(f"La vuelta llega a {places.route_name(ret_w['destination'], ret_w['kind'])} y la ida sale de "
+                   f"{places.route_name(out_w['origin'], out_w['kind'])}.")
     return out
 
 
@@ -159,6 +161,8 @@ def parse_trip(body: TripIn, current_legs: dict | None = None) -> dict:
     out_data = parse_leg(body.outbound, errors, body.enabled) if body.outbound is not None else None
     ret_data = parse_leg(body.inbound, errors, body.enabled) if body.inbound is not None else None
     stay_data = parse_stay(body.stay, errors, body.enabled) if body.stay is not None else None
+    if group.vehicle and not any(leg and kinds.get(leg["kind"]).vehicle for leg in (out_data, ret_data)):
+        errors.append("Solo se puede llevar vehículo en los barcos.")
     if errors:
         raise Invalid(errors)
     current_legs = current_legs or {}
@@ -170,7 +174,8 @@ def parse_trip(body: TripIn, current_legs: dict | None = None) -> dict:
         stay_data["coverage"] = {k: {"routes": [], "active": True, "checked_at": None} for k in stay_data["providers"]}
         stay_data["coverage"] |= {k: c for k, c in keep.items() if k not in PROVIDERS}
     if out_data:
-        name = f"{out_data['origin']} {'⇄' if ret_data else '→'} {out_data['destination']}"
+        name = places.route_label(out_data["origin"], out_data["destination"], out_data["kind"],
+                                  " ⇄ " if ret_data else " → ")
         name += f" · {stay_data['destination']}" if stay_data else ""
     else:
         name = f"Estancia en {stay_data['destination']}"

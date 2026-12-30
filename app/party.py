@@ -17,6 +17,8 @@ from dataclasses import dataclass, field
 REGIONS = {"canarias": "Canarias", "baleares": "Baleares", "ceuta": "Ceuta", "melilla": "Melilla"}
 #: Familia numerosa (categoría del título): vacío = no.
 LARGE_FAMILY = {"": "No", "general": "General", "special": "Especial"}
+#: Vehículo que se lleva en el barco: vacío = ninguno.
+VEHICLES = {"": "Sin vehículo", "car": "Coche", "motorbike": "Moto"}
 #: Viajeros como máximo (lo que admiten casi todas las webs en una reserva).
 MAX_TRAVELERS = 9
 ADULT_AGE = 18
@@ -41,9 +43,11 @@ class Traveler:
 @dataclass(frozen=True)
 class Party:
     """Los viajeros. Para los scripts: `adults`, `children` (edades de 2 a 17), `infants` (menores de 2), `seats`
-    (plazas: todos menos los bebés), `residents` ({región: cuántos}), `large_family` y `travelers`."""
+    (plazas: todos menos los bebés), `residents` ({región: cuántos}), `large_family`,
+    `vehicle` ("", "car" o "motorbike"; solo en los barcos) y `travelers`."""
     travelers: tuple[Traveler, ...] = field(default_factory=lambda: (Traveler(),))
     large_family: str = ""
+    vehicle: str = ""
 
     @property
     def size(self) -> int:
@@ -82,17 +86,19 @@ class Party:
     @property
     def simple(self) -> bool:
         """Un adulto sin descuentos: el precio de cualquier web vale tal cual."""
-        return self.size == 1 and self.adults == 1 and not self.residents and not self.large_family
+        return self.size == 1 and self.adults == 1 and not self.residents and not self.large_family \
+            and not self.vehicle
 
     def to_json(self) -> str | None:
         """JSON para `trips.party` (None si es el de por defecto: un adulto sin descuentos)."""
         if self.simple:
             return None
-        return json.dumps({"travelers": [t.view() for t in self.travelers], "large_family": self.large_family})
+        return json.dumps({"travelers": [t.view() for t in self.travelers], "large_family": self.large_family,
+                           "vehicle": self.vehicle})
 
     def view(self) -> dict:
         return {"travelers": [t.view() for t in self.travelers], "large_family": self.large_family,
-                "size": self.size, "adults": self.adults, "seats": self.seats, "label": self.describe()}
+                "vehicle": self.vehicle, "size": self.size, "adults": self.adults, "seats": self.seats, "label": self.describe()}
 
     def describe(self) -> str:
         """«2 adultos y 1 niño (8 años) · 1 residente en Canarias · familia numerosa general»."""
@@ -106,6 +112,8 @@ class Party:
             out.append(f"{n} residente" + ("s" if n != 1 else "") + f" en {REGIONS.get(region, region)}")
         if self.large_family:
             out.append(f"familia numerosa {LARGE_FAMILY[self.large_family].lower()}")
+        if self.vehicle:
+            out.append(f"con {VEHICLES[self.vehicle].lower()}")
         return " · ".join(out)
 
 
@@ -118,7 +126,7 @@ def load(raw) -> Party:
         return DEFAULT
     data = json.loads(raw) if isinstance(raw, str) else raw
     travelers = tuple(Traveler(t.get("age"), t.get("resident") or "") for t in data.get("travelers") or [])
-    return Party(travelers or DEFAULT.travelers, data.get("large_family") or "")
+    return Party(travelers or DEFAULT.travelers, data.get("large_family") or "", data.get("vehicle") or "")
 
 
 def parse(raw, errors: list[str]) -> Party:
@@ -160,11 +168,16 @@ def parse(raw, errors: list[str]) -> Party:
     if large not in LARGE_FAMILY:
         errors.append("Categoría de familia numerosa desconocida (general o especial).")
         large = ""
-    return Party(tuple(travelers), large)
+    vehicle = str(raw.get("vehicle") or "").strip().lower()
+    if vehicle not in VEHICLES:
+        errors.append("Vehículo desconocido (coche o moto).")
+        vehicle = ""
+    return Party(tuple(travelers), large, vehicle)
 
 
 def options() -> dict:
     """Lo que el formulario necesita para elegir viajeros."""
     return {"regions": [{"key": k, "label": v} for k, v in REGIONS.items()],
             "large_family": [{"key": k, "label": v} for k, v in LARGE_FAMILY.items()],
+            "vehicles": [{"key": k, "label": v} for k, v in VEHICLES.items()],
             "max_travelers": MAX_TRAVELERS, "adult_age": ADULT_AGE}

@@ -1,9 +1,9 @@
 import { Luggage, Plus, Sparkles } from 'lucide-react'
 import { Link } from 'react-router'
-import { useAlerts, useMeta, useRuns, useTrips } from '@/api/queries'
+import { useAlerts, useRuns, useTrips } from '@/api/queries'
 import type { TripCard } from '@/api/types'
 import { buttonClass } from '@/components/ui/button'
-import { Badge, Card, CardHeader, PageHeader, TableWrap, tableClass } from '@/components/ui/card'
+import { Card, CardHeader, PageHeader, TableWrap, tableClass } from '@/components/ui/card'
 import { EmptyState, LoadError, PageLoading } from '@/components/ui/feedback'
 import { ComboParts, comboDates as datesOf, TripPill } from '@/components/trip/parts'
 import { AlertsTable, RunsTable } from '@/components/watch/tables'
@@ -64,7 +64,6 @@ function CurrentDeals({ trips }: { trips: TripCard[] }) {
 
 export function DashboardPage() {
   useTitle('Panel')
-  const meta = useMeta().data
   const trips = useTrips()
   const alerts = useAlerts(8)
   const runs = useRuns(8)
@@ -72,7 +71,6 @@ export function DashboardPage() {
   if (trips.isPending) return <PageLoading />
   if (trips.isError) return <LoadError error={trips.error} />
   const list = trips.data
-  const soon = (meta?.kinds ?? []).filter((k) => !k.available && k.since).sort((a, b) => a.since.localeCompare(b.since))
   const priced = list.filter((t) => t.best).sort((a, b) => a.best!.total - b.best!.total)
   const cheapest = priced[0]
   const deals = list.filter((t) => t.best?.deal).length
@@ -121,12 +119,6 @@ export function DashboardPage() {
               : 'Sin precios todavía: pulsa «Comprobar todo»'}
           />
         </div>
-      )}
-      {soon.length > 0 && (
-        <p className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-muted">
-          Próximamente:
-          {soon.map((k) => <Badge key={k.key}>{k.label} · {k.since}</Badge>)}
-        </p>
       )}
 
       <Card className="mt-6" aria-labelledby="chollos-ahora">

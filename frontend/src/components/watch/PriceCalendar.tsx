@@ -4,7 +4,8 @@ import { useProviders } from '@/api/queries'
 import type { PriceRow } from '@/api/types'
 import { buildCalendar } from '@/lib/calendar'
 import { cn } from '@/lib/cn'
-import { fmtDay, fmtPrice, fmtPriceShort, priceExtras } from '@/lib/format'
+import { fmtDay, fmtPrice, fmtPriceShort } from '@/lib/format'
+import { usePriceExtras } from '@/lib/kinds'
 
 const WEEKDAYS: [string, string][] = [
   ['L', 'lunes'], ['M', 'martes'], ['X', 'miércoles'], ['J', 'jueves'], ['V', 'viernes'], ['S', 'sábado'], ['D', 'domingo'],
@@ -18,6 +19,7 @@ export function PriceCalendar({ rows, selected, onSelectDay }: {
   onSelectDay: (date: string) => void
 }) {
   const provider = useProviders()
+  const extrasOf = usePriceExtras()
   const months = useMemo(() => buildCalendar(rows), [rows])
 
   return (
@@ -52,7 +54,7 @@ export function PriceCalendar({ rows, selected, onSelectDay }: {
                         </td>
                       )
                     const summary = c.prices
-                      .map((p) => `${provider(p.provider).label} ${fmtPrice(p.price)}${priceExtras(p) ? ` (${priceExtras(p)})` : ''}${p.deal ? ' (chollo)' : ''}`)
+                      .map((p) => `${provider(p.provider).label} ${fmtPrice(p.price)}${extrasOf(p) ? ` (${extrasOf(p)})` : ''}${p.deal ? ' (chollo)' : ''}`)
                       .join(', ')
                     return (
                       <td
@@ -84,8 +86,8 @@ export function PriceCalendar({ rows, selected, onSelectDay }: {
                                 // En móvil solo cabe el más barato de cada día (el resto, en el resumen del día).
                                 pi === 0 ? 'inline-flex font-semibold' : 'hidden font-normal sm:inline-flex',
                               )}
-                              aria-label={`${provider(p.provider).label}: ${fmtPrice(p.price)}${priceExtras(p) ? `, ${priceExtras(p)}` : ''} el ${fmtDay(c.date)}${p.route ? ` (${p.route})` : ''} (se abre en otra pestaña)`}
-                              title={priceExtras(p) || undefined}
+                              aria-label={`${provider(p.provider).label}: ${fmtPrice(p.price)}${extrasOf(p) ? `, ${extrasOf(p)}` : ''} el ${fmtDay(c.date)}${p.route ? ` (${p.route})` : ''} (se abre en otra pestaña)`}
+                              title={extrasOf(p) || undefined}
                             >
                               <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full" style={{ background: provider(p.provider).color }} />
                               {fmtPriceShort(p.price)}
