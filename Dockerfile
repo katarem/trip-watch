@@ -27,7 +27,9 @@ COPY requirements.txt .
 # patchright (Playwright parcheado) con Google Chrome, y Xvfb: una pantalla virtual para abrir Chrome «con ventana»
 # sin monitor (lo usan las medidas anti-bot de los proveedores; ver app/providers/browser.py). Las fuentes DejaVu son
 # las del calendario en PNG de los avisos (app/images.py).
-RUN pip install -r requirements.txt \
+# libatomic1: lo necesita el Node que trae patchright (desde finales de 2026) para poder instalar Chrome.
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
+    && pip install -r requirements.txt \
     && patchright install --with-deps chrome \
     && apt-get update && apt-get install -y --no-install-recommends xvfb fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
