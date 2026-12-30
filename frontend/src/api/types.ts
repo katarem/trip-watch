@@ -154,6 +154,7 @@ export interface StayOfferInfo {
   stars?: number
   board?: string
   free_cancel?: boolean
+  place?: string
   entire?: boolean
   url?: string
 }

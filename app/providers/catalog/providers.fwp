@@ -1,5 +1,5 @@
 #flight-watcher:proveedores v1 separador=%%fw%%
-# 7 proveedores exportados el 2026-12-23 desde Trip Watch 2.1.0.
+# 7 proveedores exportados el 2026-12-30 desde Trip Watch 2.1.0.
 # Cada bloque: una línea con el separador y los datos en JSON, y debajo el script de Python tal cual.
 %%fw%% {"key": "vueling", "kind": "flight", "label": "Vueling", "color": "#e8a800", "coverage": "probe", "max_routes": null, "health_origin": "SVQ", "health_destination": "TFN", "link_template": "https://tickets.vueling.com/booking?o={origin}&d={destination}&dd={date}&adt=1&chd=0&inf=0&c=es-ES&cur=EUR", "notes": "Calendario de ~1 año en una petición. Verificado contra la web real el 2026-09-30. Bloquea las IP de centros de datos: ejecutar desde una IP residencial. Residentes en islas/Ceuta: añade &dt=1 a la plantilla de enlace.", "min_interval": 1.5, "stealth": 0}
 """Vueling.
@@ -700,7 +700,7 @@ def _calendar_month(api, origin, destination, query_day, flag):
             currency = (d.get("currency") or {}).get("code") or "EUR"
             out.append((date.fromisoformat(d["date"][:10]), round(price, 2), currency))
     return out
-%%fw%% {"key": "airbnb", "kind": "hotel", "label": "Airbnb", "color": "#ff385c", "coverage": "universal", "max_routes": null, "health_origin": "Puerto de la Cruz", "health_destination": "", "link_template": "https://www.airbnb.es/s/{destination}/homes?checkin={date}&checkout={checkout}&adults={adults}&children={children}", "notes": "Búsqueda interna de su web (GraphQL StaysSearch, como pyairbnb): casas, pisos y habitaciones con el precio total de la estancia. Verificado contra la web real el 2026-12-23 (Puerto de la Cruz, 3 noches, 2 adultos) con «Huella de Chrome»; si Airbnb bloquea, prueba «Siempre Chrome».", "min_interval": 3.0, "stealth": 1}
+%%fw%% {"key": "airbnb", "kind": "hotel", "label": "Airbnb", "color": "#ff385c", "coverage": "universal", "max_routes": null, "health_origin": "Puerto de la Cruz", "health_destination": "", "link_template": "https://www.airbnb.es/s/{destination}/homes?checkin={date}&checkout={checkout}&adults={adults}&children={children}", "notes": "Búsqueda interna de su web (GraphQL StaysSearch, como pyairbnb): casas, pisos y habitaciones con el precio total de la estancia. Solo da las que están dentro del sitio pedido, según su límite en OpenStreetMap. Verificado contra la web real el 2026-12-30 con «Huella de Chrome»; si Airbnb bloquea, prueba «Siempre Chrome».", "min_interval": 3.0, "stealth": 1}
 """Airbnb: casas, pisos y habitaciones. No tiene API pública: se usa la búsqueda interna de su web (la consulta
 persistida de GraphQL `StaysSearch`), la misma que pide la página de resultados.
 
@@ -709,14 +709,20 @@ persistida de GraphQL `StaysSearch`), la misma que pide la página de resultados
 - El identificador de la consulta (`sha256Hash`) cambia cuando Airbnb despliega: se saca de su JavaScript (portada →
   `asyncRequire` → módulo de `StaysSearchRoute`), como hace pyairbnb, y se guarda unas horas. Si Airbnb lo rechaza,
   se vuelve a sacar una vez.
-- El destino va en texto (`query`), como si se escribiera en el buscador. Se pide en inglés y en euros, para leer bien
+- **Solo casas del sitio pedido.** Airbnb amplía la zona por su cuenta (Puerto de la Cruz → Icod de los Vinos) y con un
+  destino que no conoce enseña casas de todo el mundo. Por eso el sitio lo pone OpenStreetMap (Nominatim, una consulta
+  por destino que se guarda): se busca en el recuadro de su límite y se quita todo anuncio cuyas coordenadas caigan
+  fuera. Un sitio sin límite en el mapa (zonas como Costa Adeje) es un círculo de `RADIUS_KM`. No vale comparar
+  nombres: Airbnb pone el barrio («Triana») o el municipio («Arona» en Los Cristianos).
+- El destino va también en texto (`query`), como si se escribiera en el buscador. Se pide en inglés y en euros, para leer bien
   los tipos de alojamiento y los importes. En la UE Airbnb da el precio total (`displayPriceStyle` TOTAL_ONLY): en la
   línea principal («€276 for 3 nights», o el precio con descuento) o solo en el desglose (`explanationData`).
-- Verificado contra la web real el 2026-12-23 (Puerto de la Cruz, 3 noches, 2 adultos, desde un centro de datos).
+- Verificado contra la web real el 2026-12-23 (desde un centro de datos) y el 2026-12-30 (IP residencial).
 - Filtros que entiende la búsqueda: alojamiento entero, cancelación gratuita, servicios y dormitorios (las
   «habitaciones» del viaje). El tipo, la nota y el resto los filtra Trip Watch con lo que diga cada anuncio.
 """
 import base64
+import unicodedata
 
 SITE = "https://www.airbnb.es"
 LINKS = SITE
@@ -744,7 +750,92 @@ TYPES = [
     ("bungalow", "house"), ("townhouse", "house"), ("home", "house"), ("house", "house"),
 ]
 
+#: Buscador de lugares de OpenStreetMap: da el límite del municipio, la isla o el barrio.
+PLACES = "https://nominatim.openstreetmap.org/search"
+#: Radio de los sitios que en el mapa son solo un punto, sin límite.
+RADIUS_KM = 3.0
+#: Airbnb desplaza un poco las coordenadas: junto al límite (o en el mar) vale si el anuncio dice ser del sitio.
+BORDER_KM = 0.3
+KM_PER_DEGREE = 111.32
+
 _config = {}
+_areas = {}
+
+
+def _area(api, destination):
+    """El sitio pedido en el mapa: {"name", "box": (sur, norte, oeste, este), "polygons", "center"}."""
+    key = _plain(destination)
+    known = _areas.get(key)
+    if known is None or datetime.now() - known["at"] > timedelta(days=30 if known["name"] else 1):
+        found = api.get_json(PLACES, q=destination, format="jsonv2", polygon_geojson=1, polygon_threshold=0.0005,
+                             limit=10, headers={"User-Agent": "trip-watch", "Accept-Language": "es"})
+        # Solo poblaciones y límites administrativos: nada de picos, calles o negocios que se llamen igual.
+        place = next((p for p in found or [] if p.get("category") in ("boundary", "place")), None)
+        known = _areas[key] = {"at": datetime.now(), "name": "", **(_shape(place) if place else {})}
+        if place:
+            api.log("sitio en el mapa:", known["name"],
+                    "" if known["polygons"] else f"(sin límite: a menos de {RADIUS_KM:g} km de su centro)")
+    if not known["name"]:
+        raise ProviderError(f"No encuentro «{destination}» en el mapa: revisa cómo está escrito el destino "
+                            "(o añade la provincia o el país)")
+    return known
+
+
+def _shape(place):
+    lat, lon = float(place["lat"]), float(place["lon"])
+    geo = place.get("geojson") or {}
+    polygons = {"Polygon": lambda g: [g], "MultiPolygon": list}.get(geo.get("type"), lambda g: [])(
+        geo.get("coordinates"))
+    if polygons:
+        box = tuple(float(x) for x in place["boundingbox"])
+    else:
+        dlat = RADIUS_KM / KM_PER_DEGREE
+        dlon = dlat / math.cos(math.radians(lat))
+        box = (lat - dlat, lat + dlat, lon - dlon, lon + dlon)
+    return {"name": place.get("display_name") or place.get("name") or "?", "box": box, "polygons": polygons,
+            "center": (lat, lon)}
+
+
+def _plain(text):
+    """Un nombre sin mayúsculas, tildes ni espacios de más, para comparar."""
+    text = unicodedata.normalize("NFD", (text or "").lower())
+    return " ".join("".join(ch for ch in text if not unicodedata.combining(ch)).split())
+
+
+def _crosses(lat, lon, ring):
+    """¿Está el punto dentro del anillo? (paridad de cortes con sus lados)"""
+    inside = False
+    for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+        if (y1 > lat) != (y2 > lat) and lon < (x2 - x1) * (lat - y1) / (y2 - y1) + x1:
+            inside = not inside
+    return inside
+
+
+def _km_to_side(lat, lon, a, b):
+    """Kilómetros del punto a un lado del límite (en plano: son distancias cortas)."""
+    kx = KM_PER_DEGREE * math.cos(math.radians(lat))
+    ax, ay = (a[0] - lon) * kx, (a[1] - lat) * KM_PER_DEGREE
+    bx, by = (b[0] - lon) * kx, (b[1] - lat) * KM_PER_DEGREE
+    dx, dy = bx - ax, by - ay
+    size = dx * dx + dy * dy
+    t = max(0.0, min(1.0, -(ax * dx + ay * dy) / size)) if size else 0.0
+    return math.hypot(ax + t * dx, ay + t * dy)
+
+
+def _is_there(area, listing, label):
+    """¿Está el anuncio en el sitio pedido? Sin coordenadas no se puede saber: no vale."""
+    point = (listing.get("location") or {}).get("coordinate") or {}
+    lat, lon = point.get("latitude"), point.get("longitude")
+    if lat is None or lon is None:
+        return False
+    if not area["polygons"]:
+        center = (area["center"][1], area["center"][0])
+        return _km_to_side(lat, lon, center, center) <= RADIUS_KM
+    if any(_crosses(lat, lon, p[0]) and not any(_crosses(lat, lon, hole) for hole in p[1:])
+           for p in area["polygons"]):
+        return True
+    return _plain(label) == _plain(area["name"].split(",")[0]) and any(
+        _km_to_side(lat, lon, a, b) <= BORDER_KM for p in area["polygons"] for a, b in zip(p[0], p[0][1:]))
 
 
 def _fetch_config(api):
@@ -791,11 +882,13 @@ def _get_config(api, fresh=False):
     return cfg
 
 
-def _raw_params(destination, checkin, checkout, nights, guests, filters):
+def _raw_params(destination, box, checkin, checkout, nights, guests, filters):
+    south, north, west, east = box
     params = {
+        "neLat": [str(north)], "neLng": [str(east)], "swLat": [str(south)], "swLng": [str(west)],
         "query": [destination], "refinementPaths": ["/homes"], "tabId": ["home_tab"], "channel": ["EXPLORE"],
         "datePickerType": ["calendar"], "itemsPerGrid": ["50"], "priceFilterInputType": ["0"],
-        "screenSize": ["large"], "version": ["1.8.3"], "cdnCacheSafe": ["false"], "searchByMap": ["false"],
+        "screenSize": ["large"], "version": ["1.8.3"], "cdnCacheSafe": ["false"], "searchByMap": ["true"],
         "checkin": [checkin.isoformat()], "checkout": [checkout.isoformat()], "priceFilterNumNights": [str(nights)],
         "adults": [str(max(1, guests.adults))],
     }
@@ -911,14 +1004,15 @@ def _offer(result, checkin, checkout, nights, guests):
     if room:
         url = (f"{LINKS}/rooms/{room}?check_in={checkin.isoformat()}&check_out={checkout.isoformat()}"
                f"&adults={max(1, guests.adults)}&children={len(guests.children)}&infants={guests.infants}")
-    return StayOffer(price, name=(name or title)[:200], type=kind, entire=entire, url=url,
+    return StayOffer(price, name=(name or title)[:200], place=result.get("eyebrowLocation") or "", type=kind, entire=entire, url=url,
                      rating=round(float(rating.group(1).replace(",", ".")) * 2, 1) if rating else None)
 
 
 def fetch_stay(api, destination, checkin, nights, guests, filters):
-    """Anuncios de Airbnb en `destination` para esas fechas y viajeros, con el precio total de la estancia."""
+    """Anuncios de Airbnb que están de verdad en `destination` para esas fechas y viajeros, con el precio total de la estancia."""
     checkout = checkin + timedelta(days=nights)
-    raw = _raw_params(destination, checkin, checkout, nights, guests, filters)
+    area = _area(api, destination)
+    raw = _raw_params(destination, area["box"], checkin, checkout, nights, guests, filters)
     cfg = _get_config(api)
     offers, cursor = [], ""
     for page in range(PAGES):
@@ -932,9 +1026,11 @@ def fetch_stay(api, destination, checkin, nights, guests, filters):
         if data.get("errors") and not data.get("data"):
             raise ProviderError("Airbnb respondió con un error: " + json.dumps(data["errors"])[:300])
         results = (((data.get("data") or {}).get("presentation") or {}).get("staysSearch") or {}).get("results") or {}
-        found = [o for o in (_offer(r, checkin, checkout, nights, guests) for r in results.get("searchResults") or []
-                             if r.get("__typename") == "StaySearchResult") if o]
-        api.log(f"página {page + 1}: {len(found)} anuncios con precio")
+        listings = [r for r in results.get("searchResults") or [] if r.get("__typename") == "StaySearchResult"]
+        there = [r for r in listings if _is_there(area, r.get("demandStayListing") or {}, r.get("eyebrowLocation"))]
+        found = [o for o in (_offer(r, checkin, checkout, nights, guests) for r in there) if o]
+        api.log(f"página {page + 1}: {len(found)} anuncios con precio en el sitio pedido;",
+                f"{len(listings) - len(there)} descartados por estar fuera")
         offers += found
         pages = results.get("paginationInfo") or {}
         cursors = pages.get("pageCursors") or []

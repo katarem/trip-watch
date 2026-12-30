@@ -35,7 +35,7 @@ Un script de alojamiento (siempre «cualquier ruta») define en su lugar:
         # `filters` (`app/stays.py`: .rooms, .types, .entire, .min_rating, .min_stars, .boards, .free_cancel,
         # .amenities; aplica en la búsqueda los que la web permita).
         # Devuelve una lista de StayOffer(precio_total, name=…, type="hotel", rating=8.6, stars=4,
-        # board="breakfast", free_cancel=True, entire=True, url="https://…"); [] si no hay nada. El checker se queda
+        # board="breakfast", free_cancel=True, entire=True, url="https://…", place="Adeje"); [] si no hay nada. El checker se queda
         # con la más barata que cumple los filtros.
 
 `api` (`ScriptApi`) hace las peticiones en el turno del proveedor: una a la vez y con pausas, 403/429/página
@@ -392,6 +392,7 @@ def normalize_stays(result, label: str) -> list[StayOffer]:
             offer.currency = (offer.currency or "EUR").upper()
             offer.type, offer.board = (offer.type or "").strip().lower(), (offer.board or "").strip().lower()
             offer.name, offer.url = str(offer.name or "")[:200], str(offer.url or "")[:1000]
+            offer.place = str(offer.place or "").strip()[:120]
             if offer.rating is not None:
                 offer.rating = float(offer.rating)
                 if not 0 <= offer.rating <= 10:

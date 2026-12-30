@@ -68,6 +68,8 @@ class StayOffer:
     entire: bool | None = None
     amenities: list[str] | None = None
     url: str = ""
+    #: Localidad que da la web («Puerto de la Cruz»), para enseñarla.
+    place: str = ""
     # Lo rellena el checker:
     day: date | None = None
     nights: int = 0
@@ -76,7 +78,8 @@ class StayOffer:
     def details(self) -> dict:
         """Lo que se guarda de la oferta (`prices.offer`) para enseñarla en el panel y en los avisos."""
         out = {"name": self.name, "type": self.type, "rating": self.rating, "stars": self.stars, "board": self.board,
-               "free_cancel": self.free_cancel, "entire": self.entire, "url": self.url}
+               "free_cancel": self.free_cancel, "entire": self.entire, "url": self.url,
+               "place": self.place}
         return {k: v for k, v in out.items() if v not in (None, "")}
 
 
@@ -199,7 +202,7 @@ def options() -> dict:
 
 
 def offer_text(offer: dict) -> str:
-    """«Hotel Playa (hotel, 4★, 8,6) · desayuno · cancelación gratuita»: una oferta guardada, para los avisos."""
+    """«Hotel Playa (hotel, 4★, 8,6) · Costa Adeje · desayuno · cancelación gratuita»: una oferta guardada, para los avisos."""
     extra = [TYPES.get(offer.get("type", ""), offer.get("type", "")).lower()]
     if offer.get("stars"):
         extra.append(f"{offer['stars']}★")
@@ -208,6 +211,8 @@ def offer_text(offer: dict) -> str:
     name = offer.get("name") or "Alojamiento"
     inner = ", ".join(e for e in extra if e)
     text = f"{name} ({inner})" if inner else name
+    if offer.get("place"):
+        text += f" · {offer['place']}"
     if offer.get("board"):
         text += f" · {BOARDS.get(offer['board'], offer['board']).lower()}"
     if offer.get("free_cancel"):

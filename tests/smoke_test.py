@@ -1350,9 +1350,11 @@ def airbnb_flow():
     static = "https://a0.muscache.com/airbnb/static/packages/web/"
     module = "es/frontend/stays-search/routes/StaysSearchRoute/StaysSearchRoute.prepare.def456.js"
 
-    def listing(n, title, name, price, rating=None, typename="StaySearchResult"):
+    def listing(n, title, name, price, rating=None, typename="StaySearchResult", at=(28.41, -16.55)):
         return {"__typename": typename, "title": title, "avgRatingLocalized": rating,
-                "demandStayListing": {"id": b64.b64encode(f"DemandStayListing:{n}".encode()).decode(),
+                "eyebrowLocation": title.split(" in ")[-1],
+                "demandStayListing": {"location": {"coordinate": at and {"latitude": at[0], "longitude": at[1]}},
+                                      "id": b64.b64encode(f"DemandStayListing:{n}".encode()).decode(),
                                       "description": {"name": {"localizedStringWithTranslationPreference": name}}},
                 "structuredDisplayPrice": price}
 
@@ -1373,6 +1375,17 @@ def airbnb_flow():
         listing(333, "Room in villa in Puerto de la Cruz", "Habitación en villa",
                 {"primaryLine": {"price": "€50", "qualifier": "night"}}, "New"),
         listing(444, "Cabin in La Orotava", "Cabaña", {"primaryLine": {}}),  # sin precio: fuera
+        # Más baratos, pero en otro pueblo (aunque diga ser de este), en el hueco del límite o sin coordenadas: fuera.
+        listing(666, "Apartment in Icod de los Vinos", "Otro pueblo", {"primaryLine": {"price": "€10"}}, at=(28.37, -16.71)),
+        listing(667, "Apartment in Puerto de la Cruz", "Dice ser de aquí", {"primaryLine": {"price": "€11"}},
+                at=(28.37, -16.71)),
+        listing(668, "Apartment in Puerto de la Cruz", "En el hueco", {"primaryLine": {"price": "€12"}},
+                at=(28.425, -16.525)),
+        listing(669, "Apartment in Puerto de la Cruz", "Sin coordenadas", {"primaryLine": {"price": "€13"}}, at=None),
+        # A unos 100 m del límite: solo si el anuncio dice ser del sitio.
+        listing(777, "Apartment in Puerto de la Cruz", "Junto al límite", {"primaryLine": {"price": "€700"}},
+                at=(28.431, -16.55)),
+        listing(778, "Apartment in La Orotava", "Vecino", {"primaryLine": {"price": "€14"}}, at=(28.431, -16.55)),
         {"__typename": "ExploreSectionWrapper"},
     ], cursors=["c1", "c2"])
     second = page([listing(555, "Rental unit in Puerto de la Cruz", "Estudio Sol",
@@ -1380,7 +1393,15 @@ def airbnb_flow():
                                             "qualifier": "for 3 nights"}})], cursors=["c1", "c2"])
     home = ('<script>{"api_config":{"key":"clave-de-la-web"}}</script><script src="https://a0.muscache.com/airbnb/'
             'static/packages/web/es/frontend/airmetro/browser/asyncRequire.abc123.js"></script>')
+    osm = "https://nominatim.openstreetmap.org/search"
     HTTP.update({
+        osm: (200, [
+            {"category": "natural", "lat": "1", "lon": "1", "display_name": "Pico Puerto de la Cruz"},
+            {"category": "boundary", "lat": "28.41", "lon": "-16.55", "boundingbox": ["28.40", "28.43", "-16.57", "-16.52"],
+             "display_name": "Puerto de la Cruz, Santa Cruz de Tenerife, España", "geojson": {
+                 "type": "Polygon", "coordinates": [
+                     [[-16.57, 28.40], [-16.52, 28.40], [-16.52, 28.43], [-16.57, 28.43], [-16.57, 28.40]],
+                     [[-16.53, 28.42], [-16.521, 28.42], [-16.521, 28.429], [-16.53, 28.429], [-16.53, 28.42]]]}}]),
         "https://www.airbnb.es/": (200, home),
         static + "es/frontend/airmetro/browser/asyncRequire.abc123.js": (200, f'["common/x.js","{module}"]'),
         static + module: (200, f'{{name:"StaysSearch",type:"query",operationId:"{op}"}}'),
@@ -1394,10 +1415,13 @@ def airbnb_flow():
     offers = prov.fetch_stays("Puerto de la Cruz", checkin, 3, guests, filters)
     got = [(o.name, o.price, o.type, o.entire, o.rating) for o in offers]
     check(got == [("Piso con vistas", 420, "apartment", True, 9.7), ("Hotel Marino", 1234.5, "hotel", None, None),
-                  ("Habitación en villa", 150, "house", False, None), ("Estudio Sol", 600, "apartment", True, None)],
-          "Airbnb: precio total (de la línea principal, del desglose o por noche × noches), tipo, entero y nota sobre 10")
+                  ("Habitación en villa", 150, "house", False, None),
+                  ("Junto al límite", 700, "apartment", True, None), ("Estudio Sol", 600, "apartment", True, None)],
+          "Airbnb: solo lo que está en el pueblo; precio total (de la línea principal, del desglose o por noche × noches), tipo, entero y nota sobre 10")
     check(offers[0].url == f"https://www.airbnb.es/rooms/111?check_in={checkin}&check_out={checkin + timedelta(days=3)}"
           "&adults=2&children=1&infants=1", "Airbnb: enlace al anuncio con las fechas y los viajeros")
+    check(offers[0].details()["place"] == "Puerto de la Cruz"
+          and "· Puerto de la Cruz" in stays.offer_text(offers[0].details()), "Airbnb: la oferta dice su localidad")
     searches = [c for c in CALLS if "/api/v3/StaysSearch/" in c[1]]
     raw = {f["filterName"]: f["filterValues"] for f in searches[0][3]["variables"]["staysSearchRequest"]["rawParams"]
            if f["filterName"] != "selected_filter_order"}
@@ -1408,7 +1432,8 @@ def airbnb_flow():
           and raw["priceFilterNumNights"] == ["3"] and raw["adults"] == ["2"] and raw["children"] == ["1"]
           and raw["infants"] == ["1"] and raw["room_types"] == ["Entire home/apt"]
           and raw["flexible_cancellation"] == ["true"] and raw["amenities"] == ["7", "4"]
-          and raw["min_bedrooms"] == ["2"],
+          and raw["min_bedrooms"] == ["2"] and raw["searchByMap"] == ["true"]
+          and [raw[k] for k in ("swLat", "neLat", "swLng", "neLng")] == [["28.4"], ["28.43"], ["-16.57"], ["-16.52"]],
           "Airbnb: la búsqueda lleva la clave, el destino, las fechas, los viajeros y los filtros que entiende")
     check(searches[2][3]["variables"]["staysSearchRequest"]["cursor"] == "c2"
           and sum(c[1] == "https://www.airbnb.es/" for c in CALLS) == 2,
@@ -1422,6 +1447,25 @@ def airbnb_flow():
     check(prov.fetch_stays("Puerto de la Cruz", checkin, 2, guests, stays.DEFAULT) == []
           and CALLS[-1][1] == fallback and CALLS[-1][4]["X-Airbnb-Api-Key"] == prov.ns["FALLBACK_KEY"],
           "Airbnb: sin clave en la portada, la pública de siempre y el identificador conocido")
+    check(not any(c[1] == osm for c in CALLS), "Airbnb: el sitio se busca en el mapa una vez, no en cada consulta")
+    # Un sitio sin límite en el mapa: lo que esté a menos de RADIUS_KM.
+    HTTP[osm] = (200, [{"category": "place", "lat": "28.08", "lon": "-16.73", "display_name": "Costa Adeje, Adeje",
+                        "geojson": {"type": "Point", "coordinates": [-16.73, 28.08]}}])
+    HTTP[fallback] = page([
+        listing(1, "Apartment in Arona", "Cerca", {"primaryLine": {"price": "€90"}}, at=(28.09, -16.72)),
+        listing(2, "Apartment in Costa Adeje", "Lejos", {"primaryLine": {"price": "€80"}}, at=(28.13, -16.73))])
+    check([o.name for o in prov.fetch_stays("Costa Adeje", checkin, 2, guests, stays.DEFAULT)] == ["Cerca"],
+          "Airbnb: un sitio que es solo un punto en el mapa vale en su radio")
+    # Un destino que no existe: error claro, sin preguntar a Airbnb (que enseñaría casas de todo el mundo).
+    HTTP[osm] = (200, [])
+    CALLS.clear()
+    for _ in range(2):
+        try:
+            prov.fetch_stays("Puerto de la Kruz", checkin, 2, guests, stays.DEFAULT)
+            check(False, "Airbnb: un destino desconocido es un error")
+        except scripted.ProviderError as exc:
+            check("No encuentro «Puerto de la Kruz»" in str(exc), "Airbnb: un destino desconocido es un error")
+    check([c[1] for c in CALLS] == [osm], "Airbnb: con un destino desconocido no se consulta Airbnb ni se repite el mapa")
 
 
 def kinds_flow(admin: Api):

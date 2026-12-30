@@ -4,7 +4,7 @@ import type { Option, StayOfferInfo } from '@/api/types'
 
 const label = (list: Option[] | undefined, key: string | undefined) => list?.find((o) => o.key === key)?.label ?? key ?? ''
 
-/** «Hotel Playa · hotel, 4★, nota 8,6 · desayuno · cancelación gratuita»: una oferta en una línea. */
+/** «Hotel Playa · hotel, 4★, nota 8,6 · Costa Adeje · desayuno · cancelación gratuita»: una oferta en una línea. */
 export function offerText(offer: StayOfferInfo | null | undefined, types?: Option[], boards?: Option[]): string {
   if (!offer) return ''
   const facts = [
@@ -12,7 +12,7 @@ export function offerText(offer: StayOfferInfo | null | undefined, types?: Optio
     offer.stars && `${offer.stars}★`,
     offer.rating != null && `nota ${String(offer.rating).replace('.', ',')}`,
   ].filter(Boolean).join(', ')
-  return [offer.name || 'Alojamiento', facts, offer.board && label(boards, offer.board).toLowerCase(),
+  return [offer.name || 'Alojamiento', facts, offer.place, offer.board && label(boards, offer.board).toLowerCase(),
     offer.free_cancel && 'cancelación gratuita'].filter(Boolean).join(' · ')
 }
 
