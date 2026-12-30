@@ -88,12 +88,14 @@ def _cleanup_debug(days: int = 7):
 
 
 def _fetch_one(browser, settings, watch, prov, origin, destination, debug_dir,
-               group: party.Party = party.DEFAULT) -> list[DayPrice]:
+               group: party.Party = party.DEFAULT, window: tuple = (None, None)) -> list[DayPrice]:
     """Consulta una ruta concreta (hasta 2 intentos). Lanza la última excepción si fallan ambos."""
     months = int(settings["max_months"])
     kw = {"max_stops": watch.get("max_stops")} if prov.stops_filter else {}
     if prov.party_aware:
         kw["passengers"] = group
+    if prov.window_aware:
+        kw["window"] = window
     for attempt in (1, 2):
         if not prov.needs_browser:
             try:
@@ -132,19 +134,20 @@ def _for_group(p: DayPrice, prov, group: party.Party) -> DayPrice:
 
 
 def _fetch_all_routes(browser, settings, watch, prov, pairs, debug_dir,
-                      group: party.Party = party.DEFAULT) -> tuple[list[DayPrice], list[str]]:
-    """Precio mínimo (en euros) por día entre los pares de aeropuertos que el proveedor cubre (TCI = TFN + TFS)."""
+                      group: party.Party = party.DEFAULT,
+                      window: tuple = (None, None)) -> tuple[list[DayPrice], list[str]]:
+    """Precio mínimo (en euros) por día entre los pares de lugares que el proveedor cubre (TCI = TFN + TFS)."""
     best: dict = {}
     errors = []
     for origin, destination in pairs:
         try:
-            found = _fetch_one(browser, settings, watch, prov, origin, destination, debug_dir, group)
+            found = _fetch_one(browser, settings, watch, prov, origin, destination, debug_dir, group, window)
             found = [p for p in (_for_group(x, prov, group) for x in found) if _usable(watch, p)]
         except fx.FxError as exc:
-            errors.append(f"{origin}-{destination}: sin cambio de divisa ({exc})")
+            errors.append(f"{places.route_label(origin, destination, prov.kind, '-')}: sin cambio de divisa ({exc})")
             continue
         except Exception as exc:  # noqa: BLE001
-            errors.append(f"{origin}-{destination}: {type(exc).__name__}: {exc}".splitlines()[0][:300])
+            errors.append(f"{places.route_label(origin, destination, prov.kind, '-')}: {type(exc).__name__}: {exc}".splitlines()[0][:300])
             continue
         for p in found:
             if p.day not in best or p.price_eur < best[p.day].price_eur:
@@ -152,14 +155,15 @@ def _fetch_all_routes(browser, settings, watch, prov, pairs, debug_dir,
     return [best[d] for d in sorted(best)], errors
 
 
-def _check_one(browser, settings, tz, watch, prov, pairs, trigger, group: party.Party = party.DEFAULT) -> dict:
+def _check_one(browser, settings, tz, watch, prov, pairs, trigger, group: party.Party = party.DEFAULT,
+               window: tuple = (None, None)) -> dict:
     now = datetime.now(tz).replace(tzinfo=None)
     started = now.isoformat(timespec="seconds")
     with db.connect() as con:
         run_id = db.start_run(con, watch["id"], prov.key, trigger, started)
 
     debug_dir = DEBUG_DIR if settings["debug"] == "1" else None
-    prices, errors = _fetch_all_routes(browser, settings, watch, prov, pairs, debug_dir, group)
+    prices, errors = _fetch_all_routes(browser, settings, watch, prov, pairs, debug_dir, group, window)
     # Solo es un fallo si no se pudo consultar ninguna ruta (p. ej. TCI: Vueling no vuela a TFS).
     error = "; ".join(errors) if errors and not prices else None
     if errors and prices:
@@ -283,7 +287,7 @@ def run_checks(watch_id: int | None = None, trigger: str = "cron", user_id: int 
                     else:
                         pairs = cov["routes"] or places.routes(w["origin"], w["destination"], w["kind"])
                         res = _check_one(browser, settings, tz, w, prov, pairs, trigger,
-                                         party.load(owner_trip.get("party")))
+                                         party.load(owner_trip.get("party")), trips.leg_window(owner_trip, w["role"]))
                     if res["error"]:
                         mine.append(f"{w['name']} · {prov.label}: {res['error']}")
 

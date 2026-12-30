@@ -41,6 +41,9 @@ describe('format', () => {
     expect(stopsRule(0)).toBe('solo directos')
     expect(stopsRule(2)).toBe('hasta 2 escalas')
     expect(stopsRule(null)).toBe('con o sin escalas')
+    expect(stopsRule(1, 'transbordo')).toBe('hasta 1 transbordo')
+    expect(stopsRule(null, 'transbordo')).toBe('con o sin transbordos')
+    expect(priceExtras({ stops: 2 }, 'transbordo')).toBe('2 transbordos')
   })
 
   it('horas de salida y llegada como en los avisos', () => {

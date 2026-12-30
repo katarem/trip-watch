@@ -19,7 +19,7 @@ import logging
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from . import db, fmt, notify, party, stays
+from . import db, fmt, notify, party, places, stays
 from .providers import link_for, ordered, stay_link_for
 
 log = logging.getLogger("trips")
@@ -40,8 +40,18 @@ def local_now(settings: dict) -> datetime:
     return datetime.now(tz).replace(tzinfo=None)
 
 
+def leg_window(trip: dict, role: str) -> tuple[date | None, date | None]:
+    """Fechas que le interesan al viaje en un tramo: su ventana de ida y, en la vuelta, esa ventana más las noches."""
+    lo = date.fromisoformat(trip["date_from"]) if trip.get("date_from") else None
+    hi = date.fromisoformat(trip["date_to"]) if trip.get("date_to") else None
+    if role == "return":
+        lo = lo and lo + timedelta(days=trip["min_nights"])
+        hi = hi and hi + timedelta(days=trip["max_nights"])
+    return lo, hi
+
+
 def legs_by_day(con, settings: dict, watch: dict, now: datetime) -> dict[str, dict]:
-    """Vuelo más barato de cada día (fecha ISO → fila de `prices`) entre las webs activas de la vigilancia,
+    """Trayecto más barato de cada día (fecha ISO → fila de `prices`) entre las webs activas de la vigilancia,
     en su última comprobación si es reciente. Cada fila lleva `provider`, `link` y `route`."""
     since = (now - timedelta(days=STALE_DAYS)).isoformat(timespec="seconds")
     today = now.date().isoformat()
@@ -58,7 +68,7 @@ def legs_by_day(con, settings: dict, watch: dict, now: datetime) -> dict[str, di
     for day, r in best.items():
         o, d = r["origin"] or watch["origin"], r["destination"] or watch["destination"]
         r["link"] = link_for(r["provider"], o, d, fmt.to_date(day))
-        r["route"] = f"{o}→{d}" if (o, d) != (watch["origin"], watch["destination"]) else None
+        r["route"] = places.route_label(o, d, watch["kind"]) if (o, d) != (watch["origin"], watch["destination"]) else None
     return best
 
 

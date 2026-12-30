@@ -2,7 +2,7 @@
 
 *Antes Flight Watcher: cambió de nombre en la 1.9, cuando dejó de ser solo de vuelos (ver «Si vienes de Flight Watcher»).*
 
-Panel web + bot que vigila los precios de vuelos en **Vueling** y **Ryanair** (y en las aerolíneas que añadas), guarda todo el histórico en SQLite (o PostgreSQL / MySQL / MariaDB), dibuja gráficas de evolución por web y te avisa por **Discord** y/o **Telegram** con avisos enriquecidos (un **enlace o botón directo a cada fecha** y un calendario con los precios).
+Panel web + bot que vigila los precios de tus viajes en avión, barco, tren o bus, y del alojamiento, en **Vueling** y **Ryanair** (y en las webs que añadas: el catálogo trae Renfe, Ouigo, FlixBus, Fred. Olsen Express, Airbnb…), guarda todo el histórico en SQLite (o PostgreSQL / MySQL / MariaDB), dibuja gráficas de evolución por web y te avisa por **Discord** y/o **Telegram** con avisos enriquecidos (un **enlace o botón directo a cada fecha** y un calendario con los precios).
 
 Sustituye al script suelto anterior: ya no hay que editar archivos ni tocar el cron. Todo se configura desde el panel.
 
@@ -25,6 +25,7 @@ Abre `http://localhost:8000`. En el primer arranque se crea un viaje de ida y vu
 El formulario autocompleta el origen y el destino (escribe «sevilla», «malaga», «TCI», «canarias»…):
 
 - **Aeropuertos**: los de [OurAirports](https://ourairports.com/data/) (dominio público) con vuelos regulares y código IATA, en `app/data/airports.csv`. Se regeneran con `pip install pycountry && python scripts/build_places.py`.
+- **Puertos, estaciones y paradas** (desde la 3.0), según el transporte del viaje: `ports.csv` (a mano), `stations.csv` (estaciones de los horarios abiertos de [Renfe](https://data.renfe.com), CC BY 4.0) y `stops.csv` (ciudades de FlixBus). Las dos últimas se regeneran con `python scripts/build_nodes.py`.
 - **Ciudades** con varios aeropuertos (código IATA de ciudad: `TCI`, `LON`, `PAR`, `MIL`…), **países** (código ISO: `ES`, `PT`…) y **grupos** propios (`canarias`, `baleares`, `andalucia`…), definidos en `app/places.py`.
 
 Una ciudad, un país o un grupo se expanden a todos los pares de aeropuertos reales (como mucho 60 combinaciones por tramo).
@@ -107,7 +108,7 @@ Cada proveedor declara cómo se sabe qué rutas cubre:
 
 La cobertura se guarda (`provider_routes`) y cada tramo sabe qué pares opera cada proveedor. **Cada lunes** se revalida: si una ruta de temporada se abre o se cierra, se avisa a los canales del viaje, y mientras está cerrada ese proveedor no se consulta.
 
-Todos los proveedores son **scripts de Python** que se ven, se editan, se prueban, se exportan y se importan desde **Proveedores** (ver «Añadir otra aerolínea»). Todos los que tenemos están en un solo paquete, [`app/providers/catalog/providers.fwp`](https://raw.githubusercontent.com/katarem/trip-watch/main/app/providers/catalog/providers.fwp), que se importa desde **Proveedores → Importar** (sale como «Catálogo de Flight Watcher»; eliges cuáles) o pegando ese enlace en cualquier panel. Vueling y Ryanair se crean solos en el primer arranque y puedes cambiarlos o borrarlos como cualquier otro.
+Todos los proveedores son **scripts de Python** que se ven, se editan, se prueban, se exportan y se importan desde **Proveedores** (ver «Añadir otra aerolínea»). Todos los que tenemos están en un solo paquete, [`app/providers/catalog/providers.fwp`](https://raw.githubusercontent.com/katarem/trip-watch/main/app/providers/catalog/providers.fwp), que se importa desde **Proveedores → Importar** (sale como «Catálogo de Trip Watch»; eliges cuáles) o pegando ese enlace en cualquier panel. Vueling y Ryanair se crean solos en el primer arranque y puedes cambiarlos o borrarlos como cualquier otro.
 
 | Proveedor | Método | Estado |
 |---|---|---|
@@ -117,6 +118,10 @@ Todos los proveedores son **scripts de Python** que se ven, se editan, se prueba
 | Iberia Express | API del buscador de iberiaexpress.com (`/api/searchbar/calendarrealtime`, dos meses por petición, y su red de rutas) | ✅ verificado el 2026-10-12; necesita «Siempre Chrome». Trabaja por ciudades: en Tenerife (vuela a TFN y TFS) el precio se guarda como TCI |
 | Binter | GraphQL de su web (`services.bintercanarias.com/main/graphql`: horarios, días operativos y calendario mensual) | ✅ verificado el 2026-10-12 sin medidas anti-bot; lento (de 3 a 15 s por consulta). Directos y, si el tramo admite escalas, conexiones |
 | Air Europa | API de Amadeus de su motor de reservas (`api-des.aireuropa.com`, calendario de 31 días) | ⚠️ sin verificar desde el servidor; necesita «Siempre Chrome» y que pongas sus credenciales de cliente web (la cabecera del script explica de dónde salen) |
+| Fred. Olsen Express (barco) | API de su motor de reservas (`compra.fredolsen.es`), un día por petición (45 por ronda) | ✅ verificado el 2026-12-30. Con horas, residentes, familia numerosa, coche y moto |
+| Renfe (tren) | Calendario de precios de su buscador (`wsrestcorp.renfe.es`), un mes por petición | ✅ verificado el 2026-12-30. Solo las rutas de ese calendario; sin horas ni descuentos |
+| Ouigo (tren) | API de su web de venta (`api-es.ouigo.com`), casi un año en una petición | ✅ verificado el 2026-12-30. Sin horas |
+| FlixBus (bus) | API pública de su buscador (`global.api.flixbus.com`), un día por petición (60 por ronda) | ✅ verificado el 2026-12-30. Con horas y transbordos; los menores, a precio de adulto |
 
 Rutas Sevilla ↔ Tenerife:
 
@@ -199,7 +204,7 @@ Cada aviso es un mensaje **enriquecido**, no un texto suelto:
 
 ## Viajes
 
-Desde la 2.0 todo se organiza en **viajes**. Un viaje vigila el **transporte**, el **alojamiento** o los dos:
+Desde la 2.0 todo se organiza en **viajes**. Un viaje vigila el **transporte** (vuelo, barco, tren o bus, el mismo para la ida y la vuelta), el **alojamiento** o los dos:
 
 - **Transporte:** el **tramo de ida** y, si quieres, el de **vuelta** (sin vuelta es un viaje de *solo ida*). Cada tramo tiene su ruta, sus webs (con la comprobación de la ruta) y su máximo de escalas (**Al revés que la ida** rellena la vuelta).
 - **Alojamiento** (desde la 2.1): la **estancia**, con un destino en texto libre («Puerto de la Cruz», «Costa Adeje»: lo busca cada web), sus webs de alojamiento y sus filtros. Sin transporte es un viaje de *solo alojamiento*: una escapada cerca de casa.
@@ -234,7 +239,7 @@ Aplicación React (carpeta `frontend/`) que habla con la API JSON del servidor (
   - Gráficas de la **evolución del precio mínimo** por web, del **precio actual por fecha de vuelo** y del **historial de una fecha concreta**, y el historial de comprobaciones.
   - En el alojamiento, el calendario va por fecha de entrada (la estancia más barata de cada una) y una tabla con las **estancias más baratas** por entrada y noches, con su alojamiento.
 - **Ejecuciones** y **Diagnóstico** para ver qué pasó en cada comprobación.
-- **Proveedores** (administradores): la lista de proveedores, **agrupada y filtrable por tipo** (vuelos y alojamiento, y más adelante barcos, trenes…), con su prueba de acceso (ver «Prueba de acceso» arriba), su editor con consola, importar y exportar (ver «Añadir otra aerolínea»).
+- **Proveedores** (administradores): la lista de proveedores, **agrupada y filtrable por tipo** (vuelos, barcos, trenes, buses y alojamiento), con su prueba de acceso (ver «Prueba de acceso» arriba), su editor con consola, importar y exportar (ver «Añadir otra aerolínea»).
 
 ### Desarrollo del panel
 
@@ -275,7 +280,7 @@ def fetch_route(api, origin, destination, start, max_months):
     return out
 ```
 
-- Cada proveedor es de un **tipo** (*Vuelos* o *Alojamiento*, ver abajo): solo sale en los tramos de su tipo. Barcos, trenes y buses comparten este mismo contrato (con estaciones, puertos o paradas en vez de aeropuertos), así que ya se pueden escribir y probar aunque sus viajes lleguen en la 3.x. El tipo viaja en el `.fwp`; los paquetes antiguos se importan como vuelos.
+- Cada proveedor es de un **tipo** (*Vuelos*, *Barcos*, *Trenes*, *Buses* o *Alojamiento*, ver abajo): solo sale en los tramos de su tipo. Todos los transportes comparten este mismo contrato (con estaciones, puertos o paradas en vez de aeropuertos). Si `fetch_route` acepta `window=None`, recibe `(desde, hasta)`, las fechas que le interesan al viaje: útil si la web solo da un día por petición. En los barcos, `passengers.vehicle` dice si llevan coche o moto. El tipo viaja en el `.fwp`; los paquetes antiguos se importan como vuelos.
 - `DayPrice` admite la **hora de salida y de llegada** (`departure=`, `arrival=`: `"06:35"`, un `time` o un `datetime`; una llegada anterior a la salida es del día siguiente). Se guardan con el precio y salen en el panel y en los avisos. Ryanair las da siempre y Wizz Air la de salida cuando ese día hay un solo vuelo.
 - Opcional: `BROWSER_PAGE = "https://…"`, la página que abre Chrome cuando sus peticiones van por él (ver «Medidas anti-bot»).
 - `fetch_route` devuelve `{fecha: precio}`, `{fecha: DayPrice}` o una lista de `DayPrice` (`{}` si no opera la ruta), el precio de **un adulto**. Si además acepta `max_stops=None`, recibe el máximo de escalas del tramo y filtra él mismo (como Air Europa). Si acepta `passengers=None`, recibe los **viajeros** del viaje (`passengers.adults`, `.children` —edades—, `.infants`, `.seats`, `.residents` —p. ej. `{"canarias": 1}`—, `.large_family`) y devuelve el precio de todos con sus descuentos; si no, el del adulto se multiplica por las plazas y se marca como estimado. Con la cobertura «Pregunta por cada ruta» hay que definir `probe(api, origin, destination)` → `True`/`False`; con «Cualquier ruta», nada más.
@@ -339,7 +344,7 @@ app/
   scheduler.py    planificación (se cambia desde Ajustes)
   notify.py       avisos enriquecidos: el mensaje estructurado y cómo lo pinta cada tipo de canal (Discord / Telegram)
   images.py       calendario resumen en PNG para los avisos (Pillow)
-  kinds.py        tipos de transporte y de proveedor (vuelos y alojamiento; barcos, trenes y buses, más adelante)
+  kinds.py        tipos de transporte y de proveedor (vuelos, barcos, trenes, buses y alojamiento)
   party.py        viajeros de un viaje (edades, residente, familia numerosa)
   stays.py        estancias: filtros, ofertas de alojamiento y qué combinaciones consultar en cada ronda
   db.py           acceso a datos (SQLAlchemy Core: SQLite, PostgreSQL, MySQL, MariaDB)
@@ -347,7 +352,7 @@ app/
   providers/      base.py (abstracción), extract.py, scripted.py (contrato, carga y registro de los scripts),
                   bundle.py (formato .fwp para importar y exportar), stealth.py y browser.py (medidas anti-bot y
                   Chrome con patchright) y catalog/providers.fwp (todos los proveedores)
-scripts/          build_places.py (regenera el catálogo de aeropuertos desde OurAirports)
+scripts/          build_places.py (regenera los aeropuertos desde OurAirports) y build_nodes.py (estaciones y paradas)
 frontend/         panel React + Vite + TypeScript (src/pages, src/components, src/api) y pruebas e2e
 tests/
   smoke_test.py         extremo a extremo con datos simulados (sin red)

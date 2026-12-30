@@ -28,11 +28,11 @@ def _today(settings) -> str:
 
 
 def _route(w, row) -> str | None:
-    """Aeropuertos reales del precio si difieren de la vigilancia (p. ej. TCI → TFS)."""
+    """Lugares reales del precio si difieren de los del tramo (p. ej. TCI → TFS)."""
     if w.get("kind") == kinds.STAY:
         return None
     o, d = row["origin"] or w["origin"], row["destination"] or w["destination"]
-    return f"{o}→{d}" if (o, d) != (w["origin"], w["destination"]) else None
+    return places.route_label(o, d, w["kind"]) if (o, d) != (w["origin"], w["destination"]) else None
 
 
 def _link(pk, w, row, trip: dict | None = None) -> str:
@@ -150,16 +150,11 @@ class LegIn(BaseModel):
 
 
 def parse_kind(raw: str | None, errors: list[str]) -> str:
-    """Transporte de una vigilancia: uno de los disponibles (hoy, vuelos)."""
+    """Transporte de una vigilancia: uno de los disponibles (`app/kinds.py`)."""
     kind = (raw or kinds.DEFAULT).strip().lower()
     if kind in kinds.KINDS and kinds.KINDS[kind].available and kinds.KINDS[kind].transport:
         return kind
-    k = kinds.KINDS.get(kind)
-    if k and k.since:
-        errors.append(f"Los viajes en {k.noun} llegan en la {k.since}." if k.transport
-                      else f"El {k.label.lower()} llega en la {k.since}.")
-    else:
-        errors.append("Tipo de transporte desconocido.")
+    errors.append("Tipo de transporte desconocido.")
     return kinds.DEFAULT
 
 
@@ -173,11 +168,11 @@ def parse_route(origin_raw: str, destination_raw: str, errors: list[str],
         place = places.get(code)
         if not place:
             ok = False
-            errors.append(f"El {label} no es un {k.node_label}, ciudad, país o grupo conocido: elígelo de la lista"
+            errors.append(f"El {label} no es {k.a_node}, ciudad, país o grupo conocido: elígelo de la lista"
                           + (" (o escribe su código IATA, p. ej. SVQ)." if k.node == "airport" else "."))
         elif not place.nodes_for(kind):
             ok = False
-            errors.append(f"El {label} ({place.label}) no tiene ningún {k.node_label}: elige otro lugar.")
+            errors.append(f"El {label} ({place.label}) no tiene {k.no_node}: elige otro lugar.")
     if ok:
         n = len(places.routes(origin, destination, kind))
         what = f"{places.NODE_PLURALS.get(k.node, 'lugares')}"
@@ -239,9 +234,9 @@ def parse_leg(leg: LegIn, errors: list[str], enabled: bool) -> dict:
         if stops_text in ("0", "1", "2"):
             max_stops = int(stops_text)
         else:
-            errors.append("El máximo de escalas debe ser 0 (solo directos), 1, 2 o vacío (sin límite).")
+            errors.append(f"El máximo de {kinds.get(kind).stop}s debe ser 0 (solo directos), 1, 2 o vacío (sin límite).")
     return {
-        "name": leg.name.strip()[:200] or f"{origin} → {destination}", "kind": kind,
+        "name": leg.name.strip()[:200] or places.route_label(origin, destination, kind, " → ")[:200], "kind": kind,
         "origin": origin, "destination": destination, "providers": providers,
         "max_price": None, "discount_pct": 30.0, "date_from": None, "date_to": None,
         "max_stops": max_stops, "enabled": enabled,

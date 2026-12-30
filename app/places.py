@@ -4,13 +4,15 @@ Lugares de un transporte (donde empieza y acaba un trayecto):
 - **Aeropuertos** (código IATA de 3 letras): los de OurAirports (dominio público) con vuelos regulares,
   en `app/data/airports.csv` (se regenera con `scripts/build_places.py`).
 - **Estaciones**, **puertos** y **paradas de bus** (código de 4 a 10 letras o cifras): `app/data/stations.csv`,
-  `ports.csv` y `stops.csv` (`NODE_FILES`). Llegan con sus transportes (3.x): hoy solo traen la cabecera.
+  `ports.csv` y `stops.csv` (`NODE_FILES`): estaciones con el código de Renfe, puertos con uno propio (`ES` + el de la
+  naviera) y ciudades con parada de FlixBus (`B` + su número). `scripts/build_nodes.py` regenera estaciones y paradas.
 
 Lugares que agrupan otros:
 - **Ciudades** (código IATA de ciudad, 3 letras: TCI, LON…): las de `CITIES`, el nodo común de sus aeropuertos,
   estaciones, puertos y paradas (estos dicen su ciudad en la columna `city_code`).
 - **Países** (código ISO de 2 letras: ES, PT…): todos sus lugares de cada transporte.
-- **Grupos** (nombre corto en minúsculas: canarias, baleares…): conjuntos propios de `GROUPS`.
+- **Grupos** (nombre corto en minúsculas: canarias, baleares…): conjuntos propios de `GROUPS`, y ciudades o islas cuyo
+  código IATA ya es el de un aeropuerto (madrid, gran-canaria…): `LOCAL_CITIES`.
 
 Una vigilancia guarda el código del lugar y su transporte; `routes()` lo convierte en pares de lugares reales de
 ese transporte (una vigilancia de vuelos desde TCI consulta TFN y TFS, nunca el puerto de Santa Cruz).
@@ -56,13 +58,25 @@ CITIES: dict[str, tuple[str, str, tuple[str, ...], str]] = {
 
 # código: (nombre, aeropuertos, otros nombres para la búsqueda)
 GROUPS: dict[str, tuple[str, tuple[str, ...], str]] = {
-    "canarias": ("Islas Canarias", ("LPA", "TFN", "TFS", "ACE", "FUE", "SPC", "VDE", "GMZ"), "Canary Islands"),
-    "baleares": ("Islas Baleares", ("PMI", "IBZ", "MAH"), "Balearic Islands Mallorca Ibiza Menorca"),
+    "canarias": ("Islas Canarias", ("LPA", "TFN", "TFS", "ACE", "FUE", "SPC", "VDE", "GMZ", "ESLPA", "ESAGA", "ESTCI",
+                                    "ESCRT", "ESACE", "ESQLY", "ESPRO", "ESQFU", "ESMJB", "ESSPC", "ESVDE", "ESGMR",
+                                    "ESPSA", "ESVGR"), "Canary Islands"),
+    "baleares": ("Islas Baleares", ("PMI", "IBZ", "MAH", "ESPMI", "ESALC", "ESIBZ", "ESFOR", "ESMAH", "ESCIU"), "Balearic Islands Mallorca Ibiza Menorca"),
     "andalucia": ("Andalucía", ("SVQ", "AGP", "GRX", "XRY", "LEI"), ""),
     "bruselas": ("Bruselas y Charleroi", ("BRU", "CRL"), "Brussels"),
     "oslo": ("Oslo y Torp", ("OSL", "TRF"), ""),
     "venecia": ("Venecia y Treviso", ("VCE", "TSF"), "Venice Venezia"),
     "glasgow": ("Glasgow y Prestwick", ("GLA", "PIK"), ""),
+}
+
+#: Ciudades e islas con varios lugares cuyo código IATA ya es el de su aeropuerto (MAD, LPA…): van con su nombre en
+#: minúsculas. código: (nombre, país, lugares, otros nombres para la búsqueda)
+LOCAL_CITIES: dict[str, tuple[str, str, tuple[str, ...], str]] = {
+    "madrid": ("Madrid", "ES", ("MAD", "60000", "17000", "B13508"), ""),
+    "gran-canaria": ("Gran Canaria", "ES", ("LPA", "ESLPA", "ESAGA"), "Las Palmas"),
+    "lanzarote": ("Lanzarote", "ES", ("ACE", "ESACE", "ESQLY"), ""),
+    "fuerteventura": ("Fuerteventura", "ES", ("FUE", "ESPRO", "ESQFU", "ESMJB"), ""),
+    "la-gomera": ("La Gomera", "ES", ("GMZ", "ESGMR", "ESPSA", "ESVGR"), ""),
 }
 
 #: Nombre en castellano de la ciudad de algunos aeropuertos (OurAirports trae el municipio en inglés o local).
@@ -87,8 +101,8 @@ CITY_NAMES = {
 #: Tipo de lugar → transporte (`kinds.KINDS`) de los lugares donde empieza y acaba un trayecto.
 NODE_MODES = {"airport": "flight", "station": "train", "port": "ship", "stop": "bus"}
 #: Lugares que no son aeropuertos (estaciones, puertos, paradas): `code,name,city,city_code,country,keywords`, con
-#: `city_code` = código de la ciudad de `CITIES` que los agrupa (opcional). Llegan con sus transportes (3.x); si el
-#: archivo no existe o está vacío, no hay lugares de ese tipo.
+#: `city_code` = código de la ciudad de `CITIES` que los agrupa (opcional). Si el archivo no existe o está vacío, no hay
+#: lugares de ese tipo.
 NODE_FILES = {"station": "stations.csv", "port": "ports.csv", "stop": "stops.csv"}
 #: Código de un aeropuerto (IATA) y del resto de lugares de un transporte (UIC, UN/LOCODE, el de la web…: de 4 a 10
 #: letras o cifras, así nunca chocan con un aeropuerto, un país o un grupo).
@@ -119,6 +133,8 @@ class Place:
     nodes: tuple[tuple[str, tuple[str, ...]], ...]
     search: str = ""  # texto normalizado para buscar
     city: str = ""  # ciudad de `CITIES` que lo agrupa (solo lugares de un transporte)
+    name: str = ""  # nombre sin el código: «Madrid-Puerta de Atocha», «Tenerife»
+    town: str = ""  # población de un lugar de un transporte
 
     def nodes_for(self, mode: str) -> tuple[str, ...]:
         return dict(self.nodes).get(mode, ())
@@ -133,7 +149,7 @@ class Place:
 
     def view(self) -> dict:
         return {"code": self.code, "kind": self.kind, "kind_label": KIND_LABELS[self.kind], "label": self.label,
-                "detail": self.detail, "country": self.country, "modes": self.modes,
+                "name": self.name or self.label, "detail": self.detail, "country": self.country, "modes": self.modes,
                 "nodes": {m: list(c) for m, c in self.nodes if c}, "airports": list(self.airports)}
 
 
@@ -157,12 +173,14 @@ def _by_mode(codes, places: dict) -> tuple[tuple[str, tuple[str, ...]], ...]:
     return tuple((m, tuple(out[m])) for m in NODE_MODES.values() if m in out)
 
 
-def _contents(nodes, only_airports_text: str) -> str:
-    """«Todos sus aeropuertos: TFN, TFS» o, con varios transportes, «Aeropuertos: … · Puertos: …»."""
+def _contents(nodes, only_airports_text: str, places: dict) -> str:
+    """«Todos sus aeropuertos: TFN, TFS» o, con varios transportes, «Aeropuertos: TFN, TFS · Puertos: Los Cristianos…»
+    (los aeropuertos, por su código; los demás, por su nombre)."""
     node_of = {m: k for k, m in NODE_MODES.items()}
     if len(nodes) == 1 and nodes[0][0] == "flight":
         return f"{only_airports_text}: {_list(nodes[0][1])}"
-    return " · ".join(f"{NODE_PLURALS[node_of[m]].capitalize()}: {_list(c)}" for m, c in nodes)
+    return " · ".join(f"{NODE_PLURALS[node_of[m]].capitalize()}: "
+                      f"{_list(c if m == 'flight' else [places[x].name for x in c])}" for m, c in nodes)
 
 
 def _read(name: str) -> list[dict]:
@@ -187,6 +205,7 @@ def catalog() -> dict[str, Place]:
             r["iata"], "airport", f"{city} ({r['iata']})", f"{r['name']} · {country}", r["country"],
             (("flight", (r["iata"],)),),
             normalize(f"{r['iata']} {city} {r['city']} {r['name']} {r['keywords']} {country}"),
+            name=city, town=city,
         )
         by_country.setdefault(r["country"], []).append(r["iata"])
     for kind, name in NODE_FILES.items():
@@ -201,7 +220,7 @@ def catalog() -> dict[str, Place]:
                 f"{KIND_LABELS[kind]} · {city} · {country}" if city else f"{KIND_LABELS[kind]} · {country}",
                 r["country"], ((NODE_MODES[kind], (code,)),),
                 normalize(f"{code} {r['name']} {city} {r.get('keywords', '')} {country}"),
-                (r.get("city_code") or "").upper(),
+                (r.get("city_code") or "").upper(), r["name"], city,
             )
             by_country.setdefault(r["country"], []).append(code)
             if places[code].city:
@@ -211,21 +230,29 @@ def catalog() -> dict[str, Place]:
         nodes = _by_mode([*codes, *by_city.get(code, ())], places)
         if code in places or not nodes:  # nunca tapar un aeropuerto con el mismo código
             continue
-        places[code] = Place(code, "city", f"{name} ({code})", f"{_contents(nodes, 'Todos sus aeropuertos')} · "
-                             f"{countries.get(country, country)}", country, nodes, normalize(f"{code} {name} {aliases}"))
+        places[code] = Place(code, "city", f"{name} ({code})", f"{_contents(nodes, 'Todos sus aeropuertos', places)} · "
+                             f"{countries.get(country, country)}", country, nodes, normalize(f"{code} {name} {aliases}"),
+                             name=name)
+    for code, (name, country, codes, aliases) in LOCAL_CITIES.items():
+        nodes = _by_mode(codes, places)
+        if nodes:
+            places[code] = Place(code, "city", name, f"{_contents(nodes, 'Sus aeropuertos', places)} · "
+                                 f"{countries.get(country, country)}", country, nodes, normalize(f"{name} {aliases}"),
+                                 name=name)
     for code, (name, codes, aliases) in GROUPS.items():
         nodes = _by_mode(codes, places)
         countries_in = {places[c].country for m, cs in nodes for c in cs}
-        places[code] = Place(code, "group", name, _contents(nodes, "Aeropuertos"),
-                             countries_in.pop() if len(countries_in) == 1 else "", nodes, normalize(f"{name} {aliases}"))
+        places[code] = Place(code, "group", name, _contents(nodes, "Aeropuertos", places),
+                             countries_in.pop() if len(countries_in) == 1 else "", nodes, normalize(f"{name} {aliases}"),
+                             name=name)
     for code, name in countries.items():
         nodes = _by_mode(sorted(by_country.get(code, ())), places)
         if nodes:
             if len(nodes) == 1 and nodes[0][0] == "flight":
                 detail = f"{len(nodes[0][1])} aeropuertos: {_list(nodes[0][1])}"
             else:
-                detail = _contents(nodes, "")
-            places[code] = Place(code, "country", name, detail, code, nodes, normalize(f"{code} {name}"))
+                detail = _contents(nodes, "", places)
+            places[code] = Place(code, "country", name, detail, code, nodes, normalize(f"{code} {name}"), name=name)
     return places
 
 
@@ -235,7 +262,7 @@ _CODE = re.compile(r"^(?:[A-Za-z]{2,3}|[a-z][a-z0-9-]{1,38}|[A-Z0-9]{4,10})$")
 def clean_code(raw: str) -> str:
     """Código tal como se guarda: IATA/ISO y el resto de lugares en mayúsculas, grupos en minúsculas."""
     raw = (raw or "").strip()
-    if raw.lower() in GROUPS:
+    if raw.lower() in GROUPS or raw.lower() in LOCAL_CITIES:
         return raw.lower()
     if len(raw) <= 3 or raw.upper() in catalog():
         return raw.upper()
@@ -263,10 +290,21 @@ def routes(origin: str, destination: str, mode: str = "flight") -> list[tuple[st
     return [(o, d) for o, d in product(nodes(origin, mode), nodes(destination, mode)) if o != d]
 
 
+def route_name(code: str, mode: str = "flight") -> str:
+    """Cómo se escribe un lugar en una ruta: por su código en los vuelos (SVQ) y por su nombre en el resto, donde el
+    código no le dice nada a nadie (60000 = «Madrid-Puerta de Atocha»)."""
+    place = get(code) if mode != "flight" else None
+    return place.name if place and place.name else code
+
+
+def route_label(origin: str, destination: str, mode: str = "flight", arrow: str = "→") -> str:
+    return f"{route_name(origin, mode)}{arrow}{route_name(destination, mode)}"
+
+
 def view(code: str) -> dict:
     place = get(code)
     return place.view() if place else {"code": code, "kind": "airport", "kind_label": KIND_LABELS["airport"],
-                                       "label": code, "detail": "", "country": "", "modes": ["flight"],
+                                       "label": code, "name": code, "detail": "", "country": "", "modes": ["flight"],
                                        "nodes": {"flight": [code]}, "airports": [code]}
 
 

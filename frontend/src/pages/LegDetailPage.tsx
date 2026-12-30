@@ -135,8 +135,8 @@ export function LegDetailPage() {
             </span>
           ) : (
             <span className="flex flex-wrap items-center gap-2">
-              <RoutePill origin={w.origin} destination={w.destination} />
-              Tramo de {ROLES[role].toLowerCase()} del viaje «{trip.name}» ({stopsRule(w.max_stops)}). Se edita desde el viaje.
+              <RoutePill leg={w} />
+              Tramo de {ROLES[role].toLowerCase()} del viaje «{trip.name}» ({stopsRule(w.max_stops, kind.stop)}). Se edita desde el viaje.
             </span>
           )
         }

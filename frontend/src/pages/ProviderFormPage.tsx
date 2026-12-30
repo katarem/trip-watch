@@ -114,8 +114,10 @@ function Contract({ coverage, kind }: { coverage: Coverage; kind?: KindMeta }) {
           {' '}<code>datetime</code>; una llegada anterior a la salida es del día siguiente). Si además acepta
           {' '}<code>max_stops=None</code>, recibe el máximo de escalas del tramo y filtra él mismo. Si acepta
           {' '}<code>passengers=None</code>, recibe los viajeros del viaje (<code>passengers.adults</code>, <code>.children</code>,
-          {' '}<code>.infants</code>, <code>.seats</code>, <code>.residents</code>, <code>.large_family</code>) y devuelve el precio de
-          todos con sus descuentos; si no, el del adulto se multiplica por las plazas (como estimado).
+          {' '}<code>.infants</code>, <code>.seats</code>, <code>.residents</code>, <code>.large_family</code> y, en los barcos, <code>.vehicle</code>: «car», «motorbike» o vacío) y devuelve el precio de
+          todos con sus descuentos; si no, el del adulto se multiplica por las plazas (como estimado). Si acepta
+          {' '}<code>window=None</code>, recibe <code>(desde, hasta)</code>, las fechas que le interesan al viaje (cada una,
+          {' '}<code>date</code> o <code>None</code>): útil si la web solo da un día por petición.
         </p>
         {fn ? (
           <p>
@@ -192,7 +194,7 @@ function TestResult({ res, stay }: { res: ScriptTestResult; stay: boolean }) {
                 <th scope="col" className="px-3 py-2 font-medium">Día</th>
                 <th scope="col" className="px-3 py-2 font-medium">Precio</th>
                 <th scope="col" className="px-3 py-2 font-medium">Ruta</th>
-                <th scope="col" className="px-3 py-2 font-medium">Escalas</th>
+                <th scope="col" className="px-3 py-2 font-medium">Directo</th>
                 <th scope="col" className="px-3 py-2 font-medium">Horas</th>
               </tr>
             </thead>

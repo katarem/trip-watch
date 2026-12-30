@@ -35,6 +35,10 @@ export interface KindMeta {
   /** Versión prevista si aún no está disponible. */
   since: string
   transport: boolean
+  /** Cómo se llama cambiar de vehículo: «escala», «transbordo». */
+  stop: string
+  /** Se puede llevar coche o moto (barcos). */
+  vehicle: boolean
 }
 
 export interface ProviderMeta {
@@ -53,6 +57,8 @@ export interface Place {
   kind: 'airport' | 'station' | 'port' | 'stop' | 'city' | 'country' | 'group'
   kind_label: string
   label: string
+  /** Nombre sin el código («Madrid-Puerta de Atocha»). */
+  name: string
   detail: string
   country: string
   /** Transportes con algún lugar (flight, ship…). */
@@ -93,6 +99,8 @@ export interface StayOptions {
 export interface PartyOptions {
   regions: Option[]
   large_family: Option[]
+  /** Vehículo que se lleva en el barco. */
+  vehicles: Option[]
   max_travelers: number
   adult_age: number
 }
@@ -138,7 +146,7 @@ export interface Watch {
   filters: StayFilters | null
 }
 
-/** Pares de aeropuertos que cubre cada proveedor del tramo ("SVQ-TFN"). */
+/** Pares de lugares que cubre cada proveedor del tramo ("SVQ-TFN"). */
 export interface WatchCoverage {
   key: string
   routes: string[]
@@ -508,6 +516,8 @@ export interface Party {
   travelers: Traveler[]
   /** '' | 'general' | 'special'. */
   large_family: string
+  /** Vehículo en el barco: '' | 'car' | 'motorbike'. */
+  vehicle: string
   size: number
   adults: number
   seats: number

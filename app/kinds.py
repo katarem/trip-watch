@@ -8,8 +8,8 @@ transporte de un viaje es el de su tramo de ida.
 Los transportes comparten el contrato de los scripts (`fetch_route`, ver `providers/scripted.py`) y el modelo de
 precios; el alojamiento (`hotel`, desde la 2.1) tiene el suyo (`fetch_stay`, ver `app/stays.py`) y sus tramos son la
 estancia de un viaje (`role = "stay"`), con un destino en texto libre en lugar de lugares. Un tipo «disponible» se
-puede elegir en el panel; el resto está declarado para que el modelo de datos ya lo admita, pero llega en su versión
-(barcos 3.0, trenes 3.1, buses 3.2). Añadir un transporte = una entrada en `KINDS` y sus lugares (`places.NODE_FILES`).
+puede elegir en el panel (todos desde la 3.0). Añadir un transporte = una entrada en `KINDS` y sus lugares
+(`places.NODE_FILES`).
 """
 from __future__ import annotations
 
@@ -28,13 +28,26 @@ class Kind:
     available: bool   # se puede elegir ya (vigilancias y proveedores)
     since: str = ""   # versión prevista si aún no está disponible
     transport: bool = True
+    stop: str = "escala"     # cómo se llama cambiar de vehículo: «escala», «transbordo»
+    feminine: bool = False   # género de `node_label` («una estación», «un puerto»)
+    vehicle: bool = False    # se puede llevar un vehículo, y cambia el precio (barcos)
+
+    @property
+    def a_node(self) -> str:
+        return f"{'una' if self.feminine else 'un'} {self.node_label}"
+
+    @property
+    def no_node(self) -> str:
+        return f"{'ninguna' if self.feminine else 'ningún'} {self.node_label}"
 
 
 KINDS: dict[str, Kind] = {
     "flight": Kind("flight", "Vuelos", "vuelo", "vuelos", "airport", "aeropuerto", "fetch_route", True),
-    "ship": Kind("ship", "Barcos", "barco", "barcos", "port", "puerto", "fetch_route", False, "3.0"),
-    "train": Kind("train", "Trenes", "tren", "trenes", "station", "estación", "fetch_route", False, "3.1"),
-    "bus": Kind("bus", "Buses", "bus", "buses", "stop", "parada", "fetch_route", False, "3.2"),
+    "ship": Kind("ship", "Barcos", "barco", "barcos", "port", "puerto", "fetch_route", True, vehicle=True),
+    "train": Kind("train", "Trenes", "tren", "trenes", "station", "estación", "fetch_route", True,
+                  stop="transbordo", feminine=True),
+    "bus": Kind("bus", "Buses", "bus", "buses", "stop", "parada", "fetch_route", True, stop="transbordo",
+                feminine=True),
     "hotel": Kind("hotel", "Alojamiento", "estancia", "estancias", "", "", "fetch_stay", True, transport=False),
 }
 DEFAULT = "flight"
@@ -56,12 +69,12 @@ STAY = "hotel"
 
 
 def provider_kinds() -> list[str]:
-    """Tipos que puede tener un proveedor: los transportes (todos comparten contrato, así que se puede ir escribiendo
-    uno de trenes antes de que haya vigilancias de trenes) y el alojamiento (con el suyo, `fetch_stay`)."""
+    """Tipos que puede tener un proveedor: los transportes (todos comparten contrato) y el alojamiento (con el suyo,
+    `fetch_stay`)."""
     return [k.key for k in KINDS.values() if k.transport or k.available]
 
 
 def view(k: Kind) -> dict:
     return {"key": k.key, "label": k.label, "noun": k.noun, "plural": k.plural, "node": k.node,
             "node_label": k.node_label, "available": k.available, "since": k.since,
-            "transport": k.transport}
+            "transport": k.transport, "stop": k.stop, "vehicle": k.vehicle}

@@ -1,4 +1,4 @@
-"""Cobertura de rutas: qué pares de aeropuertos opera cada proveedor.
+"""Cobertura de rutas: qué pares de lugares opera cada proveedor.
 
 Tres formas, declaradas por cada proveedor (`Provider.coverage`):
 - «network»: publica su red de rutas; se descarga por aeropuerto de origen (en memoria 1 h).
@@ -60,9 +60,9 @@ def _now() -> str:
     return datetime.now().isoformat(timespec="seconds")
 
 
-def _routes_text(pairs) -> str:
+def _routes_text(pairs, mode: str) -> str:
     pairs = list(pairs)
-    shown = ", ".join(f"{o}→{d}" for o, d in pairs[:4])
+    shown = ", ".join(places.route_label(o, d, mode) for o, d in pairs[:4])
     return shown + (f" y {len(pairs) - 4} más" if len(pairs) > 4 else "")
 
 
@@ -104,7 +104,7 @@ def _check(prov, pairs, max_age_days) -> Result:
             return Result(prov.key, "too_many", reason=f"{prov.label} admite como mucho {limit} combinaciones de "
                           f"origen y destino por tramo y esta ruta tiene {len(pairs)}: acota el origen o el "
                           "destino.")
-        return Result(prov.key, "ok", list(pairs), f"Busca en cualquier ruta: {_routes_text(pairs)}.")
+        return Result(prov.key, "ok", list(pairs), f"Busca en cualquier ruta: {_routes_text(pairs, prov.kind)}.")
 
     known: dict[tuple[str, str], bool] = {}
     if max_age_days is not None:
@@ -132,7 +132,7 @@ def _check(prov, pairs, max_age_days) -> Result:
                         found[(o, d)] = bool(prov.probe(session, o, d))
                     except ProviderError as exc:
                         blocked |= isinstance(exc, ProviderBlocked)
-                        errors.append(f"{o}→{d}: {exc}")
+                        errors.append(f"{places.route_label(o, d, prov.kind)}: {exc}")
                         if blocked:  # si nos bloquea, no insistir con el resto de pares
                             break
         with db.connect() as con:
@@ -142,9 +142,9 @@ def _check(prov, pairs, max_age_days) -> Result:
     operated = [p for p in pairs if known.get(p)]
     unknown = [p for p in pairs if p not in known]
     if operated:
-        reason = f"Opera {_routes_text(operated)}."
+        reason = f"Opera {_routes_text(operated, prov.kind)}."
         if unknown:
-            reason += f" No se pudo comprobar {_routes_text(unknown)}."
+            reason += f" No se pudo comprobar {_routes_text(unknown, prov.kind)}."
         return Result(prov.key, "ok", operated, reason)
     if unknown:
         detail = errors[0] if errors else "sin respuesta"
@@ -243,8 +243,8 @@ def revalidate(trigger: str = "cron") -> dict:
                 if cov["checked_at"] is None:  # primera comprobación (vigilancias anteriores): sin avisos
                     continue
                 label = PROVIDERS[key].label
-                lines += [f"• {label}: se abre {o}→{d}" for o, d in sorted(new - old)]
-                lines += [f"• {label}: deja de operar {o}→{d}" for o, d in sorted(old - new)]
+                lines += [f"• {label}: se abre {places.route_label(o, d, w['kind'])}" for o, d in sorted(new - old)]
+                lines += [f"• {label}: deja de operar {places.route_label(o, d, w['kind'])}" for o, d in sorted(old - new)]
             if lines:
                 changes += 1
                 with db.connect() as con:  # los avisos son del viaje dueño del tramo

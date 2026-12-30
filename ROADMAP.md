@@ -2,7 +2,7 @@
 
 Hacia dónde va el proyecto: de vigilar vuelos a encontrar **la forma más barata de llegar a un destino**, con cualquier transporte y con alojamiento incluido.
 
-**Versión actual:** 2.1.0 · El detalle de lo publicado está en [CHANGELOG.md](CHANGELOG.md).
+**Versión actual:** 3.0.0 · El detalle de lo publicado está en [CHANGELOG.md](CHANGELOG.md).
 
 Marca cada punto con `[x]` cuando esté publicado en una versión.
 
@@ -113,26 +113,25 @@ Sobre el modelo de la 2.0 la estancia entra como un tramo más del viaje (`role`
 
 ---
 
-## 3.x — Más transportes
+## 3.0 — Barcos, trenes y buses (publicada en la 3.0.0)
 
-Si la 1.9 generaliza bien, cada tipo es sobre todo escribir sus proveedores y ajustar el formulario. Como no traen cambios incompatibles, van como versiones menores. El orden es por lo que más aporta.
+Los tres transportes salieron juntos: con lo que generalizaron la 1.9 y la 2.0 solo faltaban los lugares, el selector del formulario y los proveedores. No tienen apartado propio en el panel: todo cuelga de los viajes, como el alojamiento.
 
-### 3.0 — Barcos
-- [ ] Vigilancias de barco (puerto a puerto) con su apartado en el panel
-- [ ] Opción de pasajeros y vehículo (cambia el precio)
-- [ ] Viajes de ida y vuelta solo en barco
-- [ ] Proveedores `SHIP`: Naviera Armas (Armas Trasmediterránea), Fred. Olsen Express, Baleària
+- [x] Viajes en barco, tren o bus, de ida y vuelta o solo ida (y con alojamiento)
+- [x] Lugares: puertos, estaciones (horarios abiertos de Renfe, GTFS) y paradas (ciudades de FlixBus), agrupados por ciudad e isla
+- [x] Vehículo en el barco (coche o moto), que cambia el precio
+- [x] Webs que dan un día por petición: solo se consultan las fechas del viaje (`window`)
+- [x] Proveedor de barco: Fred. Olsen Express
+- [x] Proveedores de tren: Renfe (incluye Avlo) y Ouigo
+- [x] Proveedor de bus: FlixBus
 
-### 3.1 — Trenes
-- [ ] Vigilancias de tren (estación a estación) con su apartado en el panel
-- [ ] Viajes de ida y vuelta solo en tren
-- [ ] Cobertura de rutas con los horarios abiertos de Renfe (GTFS)
-- [ ] Proveedores `TRAIN`: Renfe (incluye Avlo), Iryo, Ouigo; Trainline como agregador
-
-### 3.2 — Buses
-- [ ] Vigilancias de bus (parada a parada) con su apartado en el panel
-- [ ] Viajes de ida y vuelta solo en bus
-- [ ] Proveedores `BUS`: ALSA, FlixBus, BlaBlaCar Bus; Omio o Checkmybus como agregadores
+### Webs pendientes (estudiadas el 2026-12-30)
+- [ ] Naviera Armas: su API de calendario y salidas (`/api/calendar`, `/api/departures`) respondía con errores; las rutas, bien
+- [ ] Baleària: tras Cloudflare; da fechas y horarios, pero no se ha encontrado un calendario de precios
+- [ ] Iryo: API tras Cloudflare y con inicio de sesión (403)
+- [ ] ALSA: reto de Imperva; solo con «Siempre Chrome»
+- [ ] BlaBlaCar Bus: tras DataDome
+- [ ] Enlace directo a cada fecha en las webs nuevas (hoy llevan a su portada: sus buscadores no admiten nuestros códigos en la dirección)
 
 ---
 

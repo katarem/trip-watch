@@ -133,6 +133,8 @@ class Provider(ABC):
     max_routes: int | None = None
     #: True si `fetch_prices` acepta `max_stops` y filtra él mismo por escalas.
     stops_filter: bool = False
+    #: True si `fetch_prices` acepta `window` (las fechas que le interesan al viaje) y solo consulta esos días.
+    window_aware: bool = False
     #: True si `fetch_prices` acepta `passengers` (los viajeros del viaje, `app/party.py`) y da el precio de todos;
     #: si no, el precio es el de un adulto y el checker lo multiplica por las plazas.
     party_aware: bool = False

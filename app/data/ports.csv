@@ -1,1 +1,36 @@
 code,name,city,city_code,country,keywords
+ESTCI,Santa Cruz de Tenerife,Tenerife,TCI,ES,
+ESCRT,Los Cristianos,Tenerife,TCI,ES,Arona
+ESLPA,Las Palmas de Gran Canaria,Gran Canaria,,ES,Puerto de la Luz
+ESAGA,Agaete,Gran Canaria,,ES,Puerto de las Nieves
+ESACE,Arrecife,Lanzarote,,ES,
+ESQLY,Playa Blanca,Lanzarote,,ES,
+ESPRO,Puerto del Rosario,Fuerteventura,,ES,
+ESQFU,Corralejo,Fuerteventura,,ES,
+ESMJB,Morro Jable,Fuerteventura,,ES,Morrojable
+ESSPC,Santa Cruz de La Palma,La Palma,,ES,
+ESVDE,Valverde (La Estaca),El Hierro,,ES,
+ESGMR,San Sebastián de La Gomera,La Gomera,,ES,
+ESPSA,Playa de Santiago,La Gomera,,ES,
+ESVGR,Valle Gran Rey,La Gomera,,ES,
+ESHUV,Huelva,Huelva,,ES,
+ESCAD,Cádiz,Cádiz,,ES,
+ESALG,Algeciras,Algeciras,,ES,
+ESTRF,Tarifa,Tarifa,,ES,
+ESCEU,Ceuta,Ceuta,,ES,
+ESMLN,Melilla,Melilla,,ES,
+ESAGP,Málaga,Málaga,,ES,
+ESMOT,Motril,Motril,,ES,Granada
+ESLEI,Almería,Almería,,ES,
+ESDNA,Dénia,Dénia,,ES,Denia
+ESVLC,Valencia,Valencia,,ES,
+ESBCN,Barcelona,Barcelona,,ES,
+ESPMI,Palma,Mallorca,,ES,Palma de Mallorca
+ESALC,Alcúdia,Mallorca,,ES,Alcudia
+ESIBZ,Ibiza,Ibiza,,ES,Eivissa
+ESFOR,Formentera (La Savina),Formentera,,ES,
+ESMAH,Maó,Menorca,,ES,Mahón Mahon
+ESCIU,Ciutadella,Menorca,,ES,Ciudadela
+MAPTM,Tánger Med,Tánger,,MA,Tanger
+MATNG,Tánger Ciudad,Tánger,,MA,Tanger Ville
+MANDR,Nador,Nador,,MA,

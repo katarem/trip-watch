@@ -154,7 +154,7 @@ def _prices_step(prov, origin, destination, browser_factory=None, sink: list | N
         if sink is not None:
             sink.extend(found)
         if not found:
-            return "empty", f"Sin precios para {origin}→{destination} en el próximo mes (¿ruta sin vuelos ahora?)."
+            return "empty", f"Sin precios para {origin}→{destination} en el próximo mes (¿ruta sin {kinds.get(prov.kind).plural} ahora?)."
         cheapest = min(found, key=lambda p: p.price)
         cur = {p.currency for p in found}
         return "ok", (f"{len(found)} días con precio para {origin}→{destination}; el más barato, "
@@ -276,7 +276,8 @@ def check_draft(build, origin: str, destination: str, say=None, idle_timeout: fl
             if prov.kind == kinds.STAY:
                 return "ok", "Define fetch_stay."
             extra = {"network": "network", "probe": "probe"}.get(prov.coverage)
-            accepts = [a for a, on in (("max_stops", prov.stops_filter), ("passengers", prov.party_aware)) if on]
+            accepts = [a for a, on in (("max_stops", prov.stops_filter), ("passengers", prov.party_aware),
+                                           ("window", prov.window_aware)) if on]
             fns = ["fetch_route" + (f" (con {' y '.join(accepts)})" if accepts else "")] + ([extra] if extra else [])
             return "ok", f"Define {' y '.join(fns)}."
         out = [_step("Carga del script", load, say, progress)]

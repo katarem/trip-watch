@@ -39,7 +39,6 @@ test.describe('panel', () => {
       .getByRole('link', { name: 'Sevilla ⇄ Tenerife' })).toHaveAttribute('href', '/trips/1')
     await expect(page.getByRole('region', { name: 'Últimas ejecuciones' }).getByRole('link', { name: 'Sevilla → Tenerife' }).first())
       .toHaveAttribute('href', '/trips/1/legs/1')
-    await expect(page.getByText('Próximamente:')).toBeVisible()
     // Ya no hay apartado de vuelos: todo cuelga de los viajes.
     const nav = page.getByRole('navigation', { name: 'Principal' })
     await expect(nav.getByRole('link', { name: 'Vuelos' })).toHaveCount(0)
@@ -194,6 +193,44 @@ test.describe('viajes', () => {
     await page.getByRole('alertdialog').getByRole('button', { name: 'Eliminar' }).click()
     await expect(page.getByRole('heading', { level: 1, name: 'Viajes' })).toBeVisible()
     await expect(page.getByRole('link', { name })).toHaveCount(0)
+  })
+
+  test('un viaje en barco con coche, y el cambio a tren', async ({ page }) => {
+    await page.goto('/trips/new')
+    const name = `Barco ${Date.now() % 100000}`
+    await page.getByLabel('Nombre (opcional)').fill(name)
+    await expect(page.getByLabel('Vehículo en el barco')).toHaveCount(0)
+
+    // El tren no tiene vehículo y sus cambios son transbordos; el barco, sí y escalas.
+    const transport = page.getByRole('group', { name: 'Medio de transporte' })
+    await transport.getByText('Tren').click()
+    await expect(page.getByLabel('Transbordos de la ida')).toBeVisible()
+    await expect(page.getByRole('group', { name: 'Webs de la ida' }).getByRole('checkbox', { name: 'Trenes de prueba' })).toBeVisible()
+    await transport.getByText('Barco').click()
+    await page.getByLabel('Vehículo en el barco').selectOption({ label: 'Coche' })
+
+    await page.getByRole('combobox', { name: 'Origen de la ida' }).fill('santa cruz de tenerife')
+    await page.getByRole('option', { name: /Santa Cruz de Tenerife/ }).first().click()
+    await page.getByRole('combobox', { name: 'Destino de la ida' }).fill('agaete')
+    await page.getByRole('option', { name: /Agaete/ }).first().click()
+    await expect(page.getByRole('group', { name: 'Webs de la ida' }).getByRole('checkbox', { name: 'Ferry de prueba' })).toBeChecked()
+    await page.getByRole('button', { name: 'Al revés que la ida' }).click()
+    await expect(page.getByRole('group', { name: 'Webs de la vuelta' }).getByRole('checkbox', { name: 'Ferry de prueba' })).toBeChecked()
+    await expectAccessible(page)
+    await page.getByRole('button', { name: 'Crear viaje' }).click()
+
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(name)
+    await expect(page.getByText('con coche').first()).toBeVisible()
+    await page.getByRole('button', { name: /Comprobar/ }).first().click()
+    await expect(page.getByText('Ferry de prueba 50 €').first()).toBeVisible({ timeout: 15_000 })
+    await expectAccessible(page)
+
+    await page.getByRole('link', { name: 'Editar' }).first().click()
+    await expect(page.getByRole('radio', { name: 'Barco' })).toBeChecked()
+    await expect(page.getByLabel('Vehículo en el barco')).toHaveValue('car')
+    await page.getByRole('button', { name: 'Eliminar' }).click()
+    await page.getByRole('alertdialog').or(page.getByRole('dialog')).getByRole('button', { name: /Eliminar/ }).click()
+    await expect(page).toHaveURL(/\/trips$/)
   })
 
   test('un viaje de solo alojamiento con viajeros y filtros', async ({ page }) => {
@@ -419,9 +456,9 @@ test.describe('proveedores', () => {
     await page.getByRole('button', { name: 'Catálogo de Trip Watch' }).click()
     const found = page.getByRole('region', { name: /Qué trae/ })
     await expect(found.getByRole('checkbox', { name: /Wizz Air/ })).toBeVisible()
-    // Del catálogo son nuevos Air Europa, Iberia Express, Binter y Airbnb (los demás ya están): vienen marcados y aquí no
+    // Del catálogo son nuevos Air Europa, Iberia Express, Binter, Airbnb y los de barco, tren y bus (los demás ya están): vienen marcados y aquí no
     // se quieren.
-    for (const name of [/Air Europa/, /Iberia Express/, /Binter/, /Airbnb/]) {
+    for (const name of [/Air Europa/, /Iberia Express/, /Binter/, /Airbnb/, /Fred\. Olsen/, /Renfe/, /Ouigo/, /FlixBus/]) {
       await expect(found.getByRole('checkbox', { name })).toBeChecked()
       await found.getByRole('checkbox', { name }).click()
     }
