@@ -1,7 +1,7 @@
 name: CI/CD
 
 # - Pull request: pasa los tests (API y panel) y construye la imagen sin publicarla (lee la caché de main, no la escribe).
-# - Push a main (también al fusionar una PR): lo mismo y publica la imagen como `latest` y con su sha. Si la versión de
+# - Push a main (también al fusionar una PR): sin tests (ya pasaron en la PR); construye y publica la imagen como `latest` y con su sha. Si la versión de
 #   app/__init__.py aún no tiene etiqueta, la publica también como X.Y.Z y X.Y, y crea la etiqueta vX.Y.Z y su versión
 #   en GitHub (notas del CHANGELOG). Va todo en esta misma ejecución: una etiqueta creada con el GITHUB_TOKEN no lanza
 #   otro workflow.
@@ -25,6 +25,7 @@ env:
 
 jobs:
   test:
+    if: github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -51,6 +52,7 @@ jobs:
 
   panel:
     # Panel React: lint, tipos, tests unitarios, build y pruebas en navegador (con axe) contra la app real.
+    if: github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -94,6 +96,8 @@ jobs:
 
   docker:
     needs: [test, panel]
+    # En main los tests se saltan; sin esta condición, GitHub saltaría también este trabajo.
+    if: ${{ !failure() && !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       contents: write  # crear la etiqueta y la versión en GitHub
