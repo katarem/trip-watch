@@ -29,11 +29,11 @@ WEB = Path(tempfile.mkdtemp(prefix="fw-web-"))
 os.environ["WEB_DIR"] = str(WEB)
 
 from fastapi.testclient import TestClient  # noqa: E402
-from sqlalchemy import text  # noqa: E402
+from sqlalchemy import func, select, text  # noqa: E402
 
-from app import checker, config, coverage, db, fx, health, images, notify, party, places, stays, trips  # noqa: E402
+from app import checker, config, coverage, db, finder, fx, geo, health, images, notify, party, places, stays, trips  # noqa: E402
 from app.main import app  # noqa: E402
-from app.providers import PROVIDERS, DayPrice, link_for  # noqa: E402
+from app.providers import BUDGET, PROVIDERS, Budget, BudgetExhausted, DayPrice, link_for  # noqa: E402
 from app.providers.base import Provider  # noqa: E402
 from app.providers.extract import parse_day, parse_price, walk_json  # noqa: E402
 from app.providers import browser, bundle, scripted, stealth  # noqa: E402
@@ -1533,6 +1533,288 @@ def transports_flow(admin: Api, admin_chan: int):
         check(admin.delete(f"/providers/{key}").status_code == 204, f"borrar el proveedor de pruebas {key}")
 
 
+def geo_flow():
+    """Distancias, accesos, islas, horas locales, enlace de billetes y elección de la mejor ruta (todo sin red)."""
+    P = geo.Point
+    agaete, santa_cruz = P("Agaete", 28.0997, -15.7106), P("Santa Cruz", 28.4682, -16.2546)
+    check(geo.ground(santa_cruz, agaete) is None and geo.km(santa_cruz, agaete) < 100, "entre islas no se va por tierra")
+    lands = {c: {geo.landmass(places.get(n).lat, places.get(n).lon) for _m, ns in places.get(c).nodes for n in ns}
+             for c in ("gran-canaria", "lanzarote", "fuerteventura", "la-gomera", "TCI")}
+    check(all(len(v) == 1 and "" not in v for v in lands.values()) and len(set.union(*lands.values())) == 5,
+          "los lugares de cada isla comparten tierra, y no con otra isla")
+    walk, local = geo.ground(P("", 40.0, -3.0), P("", 40.005, -3.0), 2), geo.ground(P("", 40.0, -3.0), P("", 40.2, -3.0), 2)
+    check(walk.mode == "walk" and walk.cost == 0 and local.mode == "local" and local.cost == round((1.5 + 0.1 * geo.km(
+          P("", 40.0, -3.0), P("", 40.2, -3.0)) * 1.3) * 2, 2), "acceso a pie gratis; en transporte local, por plaza")
+    check(geo.clock_minutes("SVQ", "TFN", "2027-02-01T06:35", "2027-02-01T08:10") == 155
+          and geo.clock_minutes("SVQ", "TFN", "2027-02-01T06:35", None) is None, "duración con la hora de Canarias")
+    check(geo.travel_minutes("train", "51003", "60000") == geo.train_times()[("51003", "60000")]
+          and 140 <= geo.travel_minutes("flight", "SVQ", "TFN") <= 165, "duración de un tren por horario y de un vuelo por distancia")
+    check(all(geo.node_point(c) and geo.ground(geo.node_point(codes[0]), geo.node_point(c)) for codes in finder.HUBS.values()
+              for c in codes), "los lugares de cada ciudad de transbordo existen y se llega de uno a otro por tierra")
+
+    def row(price, day="2027-02-01", out=None, back=None, **kw):
+        return {"price": price, "flight_date": day, "departs_at": out and f"{day}T{out}", "arrives_at": back and f"{day}T{back}",
+                "provider": "x", **kw}
+
+    a = {"2027-02-01": [row(10, out="08:00", back="10:00")]}
+    b = {"2027-02-01": [row(5, out="10:30", back="12:00"), row(20, out="13:00", back="14:00")]}
+    got = trips.chain(a, b, 120, 400)["2027-02-01"]
+    check([(p["price"], p["connection"]) for p in got] == [(30, {"confirmed": True, "wait": 180})],
+          "enlace con horas: fuera el billete barato que no llega al margen")
+    late = trips.chain({"2027-02-01": [row(10, out="22:00", back="23:30")]},
+                       {"2027-02-02": [row(7, "2027-02-02", "09:00", "10:00")]}, 120, 400)
+    check(late["2027-02-01"][0]["connection"]["wait"] == 570, "enlace al día siguiente si la espera cabe")
+    blind = trips.chain(a, {"2027-02-01": [row(5)], "2027-02-02": [row(1, "2027-02-02")]}, 120, 400)
+    check([(p["price"], p["connection"]["confirmed"]) for p in blind["2027-02-01"]] == [(15, False)]
+          and trips.chain(a, {"2027-02-01": [row(5)]}, 120, trips.MAX_LINKED + 1) == {},
+          "sin horas: solo el mismo día, sin confirmar y si cabe")
+
+    def opts(*pairs):
+        return [{"total": p, "minutes": t, "key": (i,)} for i, (p, t) in enumerate(pairs)]
+
+    def labels(found):
+        return {label: (o["total"], o["minutes"]) for o in found for label in o["labels"]}
+
+    trio = opts((100, 600), (300, 120), (150, 200), (400, 700))
+    want = {"cheapest": (100, 600), "fastest": (300, 120), "balanced": (150, 200)}
+    check(labels(finder.pick(trio)) == want == labels(finder.pick(trio[::-1])), "barata, rápida y equilibrada, sin importar el orden")
+    pair = labels(finder.pick(opts((100, 600), (300, 120))))
+    single = finder.pick(opts((100, 100), (200, 200)))
+    check(pair["balanced"] == (100, 600) and len(single) == 1 and len(single[0]["labels"]) == 3 and finder.pick([]) == [],
+          "con dos empata la barata; una que gana en todo sale una vez con las tres etiquetas")
+
+    # --- tope de peticiones de una búsqueda
+    prov = PROVIDERS["ryanair"]
+    token = BUDGET.set(Budget(3))
+    try:
+        for _ in range(3):
+            with prov.slot():
+                pass
+        try:
+            with prov.slot():
+                check(False, "una petición de más")
+        except BudgetExhausted:
+            pass
+        check(BUDGET.get().spent == 3, "el cuarto turno de una búsqueda con tope 3 no llega a la web")
+    finally:
+        BUDGET.reset(token)
+    with prov.slot():
+        check(BUDGET.get() is None, "las rondas no tienen tope")
+
+
+#: Tren de pruebas que pide sin parar (para el tope) y que se puede dejar esperando.
+GREEDY = bundle.dumps([{
+    "key": "tragon", "kind": "train", "label": "Tren tragón", "color": "#7c3aed", "coverage": "universal",
+    "health_origin": "51003", "health_destination": "60000", "link_template": "", "notes": "", "min_interval": 0, "stealth": 0,
+    "code": """import threading
+GATE = threading.Event()
+ASKED = []
+
+
+def fetch_route(api, origin, destination, start, max_months):
+    GATE.wait(20)
+    while True:
+        ASKED.append(origin)
+        api.get_json("https://tragon.test/")
+""",
+}])
+
+
+def finder_flow(admin: Api, admin_chan: int):
+    """El buscador del mapa: direcciones, búsqueda, resultados, «Vigilar», ronda, aviso y edición del viaje."""
+    fakes.import_transports()
+    day = lambda n: (fakes.TODAY + timedelta(days=n)).isoformat()  # noqa: E731
+    sevilla = {"label": "Sevilla", "lat": 37.3886, "lon": -5.9953}
+    agaete = {"label": "Agaete", "lat": 28.1000, "lon": -15.7000}
+
+    # --- direcciones: escribir solo mira el catálogo; Nominatim, al enviar y una vez por texto
+    fakes.GEOCODED.clear()
+    for text in ("s", "se", "sev", "sevi", "sevil"):
+        found = admin.get(f"/places?q={text}&located=1").json()["places"]
+        check(all(p["lat"] is not None for p in found), f"sugerencias con coordenadas: «{text}»")
+    check(fakes.GEOCODED == [], "escribir no llama al buscador de direcciones")
+    one, two = (admin.get("/geocode?q=plaza de españa").json()["places"] for _ in range(2))
+    check(one == two and one[0]["label"] == "Plaza de España" and one[0]["detail"].startswith("El Prado") and len(fakes.GEOCODED) == 1,
+          "buscar un sitio dos veces lo pregunta una")
+    place = admin.get("/geocode/reverse?lat=37.38&lon=-5.98").json()["place"]
+    sea = admin.get("/geocode/reverse?lat=30&lon=-20").json()["place"]
+    check((place["label"], place["lat"], place["lon"]) == ("Plaza de España", 37.38, -5.98) and sea["label"] == "30.0000, -20.0000"
+          and admin.get("/geocode/reverse?lat=99&lon=0").status_code == 422, "un punto tocado conserva sus coordenadas")
+
+    def search(api=admin, wait=True, **kw):
+        body = {"from": sevilla, "to": agaete, "date_from": day(10), "date_to": day(12), "min_nights": 1, "max_nights": 1, **kw}
+        r = api.post("/route-search", body)
+        if r.status_code != 202:
+            return r
+        s = r.json()["search"]
+        limit = time.monotonic() + 30
+        while wait and s["status"] == "running" and time.monotonic() < limit:
+            time.sleep(0.05)
+            s = api.get(f"/route-search/{s['id']}").json()["search"]
+        return s
+
+    bad = search(to=None, kinds=["globo"], date_from=day(1), date_to=day(90), min_nights=5, max_nights=2,
+                 party={"travelers": [{"age": None}], "vehicle": "car"})
+    check(bad.status_code == 422 and all(t in errors(bad) for t in ("a dónde vas", "transporte desconocido", "62 días",
+          "noches mínimas", "coche o moto")), "validación de la búsqueda")
+
+    # --- sin preferencia: todo tipo de rutas, con el total de puerta a puerta
+    s = search(max_nights=2)  # el Buscador no tiene directos el segundo día
+    check(s["status"] == "done" and s["reason"] is None and s["results"], "Sevilla → Agaete sin decir ningún aeropuerto")
+    kinds_of = {st["kind"] for r in s["results"] for w in (r["out"], r["ret"]) for st in w["steps"] if st["type"] == "segment"}
+    for r in s["results"]:
+        ways = [r["out"], r["ret"]]
+        check(abs(r["total"] - r["tickets"] - r["access"]) < 0.02
+              and abs(r["tickets"] - sum(st["price"] for w in ways for st in w["steps"] if st["type"] == "segment")) < 0.02
+              and abs(r["access"] - sum(st["price"] for w in ways for st in w["steps"] if st["type"] != "segment")) < 0.05
+              and all(st["estimated"] for w in ways for st in w["steps"] if st["type"] != "segment")
+              and all(sum(st["minutes"] for st in w["steps"]) + w["buffer"] == w["minutes"] for w in ways)
+              and r["minutes"] == sum(w["minutes"] for w in ways), f"las cuentas de un resultado cuadran {r['labels']}")
+    got = {label for r in s["results"] for label in r["labels"]}
+    check(got == {"cheapest", "fastest", "balanced"} and "flight" in kinds_of, "las tres etiquetas")
+    everything = finder.get(db_admin(), s["id"]).options()
+    check({len(o["route"].legs) for o in everything} == {1, 2}, "se comparan rutas directas y con transbordo")
+
+    # --- sin el Buscador y con Vueling solo entre Sevilla y Tenerife Norte, hay que cruzar en barco
+    real_operates = fakes.operates
+    fakes.operates = lambda key, o, d: ({o, d} == {"SVQ", "TFN"}) if key == "vueling" else False
+    for key in ("vueling", "ryanair"):
+        coverage.forget(key)
+    hidden = {k: PROVIDERS.pop(k) for k in ("buscador",) if k in PROVIDERS}
+    try:
+        s = search()
+        best = s["results"][0]
+        route = [(st["type"], st["kind"], st["from"]["label"], st["to"]["label"]) for st in best["out"]["steps"]]
+        check([(t, k) for t, k, _a, _b in route] == [("access", None), ("segment", "flight"), ("transfer", None),
+              ("segment", "ship"), ("access", None)] and route[3][2:] == ("Santa Cruz de Tenerife", "Agaete"),
+              "vuelo a Tenerife Norte, traslado al puerto y barco a Agaete")
+        check(best["out"]["connection"] == {"confirmed": False, "wait": None} and len(best["warnings"]) == 2
+              and "Billetes independientes" in best["warnings"][0], "avisa de billetes independientes y de enlace sin confirmar")
+        only = search(kinds=["flight"])
+        check(only["reason"] == "no_routes" and only["message"] and only["results"] == [], "solo en avión: ninguna ruta llega")
+        check(search(kinds=["train"])["reason"] == "no_nodes", "solo en tren: no hay estación en Gran Canaria")
+        asked = len(fakes.ASKED)
+        near = search(to={"label": "Triana", "lat": 37.3838, "lon": -6.0026})
+        check(near["reason"] == "near" and "sin comprar ningún billete" in near["message"] and len(fakes.ASKED) == asked,
+              "dos puntos cercanos: no se consulta nada")
+        check(search(date_from=day(40), date_to=day(41))["reason"] == "no_prices", "hay trayectos pero ningún precio en esas fechas")
+        check(any("Ferry de prueba" in n and "7 primeros días" in n for n in search(date_to=day(30))["notes"]),
+              "dice qué webs solo miran unos días")
+
+        # --- permisos y «Vigilar»
+        admin.post("/users", {"username": "vecino", "password": "clave-de-vecino-1", "role": "user"})
+        other = Api()
+        other.login("vecino", "clave-de-vecino-1")
+        s = search()
+        best = s["results"][0]
+        check(other.get(f"/route-search/{s['id']}").status_code == 404
+              and other.post(f"/route-search/{s['id']}/trips", {"result": best["id"]}).status_code == 404, "una búsqueda solo es de su dueño")
+        check(admin.post(f"/route-search/{s['id']}/trips", {"result": "nada"}).status_code == 404, "un resultado que no existe")
+        r = admin.post(f"/route-search/{s['id']}/trips", {"result": best["id"], "max_total": 500, "channel_ids": [admin_chan]})
+        trip = r.json()["trip"]
+        check(r.status_code == 201 and trip["name"] == "Sevilla ⇄ Agaete" and trip["route"]["to"]["label"] == "Agaete"
+              and [(trip[k]["origin"], trip[k]["destination"]) for k in ("outbound", "outbound2", "return", "return2")]
+              == [("SVQ", "TFN"), ("ESTCI", "ESAGA"), ("ESAGA", "ESTCI"), ("TFN", "SVQ")]
+              and any("independientes" in w for w in trip["warnings"]), "vigilar crea un viaje con sus cuatro billetes")
+        tid = trip["id"]
+        detail = admin.get(f"/trips/{tid}").json()
+        cheapest = min(detail["quotes"], key=lambda q: q["total"])
+        check(cheapest["total"] == best["total"] and len(cheapest["out"]["segments"]) == 2
+              and cheapest["out"]["access"] == best["out"]["access"] and cheapest["out"]["price"] == best["out"]["price"],
+              "el viaje nace con los precios y el mismo total que el resultado")
+
+        # --- la ronda, el histórico y el aviso
+        fakes.SENT.clear()
+        checker.run_checks(trigger="manual", trip_id=tid)
+        with db.connect() as con:
+            quotes = con.execute(select(db.trip_quotes.c.total, db.trip_quotes.c.out_price)
+                                 .where(db.trip_quotes.c.trip_id == tid)).all()
+        check(quotes and min(q[0] for q in quotes) == best["total"] and len(fakes.SENT) == 1, "la ronda guarda el total con accesos y avisa")
+        text = "\n".join(fakes.SENT[0][0])
+        check(all(t in text for t in ("Sevilla⇄Agaete", "ida 1 Vueling", "ida 2 Ferry de prueba", "accesos ≈", "Billetes independientes",
+              "enlace sin confirmar")) and len(fakes.SENT[0][2].sections[0].items[0].links) == 4, "el aviso trae los cuatro billetes con su enlace")
+        leg = admin.get(f"/watches/{trip['outbound2']['id']}").json()
+        check(leg["role"] == "outbound2" and leg["trip"]["id"] == tid, "el segundo billete tiene su detalle")
+
+        # --- editar no toca la ruta ni su histórico
+        def snapshot():
+            with db.connect() as con:
+                legs = db.trip_legs(con, tid)
+                n = con.execute(select(func.count()).select_from(db.prices).where(
+                    db.prices.c.watch_id.in_([legs[k]["id"] for k in legs if k != "stay"]))).scalar()
+            return n, {k: (w["id"], w["origin"], w["destination"], w["coverage"]) for k, w in legs.items() if k != "stay"}
+
+        before = snapshot()
+        body = {"name": "Al norte", "min_nights": 1, "max_nights": 2, "date_from": day(10), "date_to": day(12), "max_total": 90,
+                "party": {"travelers": [{"age": None}, {"age": None}]}, "channel_ids": [admin_chan],
+                "outbound": {"origin": "MAD", "destination": "BCN", "providers": ["mockweb"]},
+                "stay": {"destination": "Agaete", "providers": ["casas"]}}
+        r = admin.put(f"/trips/{tid}", body)
+        new = r.json()["trip"]
+        check(r.status_code == 200 and snapshot() == before and new["name"] == "Al norte" and new["stay"]
+              and new["route"]["out"]["cost"] == round(trip["route"]["out"]["cost"] * 2, 2),
+              "editar cambia reglas, viajeros y alojamiento, pero no la ruta ni sus precios")
+        r = admin.put(f"/trips/{tid}", {**body, "stay": None, "party": {"travelers": [{"age": None}], "vehicle": "car"}})
+        check(r.status_code == 422 and "coche o moto" in errors(r), "sin vehículo en un viaje del mapa")
+        admin.post(f"/trips/{tid}/toggle")
+        with db.connect() as con:
+            check(not any(w["enabled"] for w in db.trip_legs(con, tid).values()), "pausar el viaje pausa sus cuatro billetes")
+        admin.delete(f"/trips/{tid}")
+
+        # --- solo ida, con varios viajeros
+        s = search(one_way=True, party={"travelers": [{"age": None}, {"age": 8}]})
+        check(s["results"][0]["ret"] is None and s["results"][0]["nights"] is None
+              and s["results"][0]["per_person"] == round(s["results"][0]["total"] / 2, 2), "solo ida y precio por persona")
+
+        # --- cancelar, sustituir y tope de peticiones
+        with db.connect() as con:
+            for p in bundle.loads(GREEDY):
+                db.save_provider_script(con, p["key"], bundle.values(p) | {"enabled": 1}, "admin")
+        scripted.reload()
+        greedy = PROVIDERS["tragon"].ns
+        madrid = {"label": "Madrid", "lat": 40.4168, "lon": -3.7038}
+        s = search(to=madrid, wait=False)
+        limit = time.monotonic() + 10
+        while not s["results"] and time.monotonic() < limit:
+            time.sleep(0.05)
+            s = admin.get(f"/route-search/{s['id']}").json()["search"]
+        check(s["status"] == "running" and s["results"] and s["phase"] == "prices", "resultados parciales mientras una web tarda")
+        check(admin.delete(f"/route-search/{s['id']}").status_code == 204
+              and admin.get(f"/route-search/{s['id']}").json()["search"]["status"] == "cancelled", "cancelar")
+        time.sleep(0.4)  # la fase se da cuenta y para a las webs
+        http = FakeHttp()
+        real_session = scripted.ScriptedProvider.new_session
+        scripted.ScriptedProvider.new_session = lambda self: http if self.key == "tragon" else real_session(self)
+        HTTP["https://tragon.test/"] = (200, {})
+        CALLS.clear()
+        greedy["GATE"].set()
+        time.sleep(0.3)
+        check(not [c for c in CALLS if "tragon" in c[1]], "tras cancelar no sale ninguna petición más")
+        old = search(to=madrid, wait=False)
+        s = search(to=madrid)
+        n = len([c for c in CALLS if "tragon" in c[1]])
+        check(admin.get(f"/route-search/{old['id']}").status_code == 404 and s["status"] == "done"
+              and finder.PRICE_REQUESTS <= n <= 2 * finder.PRICE_REQUESTS and any("Tren tragón" in x for x in s["notes"]),
+              f"una búsqueda nueva sustituye a la anterior y una web insaciable se queda en el tope ({n})")
+        scripted.ScriptedProvider.new_session = real_session
+        admin.delete("/providers/tragon")
+    finally:
+        PROVIDERS.update(hidden)
+        fakes.operates = real_operates
+        for key in ("vueling", "ryanair"):
+            coverage.forget(key)
+        scripted.reload()
+    for key in ("ferry", "trenes"):
+        admin.delete(f"/providers/{key}")
+    with db.connect() as con:
+        db.delete_user(con, next(u["id"] for u in db.list_users(con) if u["username"] == "vecino"))
+
+
+def db_admin() -> int:
+    with db.connect() as con:
+        return db.get_user_by_username(con, "admin")["id"]
+
+
 def catalog_transports_flow():
     """Los scripts de barco, tren y bus del catálogo contra webs simuladas (respuestas como las reales del 2026-12-30)."""
     rows = {p["key"]: p for p in bundle.loads(bundle.CATALOG.read_text("utf-8"))}
@@ -1554,7 +1836,7 @@ def catalog_transports_flow():
         {"date": day.isoformat(), "minPriceAvailable": True, "minPrice": 19.5},
         {"date": (day + timedelta(days=1)).isoformat(), "minPriceAvailable": False, "minPrice": None}]})
     renfe = provider("renfe")
-    found = renfe.fetch_prices(None, "51003", "60000", 3, None)
+    found = renfe.fetch_prices(None, "51003", "60000", 4, None)  # a final de mes, 4 meses son poco más de 90 días
     spans = [(date.fromisoformat(c[3]["endDate"]) - date.fromisoformat(c[3]["initDate"])).days for c in CALLS]
     check([(p.day, p.price, p.stops) for p in found] == [(day, 19.5, None)] and len(spans) >= 3 and max(spans) <= 30
           and renfe.probe(FakeHttp(), "51003", "60000") and not renfe.party_aware, "Renfe: calendario por meses")
@@ -1974,6 +2256,8 @@ def main():
         stays_flow(client, admin_chan)
         airbnb_flow()
         transports_flow(client, admin_chan)
+        geo_flow()
+        finder_flow(client, admin_chan)
         catalog_transports_flow()
         users_flow(client, admin_id)
         with db.connect() as con:
