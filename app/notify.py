@@ -110,6 +110,22 @@ def _embed_size(e: dict) -> int:
             + sum(len(f["name"]) + len(f["value"]) for f in e.get("fields", [])))
 
 
+def _with_links(text: str, links: list[tuple[str, str]]) -> list[str]:
+    """El texto con sus enlaces detrás, en tantos valores de campo como haga falta (normalmente uno): el límite de
+    Discord no parte ni pierde ninguno. Si no caben a la primera, se quedan en su etiqueta («Ida 1»: la web y el precio
+    ya van en el texto)."""
+    full = [f"[{_md(t)}]({u})" for t, u in links]
+    if len(" · ".join([text, *full])) > D_VALUE:
+        full = [f"[{_md(t.split(':')[0])}]({u})" for t, u in links]
+    out = [_cut(text, D_VALUE)]
+    for x in full:
+        if len(out[-1]) + 3 + len(x) <= D_VALUE:
+            out[-1] += f" · {x}"
+        else:
+            out.append(_cut(x, D_VALUE))
+    return out
+
+
 def discord_payloads(msg: Message) -> list[dict]:
     """Mensajes del webhook (normalmente uno): embeds respetando los límites de Discord. La imagen, si la hay, va en
     el primer embed como `attachment://calendario.png`."""
@@ -128,12 +144,13 @@ def discord_payloads(msg: Message) -> list[dict]:
         fields = []
         for it in s.items:
             if len(it.links) == 1:  # el precio lleva a la fecha en la web
-                main, rest = f"[**{it.price or it.title}**]({it.links[0][1]})", ""
+                main = f"[**{it.price or it.title}**]({it.links[0][1]})"
             else:  # un viaje: el total y un enlace por tramo
                 main = f"**{it.price}**" if it.price else ""
-                rest = " · ".join(f"[{_md(t)}]({u})" for t, u in it.links)
-            value = " · ".join(p for p in (main, _md(it.detail) if it.detail else "", rest) if p) or "—"
+            value = " · ".join(p for p in (main, _md(it.detail) if it.detail else "") if p) or "—"
+            value, *more = _with_links(value, it.links) if len(it.links) != 1 else [value]
             fields.append({"name": _cut(it.title, D_NAME), "value": _cut(value, D_VALUE), "inline": len(value) < 60})
+            fields += [{"name": "Más enlaces", "value": v, "inline": False} for v in more]
         for i in range(0, max(len(fields), 1), D_FIELDS):
             e = {"title": _cut(f"{s.title} · {s.note}" if s.note else s.title, D_NAME), "color": _color(s.color),
                  "fields": fields[i:i + D_FIELDS]}

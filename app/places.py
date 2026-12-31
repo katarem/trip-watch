@@ -321,12 +321,15 @@ def view(code: str) -> dict:
 
 _KIND_BONUS = {"city": 10, "group": 8, "country": 7, "airport": 0, "station": 0, "port": 0, "stop": 0}
 _SIZE_BONUS = {"L": 6, "M": 3, "S": 0}
+#: En el buscador del mapa, una ciudad por delante de lo demás.
+TOWN_BONUS = 15
 HOME_COUNTRY = "ES"  # el panel es para gente que vuela desde España: sus aeropuertos, primero
 
 
 def search(query: str, limit: int = 10, mode: str | None = None, located: bool = False) -> list[dict]:
     """Lugares que encajan con lo escrito, de más a menos relevante. Con `mode`, solo los que tienen lugares de ese
-    transporte (una vigilancia de vuelos no ofrece estaciones ni una ciudad sin aeropuerto). Con `located`, solo los que están en un punto del mapa."""
+    transporte (una vigilancia de vuelos no ofrece estaciones ni una ciudad sin aeropuerto). Con `located`, solo los que están en un punto del mapa, y las ciudades antes que sus aeropuertos
+    y estaciones: ahí nadie tiene que pensar en ellos."""
     q = normalize(query).strip()
     if not q:
         return []
@@ -349,10 +352,22 @@ def search(query: str, limit: int = 10, mode: str | None = None, located: bool =
             else:
                 score = 10
         if score:
-            score += _KIND_BONUS[p.kind] + (_size(p) if p.kind == "airport" else 0) + (3 if p.country == HOME_COUNTRY else 0)
+            score += (TOWN_BONUS if located and _is_town(p) else _KIND_BONUS[p.kind]) + (_size(p) if p.kind == "airport" else 0) + (3 if p.country == HOME_COUNTRY else 0)
             scored.append((-score, p.label, p))
     scored.sort(key=lambda t: (t[0], t[1]))
-    return [p.view() for _s, _l, p in scored[:limit]]
+    return [_as_town(p) if located and _is_town(p) else p.view() for _s, _l, p in scored[:limit]]
+
+
+def _is_town(p: Place) -> bool:
+    """Una parada que lleva el nombre de su ciudad a secas («Sevilla», no «Sevilla (Aeropuerto)»)."""
+    return p.kind == "stop" and "(" not in p.name
+
+
+def _as_town(p: Place) -> dict:
+    """Una parada de `stops.csv` es una ciudad con sus coordenadas: en el buscador del mapa se ofrece como tal."""
+    country = catalog().get(p.country)
+    return p.view() | {"kind": "city", "kind_label": KIND_LABELS["city"], "label": p.name,
+                       "detail": f"Ciudad · {country.name}" if country else "Ciudad"}
 
 
 def _size(place: Place) -> int:

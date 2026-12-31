@@ -8,7 +8,7 @@ elige tres: la más barata, la más rápida y la más equilibrada (`pick`), cont
 Una búsqueda vive en memoria (hay un único proceso) y el panel la consulta por sondeo: en el móvil la pantalla se
 bloquea y una conexión larga se corta. Cada usuario tiene una; empezar otra cancela la anterior. Ninguna web recibe más
 de `COVERAGE_REQUESTS` + `PRICE_REQUESTS` peticiones por búsqueda (`Budget`), siempre por su turno (`slot()`), así que
-nunca coincide con las de una ronda. Los lugares buscados no se escriben en el log.
+nunca coincide con las de una ronda. Los puntos buscados no se escriben en el log.
 """
 from __future__ import annotations
 
@@ -478,7 +478,7 @@ class Search:
         if len(by_day) == 1:
             found = {day: [(r, [r], None) for r in rows] for day, rows in by_day[0].items()}
         else:
-            linked = trips.chain(by_day[0], by_day[1], way.margin, way.linked())
+            linked = trips.chain(by_day[0], by_day[1], way.margin, way.linked(), way.arrival, way.ride(0)[0])
             found = {day: [(r, r["segments"], r["connection"]) for r in rows] for day, rows in linked.items()}
         out = {}
         for day, rows in found.items():

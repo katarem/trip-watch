@@ -115,29 +115,37 @@ def way_of(trip: dict, legs: dict[str, dict], direction: str) -> geo.Way | None:
                    party.load(trip.get("party")).seats)
 
 
-def chain(first: dict[str, list[dict]], second: dict[str, list[dict]], margin: int, linked: int) -> dict[str, list[dict]]:
+def chain(first: dict[str, list[dict]], second: dict[str, list[dict]], margin: int, linked: int,
+          arrival=lambda _row: None, ride: int = 0) -> dict[str, list[dict]]:
     """Enlaza dos billetes independientes: día de salida del primero → parejas posibles, la más barata primero.
 
     Se miran todas las webs de cada día, porque la más barata puede no llegar al enlace. Con la llegada del primero y la
-    salida del segundo, el hueco debe ser de `margin` a `margin` + `MAX_WAIT` minutos (`confirmed`). Si falta alguna, se
-    enlazan los del mismo día si caben (`linked`: minutos estimados de todo) y queda sin confirmar."""
+    salida del segundo, el hueco debe ser de `margin` a `margin` + `MAX_WAIT` minutos (`confirmed`). Si falta alguna, el
+    enlace queda sin confirmar, pero nunca contradice las horas que sí se saben: `arrival(fila)` estima la llegada del
+    primero a partir de su salida y `ride` son los minutos que dura (nadie llega antes de medianoche más eso). Sin
+    ninguna hora, los del mismo día si caben (`linked`: minutos estimados de todo)."""
     out: dict[str, list[dict]] = {}
     for day, rows in first.items():
+        midnight = datetime.fromisoformat(day)
         pairs = []
         for a in rows:
-            arrives = datetime.fromisoformat(a["arrives_at"]) if a.get("arrives_at") else None
-            base = arrives.date() if arrives else date.fromisoformat(day)
+            known = datetime.fromisoformat(a["arrives_at"]) if a.get("arrives_at") else None
+            lands = known or arrival(a)
+            ready = lands and lands + timedelta(minutes=margin)  # lo antes que puede salir el segundo
             for offset in (0, 1):
-                for b in second.get((base + timedelta(days=offset)).isoformat(), ()):
-                    if arrives and b.get("departs_at"):
-                        wait = round((datetime.fromisoformat(b["departs_at"]) - arrives).total_seconds() / 60)
+                on = ((lands or midnight).date() + timedelta(days=offset)).isoformat()
+                for b in second.get(on, ()):
+                    leaves = datetime.fromisoformat(b["departs_at"]) if b.get("departs_at") else None
+                    connection = {"confirmed": False, "wait": None}
+                    if ready and leaves:
+                        wait = round((leaves - lands).total_seconds() / 60)
                         if not margin <= wait <= margin + MAX_WAIT:
                             continue
-                        connection = {"confirmed": True, "wait": wait}
-                    elif offset or linked > MAX_LINKED:
+                        connection = {"confirmed": known is not None, "wait": wait}
+                    elif linked > MAX_LINKED or on != (ready or midnight).date().isoformat():
                         continue
-                    else:
-                        connection = {"confirmed": False, "wait": None}
+                    elif leaves and leaves < midnight + timedelta(minutes=ride + margin):
+                        continue
                     pairs.append({**a, "price": round(a["price"] + b["price"], 2), "segments": [a, b],
                                   "connection": connection, "link": None, "route": None,
                                   "arrives_at": b.get("arrives_at"),
@@ -163,7 +171,8 @@ def way_by_day(con, settings: dict, trip: dict, legs: dict[str, dict], direction
         return {}
     else:
         first, second = (rows_by_day(con, settings, w, now) for w in ws)
-        best = {day: rows[0] for day, rows in chain(first, second, way.margin, way.linked()).items()}
+        best = {day: rows[0] for day, rows in chain(first, second, way.margin, way.linked(), way.arrival,
+                                                          way.ride(0)[0]).items()}
     if way:
         for r in best.values():
             r["access"] = way.cost

@@ -13,7 +13,7 @@ import csv
 import math
 import re
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from importlib import resources
 from zoneinfo import ZoneInfo
@@ -188,6 +188,15 @@ class Way:
         kind, o, d = self.legs[i]
         real = clock_minutes(o, d, row.get("departs_at"), row.get("arrives_at")) if row else None
         return (real, False) if real is not None else (travel_minutes(kind, o, d), True)
+
+    def arrival(self, row: dict) -> datetime | None:
+        """Llegada estimada del primer billete (hora local del destino) si solo se sabe a qué hora sale."""
+        _kind, o, d = self.legs[0]
+        a, b = zone(o), zone(d)
+        if not (row.get("departs_at") and a and b):
+            return None
+        leaves = datetime.fromisoformat(row["departs_at"]).replace(tzinfo=a).astimezone(timezone.utc)
+        return (leaves + timedelta(minutes=self.ride(0)[0])).astimezone(b).replace(tzinfo=None)
 
     def linked(self) -> int:
         """Minutos estimados de los dos billetes con su margen (para no encadenar lo que no cabe en un día)."""

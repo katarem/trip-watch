@@ -8,6 +8,7 @@ prueba de acceso), los viajes de ida y vuelta, el alojamiento y los viajeros (2.
 compilado.
 """
 import base64
+import logging
 import os
 import sqlite3
 import tempfile
@@ -1569,6 +1570,29 @@ def geo_flow():
           and trips.chain(a, {"2027-02-01": [row(5)]}, 120, trips.MAX_LINKED + 1) == {},
           "sin horas: solo el mismo día, sin confirmar y si cabe")
 
+    evening = {"2027-02-01": [row(10, out="18:00")]}
+    early = {"2027-02-01": [row(5, out="07:00", back="08:00")]}
+    lands = lambda r: datetime.fromisoformat(r["departs_at"]) + timedelta(minutes=60) if r["departs_at"] else None  # noqa: E731
+    night = {"2027-02-01": [row(10, out="22:00", back="23:30")]}
+    check(trips.chain(evening, early, 120, 400, lands, 60) == {} and trips.chain({"2027-02-01": [row(10)]}, early, 480, 400, lands, 60) == {},
+          "sin confirmar, pero nunca contra las horas que sí se saben")
+    after = trips.chain(night, {"2027-02-01": [row(1)], "2027-02-02": [row(7, "2027-02-02")]}, 120, 400, lands, 60)["2027-02-01"]
+    check([p["price"] for p in after] == [17], "si se llega de noche, el segundo billete es del día siguiente")
+    way = geo.way(P("", 37.4, -6.0), [("flight", "SVQ", "TFN"), ("ship", "ESTCI", "ESAGA")], agaete)
+    check(way.arrival({"departs_at": "2027-02-01T10:00"}) == datetime(2027, 2, 1, 9) + timedelta(minutes=way.ride(0)[0]),
+          "llegada estimada en la hora del destino")
+
+    # --- cuatro billetes y alojamiento en Discord: ningún enlace a medias
+    links = [(f"{x}: Vueling 100 € (algo largo de verdad)", "https://web.test/?" + "q" * 170) for x in ("Ida 1", "Ida 2", "Vuelta 1", "Vuelta 2", "Alojamiento")]
+    msg = notify.Message("x", sections=[notify.Section("s", items=[notify.Item("t", "9 €", "detalle " * 30, links)])])
+    values = [f["value"] for f in notify.discord_payloads(msg)[0]["embeds"][1]["fields"]]
+    check(all(len(v) <= 1024 for v in values) and [v.count("](https") for v in values] == [v.count("q)") for v in values]
+          and sum(v.count("q)") for v in values) == 5, "los enlaces de Discord no se parten ni se pierden")
+
+    record = logging.LogRecord("uvicorn.access", 20, "", 0, '%s - "%s %s HTTP/%s" %d', ("ip", "GET", "/api/v1/geocode?q=Calle+Privada", "1.1", 200), None)
+    logging.getLogger("uvicorn.access").filter(record)
+    check("Privada" not in record.getMessage() and "/api/v1/geocode" in record.getMessage(), "el log de accesos no guarda direcciones")
+
     def opts(*pairs):
         return [{"total": p, "minutes": t, "key": (i,)} for i, (p, t) in enumerate(pairs)]
 
@@ -1632,6 +1656,8 @@ def finder_flow(admin: Api, admin_chan: int):
     for text in ("s", "se", "sev", "sevi", "sevil"):
         found = admin.get(f"/places?q={text}&located=1").json()["places"]
         check(all(p["lat"] is not None for p in found), f"sugerencias con coordenadas: «{text}»")
+    check([(p["label"], p["kind"]) for p in found][:1] == [("Sevilla", "city")]
+          and admin.get("/places?q=sevilla").json()["places"][0]["kind"] != "stop", "en el mapa, la ciudad antes que su aeropuerto")
     check(fakes.GEOCODED == [], "escribir no llama al buscador de direcciones")
     one, two = (admin.get("/geocode?q=plaza de españa").json()["places"] for _ in range(2))
     check(one == two and one[0]["label"] == "Plaza de España" and one[0]["detail"].startswith("El Prado") and len(fakes.GEOCODED) == 1,
