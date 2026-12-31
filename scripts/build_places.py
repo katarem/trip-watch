@@ -75,11 +75,12 @@ def main():
             "iata": iata, "name": row["name"].strip(), "city": (row.get("municipality") or "").strip(),
             "country": row["iso_country"].strip().upper(), "type": TYPES[row["type"]],
             "keywords": " ".join((row.get("keywords") or "").replace(",", " ").split())[:120],
+            "lat": f"{float(row['latitude_deg']):.4f}", "lon": f"{float(row['longitude_deg']):.4f}",
         }
 
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT / "airports.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["iata", "name", "city", "country", "type", "keywords"], lineterminator="\n")
+        w = csv.DictWriter(f, fieldnames=["iata", "name", "city", "country", "type", "keywords", "lat", "lon"], lineterminator="\n")
         w.writeheader()
         w.writerows(airports[k] for k in sorted(airports))
     countries = sorted({a["country"] for a in airports.values()})

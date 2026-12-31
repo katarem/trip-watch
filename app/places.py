@@ -100,8 +100,8 @@ CITY_NAMES = {
 
 #: Tipo de lugar → transporte (`kinds.KINDS`) de los lugares donde empieza y acaba un trayecto.
 NODE_MODES = {"airport": "flight", "station": "train", "port": "ship", "stop": "bus"}
-#: Lugares que no son aeropuertos (estaciones, puertos, paradas): `code,name,city,city_code,country,keywords`, con
-#: `city_code` = código de la ciudad de `CITIES` que los agrupa (opcional). Si el archivo no existe o está vacío, no hay
+#: Lugares que no son aeropuertos (estaciones, puertos, paradas): `code,name,city,city_code,country,keywords,lat,lon`,
+#: con `city_code` = código de la ciudad de `CITIES` que los agrupa (opcional). Si el archivo no existe o está vacío, no hay
 #: lugares de ese tipo.
 NODE_FILES = {"station": "stations.csv", "port": "ports.csv", "stop": "stops.csv"}
 #: Código de un aeropuerto (IATA) y del resto de lugares de un transporte (UIC, UN/LOCODE, el de la web…: de 4 a 10
@@ -135,6 +135,9 @@ class Place:
     city: str = ""  # ciudad de `CITIES` que lo agrupa (solo lugares de un transporte)
     name: str = ""  # nombre sin el código: «Madrid-Puerta de Atocha», «Tenerife»
     town: str = ""  # población de un lugar de un transporte
+    #: Coordenadas (solo lugares de un transporte; None si el catálogo no las trae).
+    lat: float | None = None
+    lon: float | None = None
 
     def nodes_for(self, mode: str) -> tuple[str, ...]:
         return dict(self.nodes).get(mode, ())
@@ -150,7 +153,8 @@ class Place:
     def view(self) -> dict:
         return {"code": self.code, "kind": self.kind, "kind_label": KIND_LABELS[self.kind], "label": self.label,
                 "name": self.name or self.label, "detail": self.detail, "country": self.country, "modes": self.modes,
-                "nodes": {m: list(c) for m, c in self.nodes if c}, "airports": list(self.airports)}
+                "nodes": {m: list(c) for m, c in self.nodes if c}, "airports": list(self.airports),
+                "lat": self.lat, "lon": self.lon}
 
 
 def normalize(text: str) -> str:
@@ -183,6 +187,13 @@ def _contents(nodes, only_airports_text: str, places: dict) -> str:
                       f"{_list(c if m == 'flight' else [places[x].name for x in c])}" for m, c in nodes)
 
 
+def _coords(row: dict) -> dict:
+    """`lat` y `lon` de una fila del catálogo (sin ellas si faltan)."""
+    if not row.get("lat") or not row.get("lon"):
+        return {}
+    return {"lat": float(row["lat"]), "lon": float(row["lon"])}
+
+
 def _read(name: str) -> list[dict]:
     path = DATA_DIR / name
     if not path.exists():
@@ -205,7 +216,7 @@ def catalog() -> dict[str, Place]:
             r["iata"], "airport", f"{city} ({r['iata']})", f"{r['name']} · {country}", r["country"],
             (("flight", (r["iata"],)),),
             normalize(f"{r['iata']} {city} {r['city']} {r['name']} {r['keywords']} {country}"),
-            name=city, town=city,
+            name=city, town=city, **_coords(r),
         )
         by_country.setdefault(r["country"], []).append(r["iata"])
     for kind, name in NODE_FILES.items():
@@ -220,7 +231,7 @@ def catalog() -> dict[str, Place]:
                 f"{KIND_LABELS[kind]} · {city} · {country}" if city else f"{KIND_LABELS[kind]} · {country}",
                 r["country"], ((NODE_MODES[kind], (code,)),),
                 normalize(f"{code} {r['name']} {city} {r.get('keywords', '')} {country}"),
-                (r.get("city_code") or "").upper(), r["name"], city,
+                (r.get("city_code") or "").upper(), r["name"], city, **_coords(r),
             )
             by_country.setdefault(r["country"], []).append(code)
             if places[code].city:
@@ -305,7 +316,7 @@ def view(code: str) -> dict:
     place = get(code)
     return place.view() if place else {"code": code, "kind": "airport", "kind_label": KIND_LABELS["airport"],
                                        "label": code, "name": code, "detail": "", "country": "", "modes": ["flight"],
-                                       "nodes": {"flight": [code]}, "airports": [code]}
+                                       "nodes": {"flight": [code]}, "airports": [code], "lat": None, "lon": None}
 
 
 _KIND_BONUS = {"city": 10, "group": 8, "country": 7, "airport": 0, "station": 0, "port": 0, "stop": 0}
@@ -313,16 +324,16 @@ _SIZE_BONUS = {"L": 6, "M": 3, "S": 0}
 HOME_COUNTRY = "ES"  # el panel es para gente que vuela desde España: sus aeropuertos, primero
 
 
-def search(query: str, limit: int = 10, mode: str | None = None) -> list[dict]:
+def search(query: str, limit: int = 10, mode: str | None = None, located: bool = False) -> list[dict]:
     """Lugares que encajan con lo escrito, de más a menos relevante. Con `mode`, solo los que tienen lugares de ese
-    transporte (una vigilancia de vuelos no ofrece estaciones ni una ciudad sin aeropuerto)."""
+    transporte (una vigilancia de vuelos no ofrece estaciones ni una ciudad sin aeropuerto). Con `located`, solo los que están en un punto del mapa."""
     q = normalize(query).strip()
     if not q:
         return []
     words = q.split()
     scored = []
     for code, p in catalog().items():
-        if mode and not p.nodes_for(mode):
+        if (mode and not p.nodes_for(mode)) or (located and p.lat is None):
             continue
         score = 0
         if normalize(code) == q:
