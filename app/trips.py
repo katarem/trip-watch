@@ -7,6 +7,9 @@ número de noches `n` permitido, total = transporte de ida más barato del día 
 todos los viajeros). Un viaje de solo ida no tiene noches (salvo que lleve estancia); uno de solo estancia, sin
 transporte, va por fecha de entrada.
 
+Un viaje del buscador del mapa (`trips.route`, 3.1) va de un punto a otro: cada sentido son uno o dos billetes (`chain`)
+y su total incluye los accesos estimados (`way_by_day`, `app/geo.py`).
+
 En cada ronda que comprueba alguno de sus tramos se guarda en `trip_quotes` la combinación más barata de
 cada fecha de ida, y se aplican las reglas de aviso del viaje sobre el total: fijo (≤ `max_total`, o ≤
 `max_per_person` por viajero) o relativo (≥ `discount_pct` % por debajo de la mediana histórica de esos totales).
@@ -15,11 +18,12 @@ cada una una sola vez (salvo que baje más).
 """
 from __future__ import annotations
 
+import json
 import logging
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from . import db, fmt, notify, party, places, stays
+from . import db, fmt, geo, notify, party, places, stays
 from .providers import link_for, ordered, stay_link_for
 
 log = logging.getLogger("trips")
@@ -41,34 +45,137 @@ def local_now(settings: dict) -> datetime:
 
 
 def leg_window(trip: dict, role: str) -> tuple[date | None, date | None]:
-    """Fechas que le interesan al viaje en un tramo: su ventana de ida y, en la vuelta, esa ventana más las noches."""
+    """Fechas que le interesan a un tramo: la ventana de ida del viaje y, en la vuelta, esa ventana más las noches. El
+    segundo billete de una ruta puede salir hasta dos días después que el primero (llegadas de madrugada)."""
     lo = date.fromisoformat(trip["date_from"]) if trip.get("date_from") else None
     hi = date.fromisoformat(trip["date_to"]) if trip.get("date_to") else None
-    if role == "return":
+    if role in ("return", "return2"):
         lo = lo and lo + timedelta(days=trip["min_nights"])
         hi = hi and hi + timedelta(days=trip["max_nights"])
+    if role in ("outbound2", "return2"):
+        hi = hi and hi + timedelta(days=2)
     return lo, hi
 
 
-def legs_by_day(con, settings: dict, watch: dict, now: datetime) -> dict[str, dict]:
-    """Trayecto más barato de cada día (fecha ISO → fila de `prices`) entre las webs activas de la vigilancia,
-    en su última comprobación si es reciente. Cada fila lleva `provider`, `link` y `route`."""
+def rows_by_day(con, settings: dict, watch: dict, now: datetime) -> dict[str, list[dict]]:
+    """Todos los precios de cada día (fecha ISO → filas de `prices`, la más barata primero) en la última comprobación
+    de cada web activa de la vigilancia, si es reciente. Cada fila lleva `provider`, `link` y `route`."""
     since = (now - timedelta(days=STALE_DAYS)).isoformat(timespec="seconds")
     today = now.date().isoformat()
-    best: dict[str, dict] = {}
+    out: dict[str, list[dict]] = {}
     for key in ordered(watch["providers"]):
         if not watch["coverage"][key]["active"]:
             continue
         for r in db.latest_snapshot(con, watch["id"], key):
             if r["checked_at"] < since or r["flight_date"] < today:
                 continue
-            cur = best.get(r["flight_date"])
-            if cur is None or r["price"] < cur["price"]:
-                best[r["flight_date"]] = {**r, "provider": key}
-    for day, r in best.items():
-        o, d = r["origin"] or watch["origin"], r["destination"] or watch["destination"]
-        r["link"] = link_for(r["provider"], o, d, fmt.to_date(day))
-        r["route"] = places.route_label(o, d, watch["kind"]) if (o, d) != (watch["origin"], watch["destination"]) else None
+            o, d = r["origin"] or watch["origin"], r["destination"] or watch["destination"]
+            out.setdefault(r["flight_date"], []).append({
+                **r, "provider": key, "link": link_for(key, o, d, fmt.to_date(r["flight_date"])),
+                "route": places.route_label(o, d, watch["kind"])
+                if (o, d) != (watch["origin"], watch["destination"]) else None})
+    for rows in out.values():
+        rows.sort(key=lambda r: r["price"])  # estable: a igual precio, el orden de las webs
+    return out
+
+
+def legs_by_day(con, settings: dict, watch: dict, now: datetime) -> dict[str, dict]:
+    """Trayecto más barato de cada día (ver `rows_by_day`)."""
+    return {day: rows[0] for day, rows in rows_by_day(con, settings, watch, now).items()}
+
+
+# ------------------------------------------------------------- rutas (buscador del mapa)
+#: Sentido del viaje → papeles de sus billetes, en orden.
+WAY_ROLES = {"outbound": ("outbound", "outbound2"), "return": ("return", "return2")}
+#: Espera máxima en una conexión (además del margen) y duración máxima de dos billetes de los que no se saben las horas.
+MAX_WAIT, MAX_LINKED = 12 * 60, 16 * 60
+SEPARATE_TICKETS = "Billetes independientes: si pierdes un enlace, el siguiente no se recupera."
+
+
+def way_legs(legs: dict[str, dict], direction: str) -> list[dict]:
+    """Los tramos de un sentido, en orden: uno, o dos si la ruta lleva transbordo."""
+    return [legs[r] for r in WAY_ROLES[direction] if r in legs]
+
+
+def route_points(trip: dict) -> tuple[geo.Point, geo.Point] | None:
+    """Los dos puntos del mapa del viaje (None si se hizo a mano)."""
+    if not trip.get("route"):
+        return None
+    raw = json.loads(trip["route"])
+    return geo.Point(**raw["from"]), geo.Point(**raw["to"])
+
+
+def way_of(trip: dict, legs: dict[str, dict], direction: str) -> geo.Way | None:
+    """Accesos, traslado y márgenes de un sentido del viaje (None si se hizo a mano o no tiene ese sentido)."""
+    points, ws = route_points(trip), way_legs(legs, direction)
+    if not points or not ws:
+        return None
+    start, end = points if direction == "outbound" else points[::-1]
+    return geo.way(start, [(w["kind"], w["origin"], w["destination"]) for w in ws], end,
+                   party.load(trip.get("party")).seats)
+
+
+def chain(first: dict[str, list[dict]], second: dict[str, list[dict]], margin: int, linked: int,
+          arrival=lambda _row: None, ride: int = 0) -> dict[str, list[dict]]:
+    """Enlaza dos billetes independientes: día de salida del primero → parejas posibles, la más barata primero.
+
+    Se miran todas las webs de cada día, porque la más barata puede no llegar al enlace. Con la llegada del primero y la
+    salida del segundo, el hueco debe ser de `margin` a `margin` + `MAX_WAIT` minutos (`confirmed`). Si falta alguna, el
+    enlace queda sin confirmar, pero nunca contradice las horas que sí se saben: `arrival(fila)` estima la llegada del
+    primero a partir de su salida y `ride` son los minutos que dura (nadie llega antes de medianoche más eso). Sin
+    ninguna hora, los del mismo día si caben (`linked`: minutos estimados de todo)."""
+    out: dict[str, list[dict]] = {}
+    for day, rows in first.items():
+        midnight = datetime.fromisoformat(day)
+        pairs = []
+        for a in rows:
+            known = datetime.fromisoformat(a["arrives_at"]) if a.get("arrives_at") else None
+            lands = known or arrival(a)
+            ready = lands and lands + timedelta(minutes=margin)  # lo antes que puede salir el segundo
+            for offset in (0, 1):
+                on = ((lands or midnight).date() + timedelta(days=offset)).isoformat()
+                for b in second.get(on, ()):
+                    leaves = datetime.fromisoformat(b["departs_at"]) if b.get("departs_at") else None
+                    connection = {"confirmed": False, "wait": None}
+                    if ready and leaves:
+                        wait = round((leaves - lands).total_seconds() / 60)
+                        if not margin <= wait <= margin + MAX_WAIT:
+                            continue
+                        connection = {"confirmed": known is not None, "wait": wait}
+                    elif linked > MAX_LINKED or on != (ready or midnight).date().isoformat():
+                        continue
+                    elif leaves and leaves < midnight + timedelta(minutes=ride + margin):
+                        continue
+                    pairs.append({**a, "price": round(a["price"] + b["price"], 2), "segments": [a, b],
+                                  "connection": connection, "link": None, "route": None,
+                                  "arrives_at": b.get("arrives_at"),
+                                  "estimated": bool(a.get("estimated") or b.get("estimated"))})
+        if pairs:
+            # A igual precio, antes una conexión confirmada que una sin confirmar.
+            out[day] = sorted(pairs, key=lambda p: (p["price"], not p["connection"]["confirmed"]))
+    return out
+
+
+def way_by_day(con, settings: dict, trip: dict, legs: dict[str, dict], direction: str,
+               now: datetime) -> dict[str, dict] | None:
+    """Lo más barato de cada día en un sentido del viaje: un billete, o los dos de una ruta con transbordo (la fila
+    lleva entonces `segments` y `connection`). En un viaje del mapa, `access` es el coste estimado de los accesos, que
+    se suma al total aparte de los billetes. None si el viaje no tiene ese sentido."""
+    ws = way_legs(legs, direction)
+    if not ws:
+        return None
+    way = way_of(trip, legs, direction)
+    if len(ws) == 1:
+        best = legs_by_day(con, settings, ws[0], now)
+    elif way is None:
+        return {}
+    else:
+        first, second = (rows_by_day(con, settings, w, now) for w in ws)
+        best = {day: rows[0] for day, rows in chain(first, second, way.margin, way.linked(), way.arrival,
+                                                          way.ride(0)[0]).items()}
+    if way:
+        for r in best.values():
+            r["access"] = way.cost
     return best
 
 
@@ -109,7 +216,7 @@ def combinations(trip: dict, out_legs: dict[str, dict] | None, ret_legs: dict[st
     out = []
 
     def add(day, n, o, r, st):
-        total = sum(x["price"] for x in (o, r, st) if x)
+        total = sum(x["price"] + (x.get("access") or 0) for x in (o, r, st) if x)
         back = (date.fromisoformat(day) + timedelta(days=n)).isoformat() if n else None
         out.append({"out_date": day, "ret_date": back, "nights": n, "total": round(total, 2), "out": o, "ret": r,
                     "stay": st})
@@ -160,27 +267,20 @@ def deal_reason(trip: dict, total: float, base: float | None) -> str | None:
     return None
 
 
-def legs(con, trip: dict) -> tuple[dict | None, dict | None, dict | None]:
-    """La ida, la vuelta y la estancia del viaje (None la que no tenga: solo ida, solo estancia…)."""
-    legs = db.trip_legs(con, trip["id"])
-    return legs.get("outbound"), legs.get("return"), legs.get("stay")
-
-
-def options(con, settings: dict, trip: dict, now: datetime) -> list[dict]:
-    """Combinaciones del viaje con los precios actuales de sus tramos."""
-    out_w, ret_w, stay_w = legs(con, trip)
+def options(con, settings: dict, trip: dict, now: datetime, legs: dict[str, dict] | None = None) -> list[dict]:
+    """Combinaciones del viaje con los precios actuales de sus tramos (`db.trip_legs`)."""
+    legs = db.trip_legs(con, trip["id"]) if legs is None else legs
     return combinations(
-        trip, legs_by_day(con, settings, out_w, now) if out_w else None,
-        legs_by_day(con, settings, ret_w, now) if ret_w else None, now.date(),
-        stays_by_combo(con, settings, trip, stay_w, now) if stay_w else None)
+        trip, way_by_day(con, settings, trip, legs, "outbound", now), way_by_day(con, settings, trip, legs, "return", now),
+        now.date(), stays_by_combo(con, settings, trip, legs["stay"], now) if "stay" in legs else None)
 
 
 def evaluate(trip: dict, settings: dict, now: datetime, channels: list[dict]) -> list[str]:
     """Guarda el histórico del viaje y avisa de sus chollos nuevos. Devuelve los errores de envío."""
     stamp = now.isoformat(timespec="seconds")
     with db.connect() as con:
-        out_w, ret_w, stay_w = legs(con, trip)
-        best = best_per_day(options(con, settings, trip, now))
+        legs = db.trip_legs(con, trip["id"])
+        best = best_per_day(options(con, settings, trip, now, legs))
         if not best:
             return []
         base = db.trip_baseline(con, trip["id"], f"{now.date().isoformat()}T00:00:00", int(settings["min_samples"]))
@@ -195,8 +295,7 @@ def evaluate(trip: dict, settings: dict, now: datetime, channels: list[dict]) ->
         log.info("Hay chollos en el viaje «%s» pero no tiene canales de aviso activos", trip["name"])
         return []
     totals = {date.fromisoformat(q["out_date"]): q["total"] for q in best}
-    sent, errors = notify.send_trip_deals(chans, trip, out_w, ret_w, new, base, settings.get("panel_url", ""), totals,
-                                          stay_w)
+    sent, errors = notify.send_trip_deals(chans, trip, legs, new, base, settings.get("panel_url", ""), totals)
     if sent:
         with db.connect() as con:
             db.add_trip_alerts(con, trip["id"], new, stamp)

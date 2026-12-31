@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 from . import db, fx, kinds, notify, party, places, stays, trips
 from .config import DEBUG_DIR
-from .providers import PROVIDERS, DayPrice, ProviderBlocked, ordered
+from .providers import PROVIDERS, BudgetExhausted, DayPrice, ProviderBlocked, ordered
 
 log = logging.getLogger("checker")
 
@@ -88,10 +88,13 @@ def _cleanup_debug(days: int = 7):
 
 
 def _fetch_one(browser, settings, watch, prov, origin, destination, debug_dir,
-               group: party.Party = party.DEFAULT, window: tuple = (None, None)) -> list[DayPrice]:
+               group: party.Party = party.DEFAULT, window: tuple = (None, None),
+               start: date | None = None) -> list[DayPrice]:
     """Consulta una ruta concreta (hasta 2 intentos). Lanza la última excepción si fallan ambos."""
     months = int(settings["max_months"])
     kw = {"max_stops": watch.get("max_stops")} if prov.stops_filter else {}
+    if start:
+        kw["start"] = start
     if prov.party_aware:
         kw["passengers"] = group
     if prov.window_aware:
@@ -100,7 +103,7 @@ def _fetch_one(browser, settings, watch, prov, origin, destination, debug_dir,
         if not prov.needs_browser:
             try:
                 return prov.fetch_prices(None, origin, destination, months, debug_dir, **kw)
-            except ProviderBlocked:
+            except (ProviderBlocked, BudgetExhausted):
                 raise  # si nos bloquea, reintentar solo empeora las cosas
             except Exception as exc:  # noqa: BLE001
                 if attempt == 2:
@@ -133,15 +136,16 @@ def _for_group(p: DayPrice, prov, group: party.Party) -> DayPrice:
     return p
 
 
-def _fetch_all_routes(browser, settings, watch, prov, pairs, debug_dir,
-                      group: party.Party = party.DEFAULT,
-                      window: tuple = (None, None)) -> tuple[list[DayPrice], list[str]]:
-    """Precio mínimo (en euros) por día entre los pares de lugares que el proveedor cubre (TCI = TFN + TFS)."""
+def fetch_routes(browser, settings, watch, prov, pairs, debug_dir,
+                 group: party.Party = party.DEFAULT, window: tuple = (None, None),
+                 start: date | None = None) -> tuple[list[DayPrice], list[str]]:
+    """Precio mínimo (en euros) por día entre los pares de lugares que el proveedor cubre (TCI = TFN + TFS). `start`:
+    desde qué día se pide (por defecto, hoy); lo usan también las búsquedas del mapa (`finder.py`)."""
     best: dict = {}
     errors = []
     for origin, destination in pairs:
         try:
-            found = _fetch_one(browser, settings, watch, prov, origin, destination, debug_dir, group, window)
+            found = _fetch_one(browser, settings, watch, prov, origin, destination, debug_dir, group, window, start)
             found = [p for p in (_for_group(x, prov, group) for x in found) if _usable(watch, p)]
         except fx.FxError as exc:
             errors.append(f"{places.route_label(origin, destination, prov.kind, '-')}: sin cambio de divisa ({exc})")
@@ -163,7 +167,7 @@ def _check_one(browser, settings, tz, watch, prov, pairs, trigger, group: party.
         run_id = db.start_run(con, watch["id"], prov.key, trigger, started)
 
     debug_dir = DEBUG_DIR if settings["debug"] == "1" else None
-    prices, errors = _fetch_all_routes(browser, settings, watch, prov, pairs, debug_dir, group, window)
+    prices, errors = fetch_routes(browser, settings, watch, prov, pairs, debug_dir, group, window)
     # Solo es un fallo si no se pudo consultar ninguna ruta (p. ej. TCI: Vueling no vuela a TFS).
     error = "; ".join(errors) if errors and not prices else None
     if errors and prices:
@@ -193,8 +197,8 @@ def _check_stay(settings, tz, watch, prov, trip: dict, trigger) -> dict:
     group, filters = party.load(trip.get("party")), stays.load(watch.get("filters"))
     with db.connect() as con:
         legs = db.trip_legs(con, trip["id"])
-        out_by_day = trips.legs_by_day(con, settings, legs["outbound"], now) if "outbound" in legs else None
-        ret_by_day = trips.legs_by_day(con, settings, legs["return"], now) if "return" in legs else None
+        out_by_day = trips.way_by_day(con, settings, trip, legs, "outbound", now)
+        ret_by_day = trips.way_by_day(con, settings, trip, legs, "return", now)
         combos = stays.plan(trip, now.date(), out_by_day, ret_by_day, db.stay_checked(con, watch["id"], prov.key))
         run_id = db.start_run(con, watch["id"], prov.key, trigger, started)
     debug_dir = DEBUG_DIR if settings["debug"] == "1" else None

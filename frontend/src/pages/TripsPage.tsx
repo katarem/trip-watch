@@ -14,6 +14,7 @@ import { BestCombo, TripLegs, TripPill, TripWarnings, tripRulesText } from '@/co
 import { Sparkline } from '@/components/watch/Sparkline'
 import { fmtPrice } from '@/lib/format'
 import { useRunTrip, useTitle } from '@/lib/hooks'
+import { TRIP_SEARCH_PATH } from '@/lib/paths'
 
 function TripCard({ t }: { t: TripCardData }) {
   const qc = useQueryClient()
@@ -104,14 +105,14 @@ export function TripsPage() {
             ? `${list.length} ${list.length === 1 ? 'viaje' : 'viajes'} · ${deals ? `${deals} con chollo ahora mismo` : 'ningún chollo ahora mismo'}`
             : 'Elige la ida (y la vuelta), el alojamiento o los dos, y te avisamos cuando el viaje baje de precio.'
         }
-        actions={<Link to="/trips/new" className={buttonClass()}><Plus /> Nuevo viaje</Link>}
+        actions={<Link to={TRIP_SEARCH_PATH} className={buttonClass()}><Plus /> Nuevo viaje</Link>}
       />
 
       {list.length === 0 ? (
         <EmptyState
           icon={<Luggage />}
           title="Aún no hay viajes"
-          action={<Link to="/trips/new" className={buttonClass()}><Plus /> Crear el primero</Link>}
+          action={<Link to={TRIP_SEARCH_PATH} className={buttonClass()}><Plus /> Crear el primero</Link>}
         >
           Un viaje vigila la ida y, si quieres, la vuelta y el alojamiento con las noches que quieres quedarte (o solo
           el alojamiento, para una escapada cerca de casa), y te avisa cuando el total baja de lo que marques o de lo

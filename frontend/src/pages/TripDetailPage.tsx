@@ -7,7 +7,8 @@ import { Button, buttonClass } from '@/components/ui/button'
 import { Badge, Card, CardHeader, PageHeader, TableWrap, tableClass } from '@/components/ui/card'
 import { LoadError, PageLoading, Skeleton } from '@/components/ui/feedback'
 import { Field, Select } from '@/components/ui/form'
-import { BestCombo, DealBadge, LegLink, TripLegs, TripPill, TripWarnings, hasNights, tripRulesText } from '@/components/trip/parts'
+import { BestCombo, DealBadge, LegLink, TripLegs, TripPill, TripWarnings, WayLinks, comboAccess, hasNights, tripRulesText } from '@/components/trip/parts'
+import { TripRouteCard } from '@/components/trip/RouteSteps'
 import { PriceChart } from '@/components/watch/PriceChart'
 import { AlertsTable } from '@/components/watch/tables'
 import { fmtDay, fmtPrice } from '@/lib/format'
@@ -34,8 +35,9 @@ function CombosTable({ combos, label, trip, showOut = true }: {
             {nights && <th scope="col" className="text-right!">Noches</th>}
             {trip.outbound && <th scope="col">Tramo de ida</th>}
             {trip.return && <th scope="col">Tramo de vuelta</th>}
+            {trip.route && <th scope="col">Accesos (estimado)</th>}
             {trip.stay && <th scope="col">Alojamiento</th>}
-            <th scope="col" className="text-right!">{single ? 'Precio' : 'Total'}</th>
+            <th scope="col" className="text-right!">{single && !trip.route ? 'Precio' : 'Total'}</th>
           </tr>
         </thead>
         <tbody>
@@ -44,8 +46,9 @@ function CombosTable({ combos, label, trip, showOut = true }: {
               {showOut && <td className="whitespace-nowrap">{fmtDay(c.out_date)}</td>}
               {nights && <td className="whitespace-nowrap">{c.ret_date ? fmtDay(c.ret_date) : '—'}</td>}
               {nights && <td className="text-right tabular-nums">{c.nights}</td>}
-              {trip.outbound && <td>{c.out ? <LegLink leg={c.out} /> : '—'}</td>}
-              {trip.return && <td>{c.ret ? <LegLink leg={c.ret} /> : '—'}</td>}
+              {trip.outbound && <td>{c.out ? <WayLinks way={c.out} /> : '—'}</td>}
+              {trip.return && <td>{c.ret ? <WayLinks way={c.ret} /> : '—'}</td>}
+              {trip.route && <td className="whitespace-nowrap text-muted tabular-nums">≈ {fmtPrice(comboAccess(c))}</td>}
               {trip.stay && <td>{c.stay ? <LegLink leg={c.stay} /> : '—'}</td>}
               <td className="text-right whitespace-nowrap">
                 <span className="font-semibold tabular-nums">{fmtPrice(c.total)}</span>
@@ -117,6 +120,8 @@ export function TripDetailPage() {
         <TripWarnings warnings={t.warnings} />
         <BestCombo combo={cheapest[0] ?? null} base={base} nDates={quotes.length} trip={t} className="bg-surface shadow-card sm:max-w-md" />
       </div>
+
+      {t.route && <TripRouteCard route={t.route} className="mb-6" />}
 
       <Card className="mb-6" aria-labelledby="combinaciones">
         <CardHeader

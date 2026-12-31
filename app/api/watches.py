@@ -310,10 +310,12 @@ def date_history(wid: int, date: str, user: dict = Depends(current_user)):
 
 # ------------------------------------------------------- lugares y comprobación de rutas
 @router.get("/places")
-def search_places(q: str = "", limit: int = 10, kind: str | None = None):
+def search_places(q: str = "", limit: int = 10, kind: str | None = None, located: bool = False):
     """Autocompletado de origen y destino. Con `kind` (transporte de la vigilancia), solo los lugares que tienen
-    alguno de ese transporte: en una de vuelos, aeropuertos y ciudades, países o grupos con aeropuerto."""
-    return {"places": places.search(q[:60], max(1, min(limit, 25)), kind if kind in kinds.KINDS else None)}
+    alguno de ese transporte: en una de vuelos, aeropuertos y ciudades, países o grupos con aeropuerto.
+    Con `located`, solo los que tienen coordenadas (el buscador del mapa)."""
+    return {"places": places.search(q[:60], max(1, min(limit, 25)), kind if kind in kinds.KINDS else None,
+                                    located)}
 
 
 @router.get("/places/{code}")

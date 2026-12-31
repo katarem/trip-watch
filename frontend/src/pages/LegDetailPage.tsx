@@ -11,14 +11,16 @@ import { PriceChart } from '@/components/watch/PriceChart'
 import { ProviderTile } from '@/components/watch/ProviderTile'
 import { RoutePill } from '@/components/watch/rules'
 import { cn } from '@/lib/cn'
-import type { PriceRow, StayFilters } from '@/api/types'
+import type { LegRole, PriceRow, StayFilters } from '@/api/types'
 import { fmtDateTime, fmtDay, fmtPrice, stopsRule } from '@/lib/format'
 import { useTitle } from '@/lib/hooks'
 import { useKind } from '@/lib/kinds'
 import { legPath, tripPath } from '@/lib/paths'
 import { useOfferText } from '@/lib/stays'
 
-const ROLES = { outbound: 'Ida', return: 'Vuelta', stay: 'Alojamiento' } as const
+const ROLES: Record<LegRole, string> = {
+  outbound: 'Ida', outbound2: 'Ida · 2.º billete', return: 'Vuelta', return2: 'Vuelta · 2.º billete', stay: 'Alojamiento',
+}
 const TOP_STAYS = 20
 
 /** «1 habitación · hotel o apartamento · nota 8+»: los filtros de una estancia (como `StayFilters.describe`). */

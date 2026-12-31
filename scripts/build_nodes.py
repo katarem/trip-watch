@@ -5,6 +5,8 @@
 
 - `stations.csv`: estaciones de alta velocidad, larga y media distancia de los horarios abiertos de Renfe (GTFS,
   https://data.renfe.com, CC BY 4.0), con el código de estación de Renfe. La población sale de su listado de estaciones.
+- `train_times.csv`: del mismo GTFS, los minutos del tren directo más rápido entre cada par de estaciones (el buscador
+  del mapa sabe así qué estaciones tienen tren directo y cuánto tarda, sin preguntar a ninguna web).
 - `stops.csv`: ciudades europeas con parada de la API pública de FlixBus. Código: `B` + el número de la ciudad.
 """
 from __future__ import annotations
@@ -21,7 +23,7 @@ from pathlib import Path
 import requests
 
 DATA = Path(__file__).resolve().parent.parent / "app" / "data"
-FIELDS = ["code", "name", "city", "city_code", "country", "keywords"]
+FIELDS = ["code", "name", "city", "city_code", "country", "keywords", "lat", "lon"]
 GTFS_URL = "https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip"
 STATIONS_URL = ("https://data.renfe.com/dataset/1146f3f1-e06d-477c-8f74-84f8d0668cf9/resource/"
                 "b22cd560-3a2b-45dd-a25d-2406941f6fcc/download/listado_completo_av_ld_md.csv")
@@ -39,6 +41,11 @@ def get(url: str, **params) -> requests.Response:
     r = requests.get(url, params=params, timeout=60, headers={"User-Agent": "trip-watch"})
     r.raise_for_status()
     return r
+
+
+def coord(value) -> str:
+    """Coordenada con 4 decimales (unos 10 m); vacía si falta."""
+    return f"{float(value):.4f}" if value not in (None, "") else ""
 
 
 def write(name: str, rows: list[dict]) -> None:
@@ -70,8 +77,38 @@ def stations() -> None:
         head = name.split("-")[0].strip()
         town = (towns.get(code) or (head if head in provinces else "")) if country == "ES" else ""
         rows[code] = {"code": code, "name": name, "city": town or name, "city_code": "",
-                      "country": country, "keywords": ""}
+                      "country": country, "keywords": "", "lat": coord(r["stop_lat"]), "lon": coord(r["stop_lon"])}
     write("stations.csv", sorted(rows.values(), key=lambda r: r["code"]))
+    train_times(archive, set(rows))
+
+
+def _minutes(clock: str) -> int:
+    """Minutos desde medianoche de una hora GTFS (pasa de 24:00 en los trenes nocturnos)."""
+    h, m, _s = clock.split(":")
+    return int(h) * 60 + int(m)
+
+
+def train_times(archive: zipfile.ZipFile, known: set[str]) -> None:
+    trains: dict[str, list[tuple[int, str, int, int]]] = {}
+    with archive.open("stop_times.txt") as raw:
+        for row in csv.DictReader(io.TextIOWrapper(raw, "utf-8-sig")):
+            r = {k.strip(): (v or "").strip() for k, v in row.items() if k}
+            if r["stop_id"] in known and r["arrival_time"] and r["departure_time"]:
+                trains.setdefault(r["trip_id"], []).append(
+                    (int(r["stop_sequence"]), r["stop_id"], _minutes(r["arrival_time"]), _minutes(r["departure_time"])))
+    best: dict[tuple[str, str], int] = {}
+    for calls in trains.values():
+        calls.sort()
+        for i, (_n, origin, _arrives, leaves) in enumerate(calls):
+            for _m, destination, arrives, _leaves in calls[i + 1:]:
+                minutes = arrives - leaves
+                if origin != destination and 0 < minutes < best.get((origin, destination), 10 ** 6):
+                    best[(origin, destination)] = minutes
+    with open(DATA / "train_times.csv", "w", encoding="utf-8", newline="") as f:
+        out = csv.writer(f, lineterminator="\n")
+        out.writerow(["origin", "destination", "minutes"])
+        out.writerows([o, d, m] for (o, d), m in sorted(best.items()))
+    print(f"train_times.csv: {len(best)}")
 
 
 def stops() -> None:
@@ -85,7 +122,9 @@ def stops() -> None:
                 plain = unicodedata.normalize("NFKD", c.get("slug") or "").replace("-", " ")
                 rows[c["id"]] = {"code": f"B{c['id']:04d}", "name": name, "city": name,
                                  "city_code": city if CAPITALS.get(city) == c["country"] else "",
-                                 "country": c["country"], "keywords": plain}
+                                 "country": c["country"], "keywords": plain,
+                                 "lat": coord((c.get("location") or {}).get("lat")),
+                                 "lon": coord((c.get("location") or {}).get("lon"))}
         offset += 1000
         if len(page) < 1000:
             break

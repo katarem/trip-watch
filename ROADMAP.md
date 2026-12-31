@@ -2,7 +2,7 @@
 
 Hacia dónde va el proyecto: de vigilar vuelos a encontrar **la forma más barata de llegar a un destino**, con cualquier transporte y con alojamiento incluido.
 
-**Versión actual:** 3.0.0 · El detalle de lo publicado está en [CHANGELOG.md](CHANGELOG.md).
+**Versión actual:** 3.1.0 · El detalle de lo publicado está en [CHANGELOG.md](CHANGELOG.md).
 
 Marca cada punto con `[x]` cuando esté publicado en una versión.
 
@@ -135,23 +135,36 @@ Los tres transportes salieron juntos: con lo que generalizaron la 1.9 y la 2.0 s
 
 ---
 
+## 3.1 — Buscador en el mapa (publicada en la 3.1.0)
+
+Adelanta la parte de la 4.0 que se puede hacer con un transbordo. Decisiones del usuario (2026-12-31): hasta un transbordo, accesos con tiempo y coste estimados, y «Vigilar» guarda la ruta elegida (no el origen y el destino).
+
+- [x] Elegir salida y destino en un mapa o escribiendo un sitio, sin saber de aeropuertos
+- [x] El viaje más barato, el más rápido y el más equilibrado, con todos los transportes o solo los elegidos
+- [x] Un transbordo con billetes independientes, margen de enlace y aviso visible
+- [x] Accesos estimados en el total; la ruta pintada en el mapa, paso a paso
+- [x] Vigilar la ruta elegida, con histórico y avisos
+
+---
+
 ## 4.0 — Viajes sin límites
 
 Llegar del origen al destino al menor precio, sin importar el transporte.
 
 ### Viajes entre ciudades
-- [ ] Un viaje va de ciudad a ciudad, no de aeropuerto a aeropuerto
-- [ ] Elegir qué transportes se permiten (avión, tren, barco, bus)
+- [x] Un viaje va de punto a punto del mapa, no de aeropuerto a aeropuerto (3.1)
+- [x] Elegir qué transportes se permiten (avión, tren, barco, bus)
 - [ ] Alojamiento opcional, como en la 2.1
 
 ### Rutas con transbordos
-- [ ] Propuesta de 2 a 5 ciudades intermedias según la cobertura conocida de los proveedores
-- [ ] Los tramos se crean como vigilancias internas (sin que el usuario las gestione)
-- [ ] Combinación por precio respetando horas: tiempo mínimo de transbordo y desplazamiento dentro de la ciudad (aeropuerto → estación)
-- [ ] Aviso visible de que los billetes son independientes (perder un tramo no protege el siguiente)
-- [ ] Límite de peticiones por ronda para que los tramos internos no disparen los bloqueos
+- [ ] Más de un transbordo: propuesta de 2 a 5 ciudades intermedias según la cobertura conocida de los proveedores
+- [x] Los tramos se crean como vigilancias internas (sin que el usuario las gestione)
+- [x] Combinación por precio respetando horas: tiempo mínimo de transbordo y desplazamiento dentro de la ciudad (aeropuerto → estación)
+- [x] Aviso visible de que los billetes son independientes (perder un tramo no protege el siguiente)
+- [x] Límite de peticiones por búsqueda y ronda para que los tramos internos no disparen los bloqueos
 
 ### Panel y avisos
-- [ ] Vista de la ruta con cada tramo, horas, transporte y precio
-- [ ] Avisos con la ruta completa y el desglose por tramo
-- [ ] **Mapa** (Google Maps, OpenStreetMap/Leaflet o similar; lo pidió el usuario el 2026-10-15): los lugares de cada viaje, las rutas pintadas en la web y el destino del alojamiento elegido sobre el mapa en vez de en texto libre
+- [x] Vista de la ruta con cada tramo, horas, transporte y precio
+- [x] Avisos con la ruta completa y el desglose por tramo
+- [x] **Mapa** (OpenStreetMap con Leaflet, 3.1): elegir los puntos y ver la ruta
+- [ ] El destino del alojamiento elegido sobre el mapa en vez de en texto libre

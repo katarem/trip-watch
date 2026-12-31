@@ -4,7 +4,8 @@ import { useEffect, useRef } from 'react'
 import { toast } from 'sonner'
 import { ApiError, get } from './client'
 import type {
-  AdminUser, Channel, ChannelDetail, Charts, DebugFile, KindKey, Me, Meta, Place, Provider, ProvidersData, Run, Series,
+  AdminUser, Channel, ChannelDetail, Charts, DebugFile, KindKey, Me, Meta, Place, Provider, ProvidersData, RouteSearch,
+  Run, Series,
   SettingsData, Status, TripCard, TripCombo, TripDetail, User, UserAlert, WatchDetail,
 } from './types'
 
@@ -28,6 +29,8 @@ export const keys = {
   settings: ['settings'] as const,
   debug: ['debug'] as const,
   places: (q: string, kind: string) => ['places', kind, q] as const,
+  locatedPlaces: (q: string) => ['places', 'located', q] as const,
+  routeSearch: (id: string) => ['route-search', id] as const,
   providers: ['providers'] as const,
   provider: (key: string) => ['providers', key] as const,
 }
@@ -154,6 +157,29 @@ export const usePlaces = (q: string, kind: KindKey = 'flight') =>
     staleTime: Infinity,
     placeholderData: keepPreviousData,
   })
+
+/** Autocompletado de sitios del catálogo con coordenadas, de cualquier transporte (buscador del mapa). */
+export const useLocatedPlaces = (q: string) =>
+  useQuery({
+    queryKey: keys.locatedPlaces(q),
+    queryFn: async () => (await get<{ places: Place[] }>(`/places?q=${encodeURIComponent(q)}&limit=6&located=1`)).places,
+    enabled: q.trim().length > 0,
+    staleTime: Infinity,
+    placeholderData: keepPreviousData,
+  })
+
+/** Una búsqueda de rutas: se consulta a menudo mientras corre (los resultados van llegando) y deja de hacerlo al acabar. */
+export const useRouteSearch = (id: string) =>
+  useQuery({
+    queryKey: keys.routeSearch(id),
+    queryFn: async () => (await get<{ search: RouteSearch }>(`/route-search/${encodeURIComponent(id)}`)).search,
+    enabled: !!id,
+    // Con la búsqueda caducada (404) no se insiste; un corte de red pasajero sí se reintenta.
+    refetchInterval: (q) => (q.state.data?.status === 'running' && !isGone(q.state.error) ? 1500 : false),
+    retry: (n, e) => !isGone(e) && n < 3,
+  })
+
+const isGone = (e: unknown) => e instanceof ApiError && e.status === 404
 
 export const useProvidersAdmin = () =>
   useQuery({ queryKey: keys.providers, queryFn: () => get<ProvidersData>('/providers') })

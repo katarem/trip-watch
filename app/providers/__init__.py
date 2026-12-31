@@ -10,7 +10,7 @@ from urllib.parse import quote
 
 from .. import places
 from .base import (
-    COVERAGE_LABELS, ApiProvider, CalendarProvider, DayPrice, Provider, ProviderBlocked, ProviderError, ProviderTimeout,
+    BUDGET, COVERAGE_LABELS, ApiProvider, Budget, BudgetExhausted, CalendarProvider, DayPrice, Provider, ProviderBlocked, ProviderError, ProviderTimeout,
 )
 
 PROVIDERS: dict[str, Provider] = {}
@@ -43,5 +43,5 @@ def stay_link_for(provider_key: str, destination: str, checkin: date, nights: in
 
 
 __all__ = ["COVERAGE_LABELS", "PROVIDERS", "ApiProvider", "CalendarProvider", "DayPrice", "Provider",
-           "ProviderBlocked", "ProviderError", "ProviderTimeout", "airports", "link_for", "ordered", "routes",
+           "BUDGET", "Budget", "BudgetExhausted", "ProviderBlocked", "ProviderError", "ProviderTimeout", "airports", "link_for", "ordered", "routes",
            "stay_link_for"]

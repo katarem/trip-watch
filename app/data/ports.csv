@@ -1,36 +1,36 @@
-code,name,city,city_code,country,keywords
-ESTCI,Santa Cruz de Tenerife,Tenerife,TCI,ES,
-ESCRT,Los Cristianos,Tenerife,TCI,ES,Arona
-ESLPA,Las Palmas de Gran Canaria,Gran Canaria,,ES,Puerto de la Luz
-ESAGA,Agaete,Gran Canaria,,ES,Puerto de las Nieves
-ESACE,Arrecife,Lanzarote,,ES,
-ESQLY,Playa Blanca,Lanzarote,,ES,
-ESPRO,Puerto del Rosario,Fuerteventura,,ES,
-ESQFU,Corralejo,Fuerteventura,,ES,
-ESMJB,Morro Jable,Fuerteventura,,ES,Morrojable
-ESSPC,Santa Cruz de La Palma,La Palma,,ES,
-ESVDE,Valverde (La Estaca),El Hierro,,ES,
-ESGMR,San Sebastián de La Gomera,La Gomera,,ES,
-ESPSA,Playa de Santiago,La Gomera,,ES,
-ESVGR,Valle Gran Rey,La Gomera,,ES,
-ESHUV,Huelva,Huelva,,ES,
-ESCAD,Cádiz,Cádiz,,ES,
-ESALG,Algeciras,Algeciras,,ES,
-ESTRF,Tarifa,Tarifa,,ES,
-ESCEU,Ceuta,Ceuta,,ES,
-ESMLN,Melilla,Melilla,,ES,
-ESAGP,Málaga,Málaga,,ES,
-ESMOT,Motril,Motril,,ES,Granada
-ESLEI,Almería,Almería,,ES,
-ESDNA,Dénia,Dénia,,ES,Denia
-ESVLC,Valencia,Valencia,,ES,
-ESBCN,Barcelona,Barcelona,,ES,
-ESPMI,Palma,Mallorca,,ES,Palma de Mallorca
-ESALC,Alcúdia,Mallorca,,ES,Alcudia
-ESIBZ,Ibiza,Ibiza,,ES,Eivissa
-ESFOR,Formentera (La Savina),Formentera,,ES,
-ESMAH,Maó,Menorca,,ES,Mahón Mahon
-ESCIU,Ciutadella,Menorca,,ES,Ciudadela
-MAPTM,Tánger Med,Tánger,,MA,Tanger
-MATNG,Tánger Ciudad,Tánger,,MA,Tanger Ville
-MANDR,Nador,Nador,,MA,
+code,name,city,city_code,country,keywords,lat,lon
+ESTCI,Santa Cruz de Tenerife,Tenerife,TCI,ES,,28.4722,-16.2410
+ESCRT,Los Cristianos,Tenerife,TCI,ES,Arona,28.0480,-16.7170
+ESLPA,Las Palmas de Gran Canaria,Gran Canaria,,ES,Puerto de la Luz,28.1420,-15.4225
+ESAGA,Agaete,Gran Canaria,,ES,Puerto de las Nieves,28.0997,-15.7106
+ESACE,Arrecife,Lanzarote,,ES,,28.9690,-13.5300
+ESQLY,Playa Blanca,Lanzarote,,ES,,28.8590,-13.8320
+ESPRO,Puerto del Rosario,Fuerteventura,,ES,,28.4960,-13.8560
+ESQFU,Corralejo,Fuerteventura,,ES,,28.7420,-13.8620
+ESMJB,Morro Jable,Fuerteventura,,ES,Morrojable,28.0500,-14.3610
+ESSPC,Santa Cruz de La Palma,La Palma,,ES,,28.6780,-17.7660
+ESVDE,Valverde (La Estaca),El Hierro,,ES,,27.7820,-17.9010
+ESGMR,San Sebastián de La Gomera,La Gomera,,ES,,28.0880,-17.1090
+ESPSA,Playa de Santiago,La Gomera,,ES,,28.0260,-17.1960
+ESVGR,Valle Gran Rey,La Gomera,,ES,,28.0800,-17.3320
+ESHUV,Huelva,Huelva,,ES,,37.2430,-6.9510
+ESCAD,Cádiz,Cádiz,,ES,,36.5360,-6.2890
+ESALG,Algeciras,Algeciras,,ES,,36.1310,-5.4390
+ESTRF,Tarifa,Tarifa,,ES,,36.0110,-5.6040
+ESCEU,Ceuta,Ceuta,,ES,,35.8930,-5.3120
+ESMLN,Melilla,Melilla,,ES,,35.2920,-2.9350
+ESAGP,Málaga,Málaga,,ES,,36.7140,-4.4170
+ESMOT,Motril,Motril,,ES,Granada,36.7230,-3.5230
+ESLEI,Almería,Almería,,ES,,36.8330,-2.4680
+ESDNA,Dénia,Dénia,,ES,Denia,38.8430,0.1120
+ESVLC,Valencia,Valencia,,ES,,39.4530,-0.3180
+ESBCN,Barcelona,Barcelona,,ES,,41.3690,2.1840
+ESPMI,Palma,Mallorca,,ES,Palma de Mallorca,39.5560,2.6260
+ESALC,Alcúdia,Mallorca,,ES,Alcudia,39.8370,3.1370
+ESIBZ,Ibiza,Ibiza,,ES,Eivissa,38.9090,1.4400
+ESFOR,Formentera (La Savina),Formentera,,ES,,38.7340,1.4170
+ESMAH,Maó,Menorca,,ES,Mahón Mahon,39.8900,4.2680
+ESCIU,Ciutadella,Menorca,,ES,Ciudadela,39.9880,3.8260
+MAPTM,Tánger Med,Tánger,,MA,Tanger,35.8850,-5.4960
+MATNG,Tánger Ciudad,Tánger,,MA,Tanger Ville,35.7890,-5.8050
+MANDR,Nador,Nador,,MA,,35.2830,-2.9260

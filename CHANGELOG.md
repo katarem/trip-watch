@@ -1,5 +1,26 @@
 # Cambios
 
+## 3.1.0 — 2026-12-31
+
+**Buscador en el mapa.** Eliges de dónde sales y a dónde vas en un mapa (o escribiendo un sitio) y la app averigua qué coger y dónde: ya no hace falta saber de aeropuertos ni estaciones. El formulario de siempre sigue ahí para hacerlo a mano.
+
+### Añadido
+- **Tres resultados**: el viaje **más barato**, el **más rápido** y el **más equilibrado** (lo mejor en precio y tiempo a la vez), con cualquier transporte o solo con los que marques, de ida y vuelta o solo ida.
+- **Hasta un transbordo** entre transportes distintos (un tren a Madrid y allí un avión, un vuelo a Tenerife y un barco a Agaete…). Son **billetes independientes** y se avisa de ello. Con las horas de las dos webs se respeta un margen para el enlace; si alguna no las da, el enlace sale «sin confirmar».
+- **Accesos estimados** en tiempo y dinero desde tu punto hasta la estación, el puerto o el aeropuerto, y del de llegada a tu destino. Van en el total, aparte de los billetes. Entre islas nunca se cuenta un trayecto por tierra.
+- **Vigilar** un resultado: guarda esa ruta como un viaje, con los precios ya encontrados, su histórico y sus avisos (un enlace por billete). El precio máximo es de puerta a puerta, con los accesos. Al editarlo se cambian las reglas, los viajeros o el alojamiento; para otra ruta, otra búsqueda.
+- **Coordenadas** de aeropuertos, estaciones, puertos y paradas, y la duración de los trenes directos según los horarios abiertos de Renfe.
+
+### Privacidad
+- El mapa y las direcciones son de OpenStreetMap: tu navegador le pide las imágenes del mapa, y el servidor le envía a su buscador (Nominatim) el texto que buscas o el punto que tocas. Al escribir solo se mira el catálogo propio.
+
+### Límites
+- Cada búsqueda hace como mucho 85 peticiones a cada web. FlixBus y Fred. Olsen dan un día por petición: al buscar solo se miran 7 días de cada trayecto (al vigilar, más).
+- Casi ninguna web da las horas, así que muchas duraciones son estimadas.
+
+### Al actualizar
+- Migración `0011` (automática): `trips.route` y dos papeles de tramo nuevos. Los viajes que ya tenías no cambian.
+
 ## 3.0.0 — 2026-12-30
 
 **Barcos, trenes y buses.** Un viaje puede ir en avión, barco, tren o bus: lo eliges al crearlo, y todo lo demás (ida y vuelta, alojamiento, viajeros, reglas y avisos) funciona igual.

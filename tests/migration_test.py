@@ -143,6 +143,39 @@ def main():
               f"VALUES ({alone}, '2026-10-01T08:00:00', '2026-11-01', '2026-11-04', 200, NULL, 200)")
     c.execute(f"INSERT INTO stay_queries VALUES ({legs['stay']['id']}, 'casas', '2026-11-01', 3, '2026-10-01T08:00:00')")
     c.commit()
+    # --- 0011: un viaje del buscador del mapa con transbordo; bajar a 0010 lo quita (con sus cuatro billetes)
+    def ticket(kind, origin, destination):
+        return {**stay_leg, "name": f"{origin} → {destination}", "kind": kind, "origin": origin, "destination": destination,
+                "providers": ["x"], "filters": None, "max_stops": 0}
+
+    points = '{"from": {"label": "Sevilla", "lat": 37.4, "lon": -6.0}, "to": {"label": "Agaete", "lat": 28.1, "lon": -15.7}}'
+    base = {"min_nights": 2, "max_nights": 3, "date_from": None, "date_to": None, "max_total": None, "discount_pct": 30,
+            "enabled": True, "route": points}
+    with db.connect() as con:
+        linked = db.create_trip(con, 1, {**base, "name": "Con transbordo", "outbound": ticket("flight", "SVQ", "TFN"),
+                                         "outbound2": ticket("ship", "ESTCI", "ESAGA"), "return": ticket("ship", "ESAGA", "ESTCI"),
+                                         "return2": ticket("flight", "TFN", "SVQ")})
+        straight = db.create_trip(con, 1, {**base, "name": "Directo", "outbound": ticket("flight", "SVQ", "TFN")})
+        legs11 = db.trip_legs(con, linked)
+        check(list(legs11) == ["outbound", "outbound2", "return", "return2"] and db.get_trip(con, linked)["route"] == points,
+              "0011: un viaje con ruta y dos billetes por sentido")
+    c.execute("INSERT INTO prices(watch_id, provider, flight_date, price, currency, checked_at) "
+              f"VALUES ({legs11['return2']['id']}, 'x', '2026-11-01', 50, 'EUR', '2026-10-01T08:00:00')")
+    c.execute("INSERT INTO trip_channels VALUES (?, 1)", (linked,))
+    c.execute("INSERT INTO trip_alerts(trip_id, out_date, ret_date, total, sent_at) VALUES (?, '2026-11-01', NULL, 50, 'x')", (linked,))
+    c.commit()
+    n_prices = counts()["prices"]
+    migrate("0010", down=True)
+    check(c.execute("SELECT name FROM trips WHERE id IN (?, ?)", (linked, straight)).fetchall() == [("Directo",)]
+          and "route" not in {r[1] for r in c.execute("PRAGMA table_info(trips)")} and counts()["prices"] == n_prices - 1
+          and c.execute("SELECT count(*) FROM watches WHERE role IN ('outbound2', 'return2')").fetchone()[0] == 0
+          and c.execute("PRAGMA foreign_key_check").fetchall() == [],
+          "downgrade a 0010 quita los viajes con transbordo sin dejar huérfanos; el directo se queda")
+    migrate("head")
+    c.execute("PRAGMA foreign_keys=ON")  # `migrate` las deja apagadas en su conexión
+    c.execute("DELETE FROM trips WHERE id = ?", (straight,))
+    c.commit()
+    c.execute("PRAGMA foreign_keys=OFF")
     migrate("0009", down=True)
     tables = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
     cols = {r[1] for r in c.execute("PRAGMA table_info(trips)")}

@@ -1,1007 +1,1007 @@
-code,name,city,city_code,country,keywords
-01003,Arahal,Arahal,,ES,
-01005,Marchena,Marchena,,ES,
-01007,Osuna,Osuna,,ES,
-01009,Pedrera,Pedrera,,ES,
-02002,Puente Genil-Herrera,Puente Genil,,ES,
-02003,Antequera-Santa Ana,Antequera,,ES,
-02030,Antequera AV,Antequera AV,,ES,
-03001,Mengíbar-Artichuela,Mengíbar,,ES,
-03100,Jaén,Jaén,,ES,
-03208,Cuenca-Fernando Zóbel,Cuenca,,ES,
-03213,Requena-Utiel,Requena,,ES,
-03216,València-Joaquín Sorolla,Valencia,,ES,
-03309,Villena Alta Velocidad,Villena,,ES,
-03410,Elche/Elx AV,Elche/Elx,,ES,
-03412,Callosa de Segura-Cox,Callosa de Segura-Cox,,ES,
-04007,Guadalajara-Yebes,Guadalajara,,ES,
-04040,Zaragoza Delicias,Zaragoza Delicias,,ES,
-04104,Camp de Tarragona,Tarragona,,ES,
-04307,Figueres-Vilafant,Figueres,,ES,
-05000,Granada,Granada,,ES,
-05012,Loja,Loja,,ES,
-05102,San Xoán,San Xoán,,ES,
-05103,Santa Icía,Santa Icía,,ES,
-05104,Virxe Do Mar,Virxe Do Mar,,ES,
-05105,Piñeiros,Piñeiros,,ES,
-05106,O Ponto,O Ponto,,ES,
-05107,Xuvia,Xuvia,,ES,
-05108,O Alto Do Castiñeiro,O Alto Do Castiñeiro,,ES,
-05109,Ferrerías,Ferrerías,,ES,
-05111,Sedes,Sedes,,ES,
-05113,Pedroso de Narón,Pedroso de Narón,,ES,
-05115,San Sadurniño,San Sadurniño,,ES,
-05117,Lamas,Lamas,,ES,
-05119,Apalla,Apalla,,ES,
-05121,Moeche,Moeche,,ES,
-05123,Labacengos,Labacengos,,ES,
-05125,Entrambarrías,Entrambarrías,,ES,
-05127,Cerdido,Cerdido,,ES,
-05129,A Cuqueira,A Cuqueira,,ES,
-05131,Santa María de Mera,Santa María de Mera,,ES,
-05133,Ponte Mera,Ponte Mera,,ES,
-05135,San Clodio,San Clodio,,ES,
-05137,Senra,Senra,,ES,
-05139,Ortigueira,Ortigueira,,ES,
-05141,Espasante,Espasante,,ES,
-05143,Loiba,Loiba,,ES,
-05145,O Barqueiro,O Barqueiro,,ES,
-05147,O Vicedo,O Vicedo,,ES,
-05149,Mosende,Mosende,,ES,
-05151,Folgueiro,Folgueiro,,ES,
-05153,Covas de Viveiro,Covas de Viveiro,,ES,
-05155,Viveiro,Viveiro,,ES,
-05156,Viveiro Apeadero,Viveiro Apeadero,,ES,
-05157,Xuances,Xuances,,ES,
-05159,Xove Pobo,Xove Pobo,,ES,
-05161,Xove,Xove,,ES,
-05163,Lago,Lago,,ES,
-05165,Bidueiros,Bidueiros,,ES,
-05167,San Cibrao,San Cibrao,,ES,
-05169,Madeiro,Madeiro,,ES,
-05171,Burela,Burela,,ES,
-05173,Cangas de Foz,Cangas de Foz,,ES,
-05175,Nois,Nois,,ES,
-05177,Fazouro,Fazouro,,ES,
-05179,Marzán,Marzán,,ES,
-05181,Foz,Foz,,ES,
-05183,Barreiros,Barreiros,,ES,
-05185,Reinante,Reinante,,ES,
-05187,Esteiro,Esteiro,,ES,
-05189,Os Castros,Os Castros,,ES,
-05191,Rinlo,Rinlo,,ES,
-05193,Ribadeo,Ribadeo,,ES,
-05197,Vegadeo Pueblo,Vegadeo Pueblo,,ES,
-05199,Vilavedelle,Vilavedelle,,ES,
-05239,Santianes,Santianes,,ES,
-05241,Los Cabos,Los Cabos,,ES,
-05243,Muros del Nalón,Muros del Nalón,,ES,
-05244,El Pito Piñera,El Pito Piñera,,ES,
-05245,Cudillero,Cudillero,,ES,
-05247,Villademar,Villademar,,ES,
-05249,La Magdalena,La Magdalena,,ES,
-05251,San Martín de Luiña,San Martín de Luiña,,ES,
-05253,San Cosme,San Cosme,,ES,
-05255,Soto de Luiña,Soto de Luiña,,ES,
-05257,Valdredo,Valdredo,,ES,
-05259,Novellana,Novellana,,ES,
-05261,Santa Marina,Santa Marina,,ES,
-05263,Ballota,Ballota,,ES,
-05265,Tablizo,Tablizo,,ES,
-05267,Cadavedo,Cadavedo,,ES,
-05269,San Cristóbal,San Cristóbal,,ES,
-05271,Canero,Canero,,ES,
-05273,Barcia,Barcia,,ES,
-05275,Luarca,Luarca,,ES,
-05277,Otur,Otur,,ES,
-05279,Villapedre,Villapedre,,ES,
-05281,Piñera-Villaoril,Piñera-Villaoril,,ES,
-05283,Navia,Navia,,ES,
-05285,Medal,Medal,,ES,
-05287,Loza,Loza,,ES,
-05289,Cartavio,Cartavio,,ES,
-05291,La Caridad,La Caridad,,ES,
-05293,Tapia,Tapia,,ES,
-05295,Tol,Tol,,ES,
-05297,Las Campas de Castropol,Las Campas de Castropol,,ES,
-05299,Castropol,Castropol,,ES,
-05300,Vallobín,Vallobín,,ES,
-05301,Argañosa-Lavapiés,Argañosa-Lavapiés,,ES,
-05302,Las Campas,Las Campas,,ES,
-05303,Las Mazas,Las Mazas,,ES,
-05304,San Claudio,San Claudio,,ES,
-05306,San Pedro de Nora,San Pedro de Nora,,ES,
-05308,Soto Udrión,Soto Udrión,,ES,
-05311,Trubia,Trubia,,ES,
-05313,Santa María de Grado,Santa María de Grado,,ES,
-05315,Vega de Anzo,Vega de Anzo,,ES,
-05316,Peñaflor de Grado,Peñaflor de Grado,,ES,
-05317,Grado,Grado,,ES,
-05319,Sandiche,Sandiche,,ES,
-05320,Aces,Aces,,ES,
-05321,San Román,San Román,,ES,
-05323,Beifar,Beifar,,ES,
-05325,Pravia,Pravia,,ES,
-05451,Bilbao la Concordia,Bilbao la Concordia,,ES,
-05455,Basurto Hospital,Basurto Hospital,,ES,
-05457,Zorrotza Zorrozgoiti,Zorrotza Zorrozgoiti,,ES,
-05459,Santa Águeda,Santa Águeda,,ES,
-05460,Kastrexana,Kastrexana,,ES,
-05461,Irauregui,Irauregui,,ES,
-05463,Zaramillo,Zaramillo,,ES,
-05465,La Quadra,La Quadra,,ES,
-05467,Sodupe,Sodupe,,ES,
-05469,Artxube,Artxube,,ES,
-05470,Lambarri,Lambarri,,ES,
-05471,Güeñes,Güeñes,,ES,
-05473,Aranguren,Aranguren,,ES,
-05474,Aranguren-Apeadero,Aranguren-Apeadero,,ES,
-05475,Zalla,Zalla,,ES,
-05477,Colegio,Colegio,,ES,
-05479,Ibarra,Ibarra,,ES,
-05481,La Herrera,La Herrera,,ES,
-05483,Balmaseda,Balmaseda,,ES,
-05484,Mimetiz,Mimetiz,,ES,
-05487,Traslaviña,Traslaviña,,ES,
-05489,Artzentales,Artzentales,,ES,
-05493,Villaverde de Trucios,Villaverde de Trucios,,ES,
-05497,Karrantza,Karrantza,,ES,
-05504,Parque Principado,Parque Principado,,ES,
-05505,Colloto,Colloto,,ES,
-05507,Meres,Meres,,ES,
-05508,Fonciello,Fonciello,,ES,
-05509,El Berrón,El Berrón,,ES,
-05511,La Carrera de Siero,La Carrera de Siero,,ES,
-05513,Pola de Siero,Pola de Siero,,ES,
-05515,Los Corros,Los Corros,,ES,
-05517,Lieres,Lieres,,ES,
-05521,El Remedio,El Remedio,,ES,
-05522,Llames,Llames,,ES,
-05523,Nava,Nava,,ES,
-05525,Fuente Santa de Nava,Fuente Santa de Nava,,ES,
-05527,Ceceda,Ceceda,,ES,
-05529,Carancos,Carancos,,ES,
-05531,Pintueles,Pintueles,,ES,
-05533,Infiesto,Infiesto,,ES,
-05534,Infiesto Apeadero,Infiesto Apeadero,,ES,
-05535,Villamayor,Villamayor,,ES,
-05537,Sebares,Sebares,,ES,
-05539,Soto de Dueñas,Soto de Dueñas,,ES,
-05541,Ozanes,Ozanes,,ES,
-05542,Policlínico,Policlínico,,ES,
-05543,Arriondas,Arriondas,,ES,
-05545,Fuentes,Fuentes,,ES,
-05547,Toraño,Toraño,,ES,
-05549,Cuevas,Cuevas,,ES,
-05551,Llovio,Llovio,,ES,
-05553,Ribadesella,Ribadesella,,ES,
-05555,Camango,Camango,,ES,
-05557,Belmonte de Pría,Belmonte de Pría,,ES,
-05559,Nueva,Nueva,,ES,
-05561,Villahormes,Villahormes,,ES,
-05563,Posada,Posada,,ES,
-05565,Balmori,Balmori,,ES,
-05567,Celorio,Celorio,,ES,
-05569,Poo,Poo,,ES,
-05571,Llanes,Llanes,,ES,
-05573,San Roque del Acebal,San Roque del Acebal,,ES,
-05575,Vidiago,Vidiago,,ES,
-05577,Pendueles,Pendueles,,ES,
-05579,Colombres,Colombres,,ES,
-05602,Valdecilla la Marga,Valdecilla la Marga,,ES,
-05621,Torrelavega-Centro,Torrelavega-Centro,,ES,
-05623,Puente San Miguel,Puente San Miguel,,ES,
-05637,Cabezón de la Sal,Cabezón de la Sal,,ES,
-05641,Treceño,Treceño,,ES,
-05643,Roiz,Roiz,,ES,
-05644,El Barcenal,El Barcenal,,ES,
-05645,San Vicente de la Barquera,San Vicente de la Barquera,,ES,
-05647,Pesués,Pesués,,ES,
-05649,Unquera,Unquera,,ES,
-05651,Nueva Montaña,Nueva Montaña,,ES,
-05652,Valle Real,Valle Real,,ES,
-05655,Maliaño Vidriera,Maliaño Vidriera,,ES,
-05657,Astillero,Astillero,,ES,
-05661,Heras,Heras,,ES,
-05663,Orejo,Orejo,,ES,
-05672,Puente Agüero,Puente Agüero,,ES,
-05673,Villaverde de Pontones,Villaverde de Pontones,,ES,
-05675,Hoz de Anero,Hoz de Anero,,ES,
-05677,Beranga,Beranga,,ES,
-05679,Gama,Gama,,ES,
-05681,Cicero,Cicero,,ES,
-05683,Treto,Treto,,ES,
-05685,Limpias,Limpias,,ES,
-05687,Marrón,Marrón,,ES,
-05689,Udalla,Udalla,,ES,
-05691,Gibaja,Gibaja,,ES,
-05721,Arla Berrón,Arla Berrón,,ES,
-05722,Ungo Nava,Ungo Nava,,ES,
-05724,Mercadillo Villasana,Mercadillo Villasana,,ES,
-05727,Cadagua,Cadagua,,ES,
-05730,Bercedo-Montija,Bercedo-Montija,,ES,
-05731,Quintana de los Prados,Quintana de los Prados,,ES,
-05732,Espinosa de los Monteros,Espinosa de los Monteros,,ES,
-05733,Redondo,Redondo,,ES,
-05734,Sotoscueva,Sotoscueva,,ES,
-05735,Pedrosa,Pedrosa,,ES,
-05736,Dosante Cidad,Dosante Cidad,,ES,
-05737,Robredo Ahedo,Robredo Ahedo,,ES,
-05738,Soncillo,Soncillo,,ES,
-05739,Cabañas de Virtus,Cabañas de Virtus,,ES,
-05740,Arija,Arija,,ES,
-05741,Llano,Llano,,ES,
-05742,Las Rozas de Valdearroyo,Las Rozas de Valdearroyo,,ES,
-05743,Montes Claros,Montes Claros,,ES,
-05744,Los Carabeos,Los Carabeos,,ES,
-05747,Cillamayor,Cillamayor,,ES,
-05748,Salinas de Pisuerga,Salinas de Pisuerga,,ES,
-05749,Vado-Cervera,Vado-Cervera,,ES,
-05750,Castrejón de la Peña,Castrejón de la Peña,,ES,
-05751,Villaverde Tarilonte,Villaverde Tarilonte,,ES,
-05752,Santibáñez de la Peña,Santibáñez de la Peña,,ES,
-05753,Guardo Apeadero,Guardo Apeadero,,ES,
-05754,Guardo,Guardo,,ES,
-05755,La Llama de la Guzpeña,La Llama de la Guzpeña,,ES,
-05756,La Espina,La Espina,,ES,
-05757,Valcuende,Valcuende,,ES,
-05758,Puente Almuhey,Puente Almuhey,,ES,
-05759,Prado de la Guzpeña,Prado de la Guzpeña,,ES,
-05760,Valle de las Casas,Valle de las Casas,,ES,
-05761,Cistierna,Cistierna,,ES,
-05763,La Ercina,La Ercina,,ES,
-05766,Boñar,Boñar,,ES,
-05767,La Vecilla,La Vecilla,,ES,
-05770,Matallana,Matallana,,ES,
-05776,San Feliz,San Feliz,,ES,
-05778,Feve-León,Feve-León,,ES,
-05790,Sorriba,Sorriba,,ES,
-05799,Cerezal de la Guzpeña,Cerezal de la Guzpeña,,ES,
-05803,La Asunción Universidad,La Asunción Universidad,,ES,
-06002,Alhama de Murcia,Alhama de Murcia,,ES,
-06003,Totana,Totana,,ES,
-06006,Lorca-Sutullena,Lorca-Sutullena,,ES,
-07004,Águilas,Águilas,,ES,
-08004,Segovia-Guiomar,Segovia,,ES,
-08223,Vigo Urzaiz,Vigo,,ES,
-08224,Redondela AV,Redondela,,ES,
-08240,Medina del Campo AV,Medina del Campo,,ES,
-08247,Sanabria AV,Palacios de Sanabria,,ES,
-08251,A Gudiña-Porta de Galicia,A Gudiña-Porta de Galicia,,ES,
-10000,Madrid-Príncipe Pío,Madrid,,ES,
-10001,Aravaca,Aravaca,,ES,
-10002,Pozuelo,Pozuelo,,ES,
-10005,Las Rozas,Las Rozas,,ES,
-10100,Pinar de las Rozas,Pinar de las Rozas,,ES,
-10101,Las Matas,Las Matas,,ES,
-10103,Torrelodones,Torrelodones,,ES,
-10104,Galapagar-La Navata,Galapagar-La Navata,,ES,
-10200,Villalba de Guadarrama,Villalba de Guadarrama,,ES,
-10201,San Yago,San Yago,,ES,
-10202,Las Zorreras-Navalquejigo,Las Zorreras-Navalquejigo,,ES,
-10203,El Escorial,El Escorial,,ES,
-10204,Zarzalejo,Zarzalejo,,ES,
-10205,Robledo de Chavela,Robledo de Chavela,,ES,
-10206,Santa María de la Alameda-Peguerinos,Santa María de la Alameda,,ES,
-10207,Las Navas del Marqués,"Navas del Marqués, Las",,ES,
-10208,Navalperal,Navalperal de Pinares,,ES,
-10209,El Pimpollar,Santa María de la Alameda,,ES,
-10300,Herradón-La Cañada,Herradón de Pinares,,ES,
-10302,Guimorcondo,Tornadizos de Ávila,,ES,
-10400,Ávila,Ávila,,ES,
-10409,Arévalo,Arévalo,,ES,
-10500,Medina del Campo,Medina del Campo,,ES,
-10501,Pozaldez,Pozaldez,,ES,
-10502,Matapozuelos,Matapozuelos,,ES,
-10503,Valdestillas,Valdestillas,,ES,
-10504,Viana,Viana de Cega,,ES,
-10600,Valladolid-Campo Grande,Valladolid,,ES,
-10602,Cabezón del Pisuerga,Cabezón de Pisuerga,,ES,
-10603,Corcos-Aguilarejo,Corcos,,ES,
-10604,Cubillas de Santa Marta,Cubillas de Santa Marta,,ES,
-10605,Dueñas,Dueñas,,ES,
-10610,Valladolid Universidad,Valladolid,,ES,
-11000,Venta de Baños,Venta de Baños,,ES,
-11004,Magaz,Magaz de Pisuerga,,ES,
-11006,Quintana del Puente,Quintana del Puente,,ES,
-11009,Villaquirán,Villaquirán de los Infantes,,ES,
-11014,Burgos-Rosa Manzano,Burgos,,ES,
-11109,Briviesca,Briviesca,,ES,
-11111,Pancorbo,Pancorbo,,ES,
-11200,Miranda de Ebro,Miranda de Ebro,,ES,
-11203,Manzanos,Ribera Baja/Erribera Beitia,,ES,
-11204,La Puebla de Arganzón,Condado de Treviño,,ES,
-11205,Nanclares-Langraiz,Iruña Oka/Iruña de Oca,,ES,
-11208,Vitoria-Gasteiz,Vitoria-Gasteiz,,ES,
-11210,Alegría-Dulantzi,Alegría-Dulantzi,,ES,
-11212,Agurain-Salvatierra de Álava,Salvatierra/Agurain,,ES,
-11213,Araia,Arraia-Maeztu,,ES,
-11300,Altsasu,Altsasu/Alsasua,,ES,
-11305,Brinkola,Brinkola,,ES,
-11306,Legazpi,Legazpi,,ES,
-11400,Zumarraga,Zumarraga,,ES,
-11402,Ormáiztegui,Ormáiztegui,,ES,
-11404,Beasain,Beasain,,ES,
-11405,Ordizia,Ordizia,,ES,
-11500,Tolosa,Tolosa,,ES,
-11501,Tolosa-Centro,Tolosa-Centro,,ES,
-11503,Billabona-Zizurkil,Billabona-Zizurkil,,ES,
-11504,Andoain-Centro,Andoain-Centro,,ES,
-11507,Hernani-Erdia,Hernani-Erdia,,ES,
-11511,San Sebastián-Donostia,San Sebastián-Donostia,,ES,
-11515,Pasaia,Pasaia,,ES,
-11516,Lezo-Rentería,Lezo-Rentería,,ES,
-11600,Irun,Irun,,ES,
-12001,Los Negrales,Los Negrales,,ES,
-12002,Alpedrete,Alpedrete,,ES,
-12004,Collado Mediano,Collado Mediano,,ES,
-12005,Los Molinos-Guadarrama,Los Molinos-Guadarrama,,ES,
-12006,Cercedilla,Cercedilla,,ES,
-12007,Tablada,Guadarrama,,ES,
-12008,Gudillos,"Espinar, El",,ES,
-12009,San Rafael,"Espinar, El",,ES,
-12010,El Espinar,"Espinar, El",,ES,
-12011,Los Ángeles de San Rafael,Otero de Herreros,,ES,
-12012,Otero-Herreros,Otero de Herreros,,ES,
-12013,Ortigosa del Monte,Ortigosa del Monte,,ES,
-12014,Navas de Riofrío-La Losa,Navas de Riofrío,,ES,
-12100,Segovia,Segovia,,ES,
-13106,Llodio,Llodio,,ES,
-13200,Bilbao-Intermod. Abando Indalecio Prieto,Bilbao-Intermod. Abando Indalecio Prieto,,ES,
-13206,Ametzola,Ametzola,,ES,
-14100,Palencia,Palencia,,ES,
-14101,Monzón de Campos,Monzón de Campos,,ES,
-14102,Amusco,Amusco,,ES,
-14103,Piña,Piña de Campos,,ES,
-14104,Frómista,Frómista,,ES,
-14107,Osorno,Osorno la Mayor,,ES,
-14108,Espinosa de Villagonzalo,Espinosa de Villagonzalo,,ES,
-14111,Herrera de Pisuerga,Herrera de Pisuerga,,ES,
-14112,Alar del Rey,Alar del Rey,,ES,
-14113,Mave,Aguilar de Campoo,,ES,
-14114,Aguilar de Campoo,Aguilar de Campoo,,ES,
-14115,Quintanilla de las Torres,Pomar de Valdivia,,ES,
-14117,El Carrión,Monzón de Campos,,ES,
-14200,Mataporquera,Mataporquera,,ES,
-14202,Reinosa,Reinosa,,ES,
-14206,Bárcena,Bárcena,,ES,
-14210,Los Corrales de Buelna,Los Corrales de Buelna,,ES,
-14213,Torrelavega,Torrelavega,,ES,
-14216,Renedo,Renedo,,ES,
-14220,Maliaño,Maliaño,,ES,
-14223,Santander,Santander,,ES,
-14230,Valdecilla,Valdecilla,,ES,
-15001,Grijota,Grijota,,ES,
-15003,Becerril,Becerril de Campos,,ES,
-15004,Paredes de Nava,Paredes de Nava,,ES,
-15006,Cisneros,Cisneros,,ES,
-15007,Villada,Villada,,ES,
-15008,Grajal,Grajal de Campos,,ES,
-15009,Sahagún,Sahagún,,ES,
-15012,El Burgo Ranero,"Burgo Ranero, El",,ES,
-15014,Santas Martas,Santas Martas,,ES,
-15015,Palanquinos,Villanueva de las Manzanas,,ES,
-15100,León,León,,ES,
-15106,La Robla,"Robla, La",,ES,
-15108,La Pola de Gordón,"Pola de Gordón, La",,ES,
-15109,Santa Lucía,"Pola de Gordón, La",,ES,
-15112,Villamanín,Villamanín,,ES,
-15113,Busdongo,Villamanín,,ES,
-15116,Linares-Congostinas,Lena,,ES,
-15118,Puente de los Fierros,Puente de los Fierros,,ES,
-15120,Campomanes,Campomanes,,ES,
-15122,Pola de Lena,Pola de Lena,,ES,
-15200,Ujo,Ujo,,ES,
-15203,Mieres-Puente,Mieres-Puente,,ES,
-15211,Oviedo,Oviedo,,ES,
-15217,La Corredoria,La Corredoria,,ES,
-15218,Llamaquique,Llamaquique,,ES,
-15401,Calzada de Asturias,Calzada de Asturias,,ES,
-15410,Gijón-Sanz Crespo,Gijón-Sanz Crespo,,ES,
-16403,Avilés,Avilés,,ES,
-17000,Madrid-Chamartín-Clara Campoamor,Madrid,,ES,
-18000,Madrid-Atocha Cercanías,Madrid,,ES,
-18001,Madrid-Recoletos,Madrid,,ES,
-18002,Madrid-Nuevos Ministerios,Madrid,,ES,
-20002,Quintana-Raneros,Santovenia de la Valdoncina,,ES,
-20005,Veguellina,Villarejo de Órbigo,,ES,
-20006,Barrientos,Valderrey,,ES,
-20007,Nistal,San Justo de la Vega,,ES,
-20008,Villavante,Santa Marina del Rey,,ES,
-20100,Astorga,Astorga,,ES,
-20102,Vega-Magaz,Magaz de Cepeda,,ES,
-20103,Porqueros,Magaz de Cepeda,,ES,
-20104,Brañuelas,Villagatón,,ES,
-20106,La Granja,Torre del Bierzo,,ES,
-20109,Torre del Bierzo,Torre del Bierzo,,ES,
-20111,Bembibre,Bembibre,,ES,
-20113,San Miguel de las Dueñas,Congosto,,ES,
-20200,Ponferrada,Ponferrada,,ES,
-20203,Villadepalos,Carracedelo,,ES,
-20204,Toral de los Vados,Toral de los Vados,,ES,
-20207,Covas,Rubiá,,ES,
-20208,Quereño,Rubiá,,ES,
-20210,Sobradelo,Carballeda de Valdeorras,,ES,
-20211,O Barco de Valdeorras,"Barco de Valdeorras, O",,ES,
-20212,Vilamartín de Valdeorras,Vilamartín de Valdeorras,,ES,
-20213,A Rúa-Petín,"Rúa, A",,ES,
-20214,Montefurado,Quiroga,,ES,
-20216,San Clodio-Quiroga,Ribas de Sil,,ES,
-20218,A Pobra Do Brollón,"Pobra do Brollón, A",,ES,
-20300,Monforte de Lemos,Monforte de Lemos,,ES,
-20305,Sarria,Sarria,,ES,
-20306,Pedrelo-Céltigos,Sarria,,ES,
-20309,Lugo,Lugo,,ES,
-20310,Rábade,Rábade,,ES,
-20312,Baamonde,Begonte,,ES,
-20313,Parga,Guitiriz,,ES,
-20314,Guitiriz,Guitiriz,,ES,
-20316,Teixeiro,Curtis,,ES,
-20317,Curtis,Curtis,,ES,
-20318,Piñoi,Oza-Cesuras,,ES,
-20319,Cesuras,Oza-Cesuras,,ES,
-20320,Oza Dos Ríos,Oza-Cesuras,,ES,
-20400,Betanzos-Infesta,Betanzos,,ES,
-20402,Cecebre,Cambre,,ES,
-20403,Cambre,Cambre,,ES,
-20404,O Burgo-Santiago,Culleredo,,ES,
-20410,Elviña-Universidade,"Coruña, A",,ES,
-21001,Betanzos-Cidade,Betanzos,,ES,
-21002,Miño,Miño,,ES,
-21003,Perbes,Miño,,ES,
-21004,Pontedeume,Pontedeume,,ES,
-21005,Cabanas,Cabanas,,ES,
-21007,Barallobre,Fene,,ES,
-21008,Perlío,Fene,,ES,
-21009,Neda,Neda,,ES,
-21010,Ferrol,Ferrol,,ES,
-22001,Canaval,Sober,,ES,
-22002,Areas,Sober,,ES,
-22003,Santo Estevo Do Sil,Pantón,,ES,
-22004,San Pedro Do Sil,Pantón,,ES,
-22005,Os Peares,"Peroxa, A",,ES,
-22006,Barra de Miño,Coles,,ES,
-22100,Ourense,Ourense,,ES,
-22101,Barbantes,Cenlle,,ES,
-22102,Ribadavia,Ribadavia,,ES,
-22103,Filgueira,Crecente,,ES,
-22104,Frieira,Crecente,,ES,
-22105,Pousa-Crecente,Crecente,,ES,
-22106,Arbo,Arbo,,ES,
-22107,Sela,Arbo,,ES,
-22108,As Neves,"Neves, As",,ES,
-22109,Salvaterra,Salvaterra de Miño,,ES,
-22110,Caldelas,Tui,,ES,
-22200,Guillarei,Tui,,ES,
-22201,O Porriño,"Porriño, O",,ES,
-22300,Redondela,Redondela,,ES,
-22308,Vigo-Guixar,Vigo,,ES,
-22402,Valença do Minho,VALENÇA DO MINHO,,ES,
-23000,Redondela-Picota,Redondela,,ES,
-23001,Cesantes,Redondela,,ES,
-23002,Arcade,Soutomaior,,ES,
-23004,Pontevedra,Pontevedra,,ES,
-23005,Portela,Barro,,ES,
-23008,Vilagarcía de Arousa,Vilagarcía de Arousa,,ES,
-23009,Catoira,Catoira,,ES,
-23010,Pontecesures,Pontecesures,,ES,
-23011,Padrón,Padrón,,ES,
-23013,Osebe,Teo,,ES,
-23018,Pontevedra Universidad,Pontevedra,,ES,
-23021,Padrón Barbanza,Padrón,,ES,
-30000,Monfragüe,Malpartida de Plasencia,,ES,
-30002,Plasencia,Plasencia,,ES,
-30100,Salamanca,Salamanca,,ES,
-30110,Salamanca-La Alamedilla,Salamanca,,ES,
-30200,Zamora,Zamora,,ES,
-31002,Nava del Rey,Nava del Rey,,ES,
-31006,Toro,Toro,,ES,
-31104,Carbajales de Alba,Carbajales de Alba,,ES,
-31106,Ferreruela de Tábara,Ferreruela,,ES,
-31107,Abejera,Riofrío de Aliste,,ES,
-31108,Sarracín de Aliste,Riofrío de Aliste,,ES,
-31109,Cabañas de Aliste,Riofrío de Aliste,,ES,
-31112,Linarejos-Pedroso,Manzanal de Arriba,,ES,
-31200,Puebla de Sanabria,Puebla de Sanabria,,ES,
-31303,A Friela-Maside,Maside,,ES,
-31304,O Carballiño,"Carballiño, O",,ES,
-31306,O Irixo,"Irixo, O",,ES,
-31308,Lalín,Lalín,,ES,
-31400,Santiago de Compostela-Daniel Castelao,Santiago de Compostela,,ES,
-31411,Uxes,Arteixo,,ES,
-31412,A Coruña,"Coruña, A",,ES,
-31415,Ordes,Ordes,,ES,
-31416,Cerceda-Meirama,Cerceda,,ES,
-32001,Campillo,"Campillo, El",,ES,
-32002,El Carpio,Carpio,,ES,
-32003,Fresno el Viejo,Fresno el Viejo,,ES,
-32004,Cantalapiedra,Cantalapiedra,,ES,
-32006,El Pedroso de la Armuña,"Pedroso de la Armuña, El",,ES,
-32007,Pitiegua,Pitiegua,,ES,
-32008,Gomecello,Gomecello,,ES,
-32009,Moriscos,Moriscos,,ES,
-34002,Cardeñosa de Ávila,Cardeñosa,,ES,
-34005,San Pedro del Arroyo,San Pedro del Arroyo,,ES,
-34007,Crespos,Crespos,,ES,
-34008,Narros del Castillo,Narros del Castillo,,ES,
-34010,Peñaranda de Bracamonte,Peñaranda de Bracamonte,,ES,
-34011,Villar de Gallimazo,Villar de Gallimazo,,ES,
-34012,Babilafuente,Babilafuente,,ES,
-34013,San Morales,San Morales,,ES,
-34014,Aldealengua,Aldealengua,,ES,
-35001,Leganés,Leganés,,ES,
-35002,Fuenlabrada,Fuenlabrada,,ES,
-35005,Illescas,Illescas,,ES,
-35012,Humanes,Humanes,,ES,
-35105,Torrijos,Torrijos,,ES,
-35109,Montearagón,Montearagón,,ES,
-35200,Talavera de la Reina,Talavera de la Reina,,ES,
-35203,Oropesa de Toledo,Oropesa,,ES,
-35206,Navalmoral de la Mata,Navalmoral de la Mata,,ES,
-35207,Casatejada,Casatejada,,ES,
-35301,Mirabel,Mirabel,,ES,
-35302,Casas de Millán,Casas de Millán,,ES,
-35303,Cañaveral,Cañaveral,,ES,
-35400,Cáceres,Cáceres,,ES,
-35402,Arroyo de Malpartida,Cáceres,,ES,
-35405,San Vicente de Alcántara,San Vicente de Alcántara,,ES,
-35406,Valencia de Alcántara,Valencia de Alcántara,,ES,
-37200,Ciudad Real,Ciudad Real,,ES,
-37300,Puertollano,Puertollano,,ES,
-37302,Brazatortas-Veredas,Brazatortas,,ES,
-37305,Almadenejos-Almadén,Almadén,,ES,
-37308,Guadalmez-Los Pedroches,Guadalmez,,ES,
-37311,Cabeza del Buey,Cabeza del Buey,,ES,
-37400,Almorchón,Cabeza del Buey,,ES,
-37402,Castuera,Castuera,,ES,
-37404,Campanario,Campanario,,ES,
-37406,Villanueva de la Serena,Villanueva de la Serena,,ES,
-37407,Don Benito,Don Benito,,ES,
-37409,Valdetorres,Valdetorres,,ES,
-37410,Guareña,Guareña,,ES,
-37500,Mérida,Mérida,,ES,
-37603,Montijo,Montijo,,ES,
-37604,Guadiana,Guadiana del Caudillo,,ES,
-37606,Badajoz,Badajoz,,ES,
-37608,Montijo-El Molino,Montijo,,ES,
-37611,Garrovilla-Las Vegas,"Garrovilla, La",,ES,
-37704,Villanueva de Córdoba,Villanueva de Córdoba,,ES,
-40002,Calamonte,Calamonte,,ES,
-40004,Almendralejo,Almendralejo,,ES,
-40005,Villafranca de los Barros,Villafranca de los Barros,,ES,
-40006,Los Santos de Maimona,"Santos de Maimona, Los",,ES,
-40008,Zafra Feria,Zafra,,ES,
-40100,Zafra,Zafra,,ES,
-40105,Llerena,Llerena,,ES,
-40107,Fuente del Arco,Fuente del Arco,,ES,
-40108,Guadalcanal,Guadalcanal,,ES,
-40113,Cazalla-Constantina,Cazalla-Constantina,,ES,
-40115,Pedroso,Pedroso,,ES,
-40119,Villanueva del Río-Minas,Villanueva del Río-Minas,,ES,
-40122,Tocina,Tocina,,ES,
-42005,Fregenal de la Sierra,Fregenal de la Sierra,,ES,
-42006,Cumbres Mayores,Cumbres Mayores,,ES,
-42008,Jabugo-Galaroza,Jabugo,,ES,
-42009,Almonaster-Cortegana,Almonaster la Real,,ES,
-42012,Valdelamusa,Cortegana,,ES,
-42013,El Tamujoso,"Cerro de Andévalo, El",,ES,
-42015,Calañas,Calañas,,ES,
-42016,Los Milanos,Calañas,,ES,
-42018,El Cobujón,Calañas,,ES,
-42019,Belmonte,San Bartolomé de la Torre,,ES,
-42020,Gibraleón,Gibraleón,,ES,
-43005,Benacazón,Benacazón,,ES,
-43008,Carrión de los Céspedes,Carrión de los Céspedes,,ES,
-43009,Escacena,Escacena del Campo,,ES,
-43011,La Palma del Condado,"Palma del Condado, La",,ES,
-43012,Villarrasa,Villarrasa,,ES,
-43015,Niebla-Puerta del Buey,Niebla,,ES,
-43019,Huelva,Huelva,,ES,
-43021,San Juan del Puerto,San Juan del Puerto,,ES,
-50002,Cinco Casas,Alcázar de San Juan,,ES,
-50100,Manzanares,Manzanares,,ES,
-50102,Valdepeñas,Valdepeñas,,ES,
-50200,Santa Cruz de Mudela,Santa Cruz de Mudela,,ES,
-50202,Almuradiel-Viso del Marqués,Almuradiel,,ES,
-50207,Vilches,Vilches,,ES,
-50300,Linares-Baeza,Linares,,ES,
-50400,Espelúy,Espelúy,,ES,
-50403,Andújar,Andújar,,ES,
-50407,Villa del Río,Villa del Río,,ES,
-50413,Alcolea de Córdoba,Alcolea de Córdoba,,ES,
-50417,Campus Universitario de Rabanales,Córdoba,,ES,
-50500,Córdoba-Julio Anguita,Córdoba,,ES,
-50501,El Higuerón,El Higuerón,,ES,
-50502,Villarrubia de Córdoba,Villarrubia de Córdoba,,ES,
-50504,Posadas,Posadas,,ES,
-50506,Palma del Río,Palma del Río,,ES,
-50507,Peñaflor,Peñaflor,,ES,
-50600,Lora del Río,Lora del Río,,ES,
-50700,Los Rosales,Los Rosales,,ES,
-51003,Sevilla-Santa Justa,Sevilla,,ES,
-51100,San Bernardo,San Bernardo,,ES,
-51103,Dos Hermanas,Dos Hermanas,,ES,
-51110,Virgen del Rocío,Virgen del Rocío,,ES,
-51111,Bellavista,Bellavista,,ES,
-51200,Utrera,Utrera,,ES,
-51202,Las Cabezas de San Juan,Las Cabezas de San Juan,,ES,
-51203,Lebrija,Lebrija,,ES,
-51205,Aeropuerto de Jerez,Aeropuerto de Jerez,,ES,
-51300,Jerez de la Frontera,Jerez de la Frontera,,ES,
-51400,Puerto de Santa María,Puerto de Santa María,,ES,
-51401,Puerto Real,Puerto Real,,ES,
-51404,Segunda Aguada,Segunda Aguada,,ES,
-51405,Cádiz,Cádiz,,ES,
-51406,San Fernando-Bahía Sur,San Fernando-Bahía Sur,,ES,
-51409,Cádiz-Estadio,Cádiz,,ES,
-54400,Bobadilla,Antequera,,ES,
-54403,El Chorro-Caminito del Rey,Álora,,ES,
-54404,Las Mellizas,Álora,,ES,
-54405,Álora,Álora,,ES,
-54413,Málaga María Zambrano,Málaga María Zambrano,,ES,
-55001,Campillos,Campillos,,ES,
-55003,Almargen-Cañete la Real,Almargen,,ES,
-55005,Setenil,Setenil de las Bodegas,,ES,
-55007,Ronda,Ronda,,ES,
-55008,Arriate,Arriate,,ES,
-55010,Benaoján-Montejaque,Benaoján,,ES,
-55011,Jimera de Líbar,Jimera de Líbar,,ES,
-55012,Cortes de la Frontera,Cortes de la Frontera,,ES,
-55013,Gaucín,Gaucín,,ES,
-55014,San Pablo,Jimena de la Frontera,,ES,
-55015,Jimena de la Frontera,Jimena de la Frontera,,ES,
-55017,Almoraima,Castellar de la Frontera,,ES,
-55018,San Roque-La Línea,San Roque,,ES,
-55019,Los Barrios,"Barrios, Los",,ES,
-55020,Algeciras,Algeciras,,ES,
-56004,Jódar-Úbeda,Jódar,,ES,
-56009,Cabra del Santo Cristo y Alicún,Cabra del Santo Cristo,,ES,
-56100,Moreda,Morelábor,,ES,
-56103,Benalúa de Guadix,Benalúa,,ES,
-56200,Guadix,Guadix,,ES,
-56301,Fiñana,Fiñana,,ES,
-56305,Gérgal,Gérgal,,ES,
-56308,Gádor,Gádor,,ES,
-56310,Huercal-Viator,Huercal de Almería,,ES,
-56312,Almería,Almería,,ES,
-57003,Iznalloz,Iznalloz,,ES,
-60000,Madrid-Puerta de Atocha-Almudena Grandes,Madrid,,ES,
-60200,Aranjuez,Aranjuez,,ES,
-60202,Castillejo-Añover,Aranjuez,,ES,
-60203,Villasequilla,Villasequilla,,ES,
-60206,Tembleque,Tembleque,,ES,
-60207,El Romeral,"Romeral, El",,ES,
-60300,Villacañas,Villacañas,,ES,
-60301,Quero,Quero,,ES,
-60400,Alcázar de San Juan,Alcázar de San Juan,,ES,
-60402,Campo de Criptana,Campo de Criptana,,ES,
-60406,Socuéllamos,Socuéllamos,,ES,
-60500,Villarrobledo,Villarrobledo,,ES,
-60503,Minaya,Minaya,,ES,
-60505,La Roda de Albacete,"Roda, La",,ES,
-60507,La Gineta,"Gineta, La",,ES,
-60600,Albacete-Los Llanos,Albacete,,ES,
-60800,Almansa,Almansa,,ES,
-60900,La Encina,Villena,,ES,
-60901,Caudete,Caudete,,ES,
-60902,Villena,Villena,,ES,
-60904,Sax,Sax,,ES,
-60905,Elda-Petrer,Elda,,ES,
-60907,Novelda-Aspe,Novelda,,ES,
-60911,Alicante/Alacant-Terminal,Alicante/Alacant,,ES,
-60913,Sant Vicent Centre,Sant Vicent Centre,,ES,
-60914,Universidad de Alicante,Universidad de Alicante,,ES,
-61005,Hellín,Hellín,,ES,
-61012,Cieza,Cieza,,ES,
-61015,Archena-Fortuna,Archena,,ES,
-61200,Murcia del Carmen,Murcia del Carmen,,ES,
-61303,Balsicas-Mar Menor,Torre-Pacheco,,ES,
-61304,Torre-Pacheco,Torre-Pacheco,,ES,
-61307,Cartagena,Cartagena,,ES,
-62001,Beniel,Beniel,,ES,
-62002,Orihuela-Miguel Hernández,Orihuela-Miguel Hernández,,ES,
-62003,Callosa de Segura,Callosa de Segura,,ES,
-62100,San Isidro-Albatera-Catral,San Isidro-Albatera-Catral,,ES,
-62101,Crevillente,Crevillente,,ES,
-62102,Elche/Elx-Carrús,Elche/Elx-Carrús,,ES,
-62103,Elche/Elx-Parc,Elche/Elx-Parc,,ES,
-62104,Torrellano,Torrellano,,ES,
-62109,Sant Gabriel,Sant Gabriel,,ES,
-64007,Lenova-Manuel,Lenova-Manuel,,ES,
-64100,Xàtiva,Xàtiva,,ES,
-64102,La Pobla Llarga,La Pobla Llarga,,ES,
-64103,Carcaixent,Carcaixent,,ES,
-64104,Alzira,Alzira,,ES,
-64105,Algemesí,Algemesí,,ES,
-64107,Benifaió,Benifaió,,ES,
-64200,Silla,Silla,,ES,
-64201,Catarroja,Catarroja,,ES,
-64202,Massanassa,Massanassa,,ES,
-64203,Alfafar-Benetússer,Alfafar-Benetússer,,ES,
-65000,València-Estació del Nord,València-Estació del Nord,,ES,
-65001,Roca-Cúper,Roca-Cúper,,ES,
-65002,València-La Font de Sant Lluís,València-La Font de Sant Lluís,,ES,
-65003,València-Cabanyal,València-Cabanyal,,ES,
-65005,Albuixech,Albuixech,,ES,
-65006,Massalfassar,Massalfassar,,ES,
-65007,El Puig,El Puig,,ES,
-65008,Puçol,Puçol,,ES,
-65200,Sagunt,Sagunt,,ES,
-65201,Les Valls,Les Valls,,ES,
-65202,Almenara,Almenara,,ES,
-65203,La Llosa,La Llosa,,ES,
-65204,Chilches/Xilxes,Chilches/Xilxes,,ES,
-65205,Moncofa,Moncofa,,ES,
-65206,Nules la Villavella,Nules la Villavella,,ES,
-65207,Burriana-Alquerías Niño Perdido,Burriana-Alquerías Niño Perdido,,ES,
-65208,Vila-Real,Vila-Real,,ES,
-65209,Almassora,Almassora,,ES,
-65300,Castelló de la Plana,Castelló de la Plana,,ES,
-65304,Orpesa,Oropesa del Mar/Orpesa,,ES,
-65306,Torreblanca,Torreblanca,,ES,
-65308,Alcalá de Chivert,Alcalà de Xivert,,ES,
-65311,Benicarló-Peñíscola,Benicarló,,ES,
-65312,Vinaròs,Vinaròs,,ES,
-65314,Ulldecona-Alcanar-La Sénia,Ulldecona,,ES,
-65318,Benicàssim,Benicasim/Benicàssim,,ES,
-65400,Tortosa,Tortosa,,ES,
-65401,Camp-redó,Tortosa,,ES,
-65402,L'Aldea-Amposta-Tortosa,"Aldea, L'",,ES,
-65403,Camarles-Deltebre,Camarles,,ES,
-65404,L'Ampolla-El Perelló-Deltebre,"Ampolla, L'",,ES,
-65405,L'Ametlla de Mar,"Ametlla de Mar, L'",,ES,
-65411,Salou-Port Aventura,Salou,,ES,
-65420,L'Hospitalet de l'Infant,L'Hospitalet de l'Infant,,ES,
-65422,Cambrils,Cambrils,,ES,
-67004,María de Huerva,María de Huerva,,ES,
-67007,Arañales de Muel,Muel,,ES,
-67009,Longares,Longares,,ES,
-67010,Cariñena,Cariñena,,ES,
-67011,Encinacorba,Encinacorba,,ES,
-67013,Villarreal de Huerva,Villarreal de Huerva,,ES,
-67014,Villadoz,Villadoz,,ES,
-67015,Badules,Badules,,ES,
-67016,Villahermosa,Villahermosa del Campo,,ES,
-67017,Ferreruela,Ferreruela de Huerva,,ES,
-67018,Cuencabuena,Calamocha,,ES,
-67019,Lechago,Calamocha,,ES,
-67020,Navarrete,Calamocha,,ES,
-67021,Calamocha,Calamocha,,ES,
-67100,Caminreal-Fuentes Claras,Caminreal,,ES,
-67101,Torrijo del Campo,Torrijo del Campo,,ES,
-67103,Villafranca del Campo,Villafranca del Campo,,ES,
-67105,Santa Eulalia del Campo,Santa Eulalia,,ES,
-67107,Cella,Cella,,ES,
-67113,Monreal del Campo,Monreal del Campo,,ES,
-67200,Teruel,Teruel,,ES,
-67203,Puebla de Valverde,"Puebla de Valverde, La",,ES,
-67205,Sarrión,Sarrión,,ES,
-67206,Mora de Rubielos,Mora de Rubielos,,ES,
-67207,Rubielos de Mora,Rubielos de Mora,,ES,
-67208,Barracas,Barracas,,ES,
-67215,Segorbe-Ciudad,Segorbe-Ciudad,,ES,
-69001,Genovés,Genovés,,ES,
-69002,Benigànim,Benigànim,,ES,
-69003,La Pobla del Duc,"Pobla del Duc, la",,ES,
-69004,Montaberner,Montaverner,,ES,
-69005,Bufalí,Bufali,,ES,
-69006,Albaida,Albaida,,ES,
-69007,Agullent,Agullent,,ES,
-69008,Ontinyent,Ontinyent,,ES,
-69009,Agres,Agres,,ES,
-69010,Cocentaina,Cocentaina,,ES,
-69011,Alcoi,Alcoy/Alcoi,,ES,
-70002,Asamblea de Madrid-Entrevías,Asamblea de Madrid-Entrevías,,ES,
-70003,El Pozo,El Pozo,,ES,
-70005,Vallecas,Vallecas,,ES,
-70100,Vicálvaro,Vicálvaro,,ES,
-70101,San Fernando de Henares,San Fernando de Henares,,ES,
-70102,Torrejón de Ardoz,Torrejón de Ardoz,,ES,
-70103,Alcalá de Henares,Alcalá de Henares,,ES,
-70104,Meco,Meco,,ES,
-70105,Azuqueca,Azuqueca,,ES,
-70107,Alcalá de Henares-Universidad,Alcalá de Henares-Universidad,,ES,
-70108,Coslada,Coslada,,ES,
-70109,Santa Eugenia,Santa Eugenia,,ES,
-70111,La Garena,La Garena,,ES,
-70112,Soto del Henares,Soto del Henares,,ES,
-70200,Guadalajara,Guadalajara,,ES,
-70202,Yunquera de Henares,Yunquera de Henares,,ES,
-70204,Humanes de Mohernando,Humanes,,ES,
-70207,Espinosa de Henares,Espinosa de Henares,,ES,
-70208,Carrascosa de Henares,Espinosa de Henares,,ES,
-70209,Jadraque,Jadraque,,ES,
-70210,Matillas,Matillas,,ES,
-70300,Baides,Baides,,ES,
-70302,Sigüenza,Sigüenza,,ES,
-70400,Torralba,Medinaceli,,ES,
-70401,Medinaceli,Medinaceli,,ES,
-70403,Arcos de Jalón,Arcos de Jalón,,ES,
-70404,Santa María de Huerta,Santa María de Huerta,,ES,
-70405,Monreal de Ariza,Monreal de Ariza,,ES,
-70500,Ariza,Ariza,,ES,
-70501,Cetina,Cetina,,ES,
-70502,Alhama de Aragón,Alhama de Aragón,,ES,
-70503,Bubierca,Bubierca,,ES,
-70504,Ateca,Ateca,,ES,
-70505,Terrer,Terrer,,ES,
-70600,Calatayud,Calatayud,,ES,
-70602,Embid de Jalón,Calatayud,,ES,
-70603,Paracuellos-Sabiñán,Paracuellos de la Ribera,,ES,
-70604,Sabiñán,Sabiñán,,ES,
-70605,Morés,Morés,,ES,
-70606,Purroy,Morés,,ES,
-70607,Morata de Jalón,Morata de Jalón,,ES,
-70700,Ricla-La Almunia,Ricla,,ES,
-70701,Calatorao,Calatorao,,ES,
-70702,Salillas de Jalón,Salillas de Jalón,,ES,
-70703,Épila,Épila,,ES,
-70704,Rueda de Jalón-Lumpiaque,Rueda de Jalón,,ES,
-70705,Plasencia de Jalón,Plasencia de Jalón,,ES,
-70706,Grisén,Grisén,,ES,
-70800,Casetas,Casetas,,ES,
-70801,Utebo,Utebo,,ES,
-70806,Zaragoza-Portillo,Zaragoza,,ES,
-70807,Zaragoza-Goya,Zaragoza,,ES,
-71100,Zaragoza-Miraflores,Zaragoza,,ES,
-71103,Fuentes de Ebro,Fuentes de Ebro,,ES,
-71105,Quinto,Quinto,,ES,
-71108,La Zaida-Sástago,"Zaida, La",,ES,
-71200,La Puebla de Híjar,"Puebla de Híjar, La",,ES,
-71201,Samper,Samper de Calanda,,ES,
-71204,Caspe,Caspe,,ES,
-71205,Val de Pilas,Caspe,,ES,
-71206,Fabara,Fabara,,ES,
-71207,Nonaspe,Nonaspe,,ES,
-71208,Faió-La Pobla de Massaluca,"Pobla de Massaluca, La",,ES,
-71209,Riba-roja d'Ebre,Riba-roja d'Ebre,,ES,
-71210,Flix,Flix,,ES,
-71211,Ascó,Ascó,,ES,
-71300,Móra la Nova,Móra la Nova,,ES,
-71302,Capçanes,Capçanes,,ES,
-71303,Marçà-Falset,Marçà,,ES,
-71304,Pradell,Pradell de la Teixeta,,ES,
-71305,Duesaigües-L'Argentera,"Argentera, L'",,ES,
-71306,Riudecanyes-Botarell,Riudecanyes,,ES,
-71307,Les Borges del Camp,"Borges del Camp, Les",,ES,
-71400,Reus,Reus,,ES,
-71401,Vila-seca,Vila-seca,,ES,
-71500,Tarragona,Tarragona,,ES,
-71502,Altafulla-Tamarit,Altafulla,,ES,
-71503,Torredembarra,Torredembarra,,ES,
-71600,Sant Vicenç de Calders,Sant Vicenç de Calders,,ES,
-71700,Vilanova i la Geltrú,Vilanova i la Geltrú,,ES,
-71801,Barcelona-Sants,Barcelona,,ES,
-71802,Barcelona-Passeig de Gràcia,Barcelona,,ES,
-72101,Roda de Mar,Roda de Berà,,ES,
-73001,Puigverd de Lleida-Artesa de Lleida,Puigverd de Lleida,,ES,
-73002,Juneda,Juneda,,ES,
-73003,Les Borges Blanques,"Borges Blanques, Les",,ES,
-73004,La Floresta,"Floresta, La",,ES,
-73005,Vinaixa,Vinaixa,,ES,
-73006,Vimbodí i Poblet,Vimbodí i Poblet,,ES,
-73007,L'Espluga de Francolí,"Espluga de Francolí, L'",,ES,
-73008,Montblanc,Montblanc,,ES,
-73009,Vilaverd,Vilaverd,,ES,
-73010,La Riba,"Riba, La",,ES,
-73100,La Plana-Picamoixons,Valls,,ES,
-73101,Alcover,Alcover,,ES,
-73102,La Selva del Camp,"Selva del Camp, La",,ES,
-74200,Huesca,Huesca,,ES,
-74204,Ayerbe,Ayerbe,,ES,
-74206,Riglos,"Peñas de Riglos, Las",,ES,
-74207,Santa María y la Peña,"Peñas de Riglos, Las",,ES,
-74208,Anzánigo,Caldearenas,,ES,
-74209,Caldearenas-Aquilué,Caldearenas,,ES,
-74211,Sabiñánigo,Sabiñánigo,,ES,
-74213,Jaca,Jaca,,ES,
-74214,Castiello-Pueblo,Castiello de Jaca,,ES,
-74216,Villanúa,Villanúa,,ES,
-74217,Canfranc,Canfranc,,ES,
-76001,Salomó,Salomó,,ES,
-76002,Vilabella,Vilabella,,ES,
-76003,Nulles-Bràfim,Nulles,,ES,
-76004,Valls,Valls,,ES,
-78005,Villanueva de Gállego,Villanueva de Gállego,,ES,
-78200,Tardienta,Tardienta,,ES,
-78201,Grañén,Grañén,,ES,
-78203,Sariñena,Sariñena,,ES,
-78301,Monzón-Río Cinca,Monzón,,ES,
-78302,Binéfar,Binéfar,,ES,
-78400,Lleida-Pirineus,Lleida,,ES,
-78402,Bell-lloc d'Urgell,Bell-lloc d'Urgell,,ES,
-78403,Mollerussa,Mollerussa,,ES,
-78404,Golmés,Golmés,,ES,
-78405,Castellnou de Seana,Castellnou de Seana,,ES,
-78406,Bellpuig,Bellpuig,,ES,
-78407,Anglesola,Anglesola,,ES,
-78408,Tàrrega,Tàrrega,,ES,
-78500,Cervera,Cervera,,ES,
-78501,Sant Guim de Freixenet,Sant Guim de Freixenet,,ES,
-78502,Sant Martí Sesgueioles,Sant Martí Sesgueioles,,ES,
-78503,Calaf,Calaf,,ES,
-78504,Seguers-Sant Pere Sallavinera,Calaf,,ES,
-78505,Aguilar de Segarra,Aguilar de Segarra,,ES,
-78506,Rajadell,Rajadell,,ES,
-78600,Manresa,Manresa,,ES,
-78604,Sant Vicenç de Castellet,Sant Vicenç de Castellet,,ES,
-78700,Terrassa Estació del Nord,Terrassa Estació del Nord,,ES,
-79004,Barcelona Sant Andreu,Barcelona Sant Andreu,,ES,
-79009,Barcelona El Clot,Barcelona El Clot,,ES,
-79100,Granollers Centre,Granollers Centre,,ES,
-79104,Sant Celoni,Sant Celoni,,ES,
-79105,Gualba,Gualba,,ES,
-79106,Riells i Viabrea-Breda,Riells i Viabrea-Breda,,ES,
-79107,Hostalric,Hostalric,,ES,
-79200,Maçanet-Massanes,Maçanet-Massanes,,ES,
-79202,Sils,Sils,,ES,
-79203,Caldes de Malavella,Caldes de Malavella,,ES,
-79204,Riudellots,Riudellots de la Selva,,ES,
-79205,Fornells de la Selva,Fornells de la Selva,,ES,
-79300,Girona,Girona,,ES,
-79301,Celrà,Celrà,,ES,
-79302,Bordils-Juià,Bordils,,ES,
-79303,Flaçà,Flaçà,,ES,
-79304,Sant Jordi Desvalls,Sant Jordi Desvalls,,ES,
-79305,Camallera,"Saus, Camallera i Llampaies",,ES,
-79306,Sant Miquel de Fluvià,Sant Miquel de Fluvià,,ES,
-79308,Vilamalla,Vilamalla,,ES,
-79309,Figueres,Figueres,,ES,
-79311,Vilajuïga,Vilajuïga,,ES,
-79312,Llançà,Llançà,,ES,
-79314,Colera,Colera,,ES,
-79315,Portbou,Portbou,,ES,
-79316,Cerbère,CERBERE,,ES,
-79400,Barcelona Estació de França,Barcelona Estació de França,,ES,
-80001,Altsasu-Pueblo,Altsasu/Alsasua,,ES,
-80003,Etxarri-Aranatz,Etxarri Aranatz,,ES,
-80005,Uharte-Arakil,Uharte Arakil,,ES,
-80100,Pamplona/Iruña,Pamplona/Iruña,,ES,
-80108,Tafalla,Tafalla,,ES,
-80109,Olite-Erriberri,Olite/Erriberri,,ES,
-80114,Marcilla de Navarra,Marcilla,,ES,
-80115,Villafranca de Navarra,Villafranca,,ES,
-81002,Haro,Haro,,ES,
-81100,Logroño,Logroño,,ES,
-81102,Agoncillo,Agoncillo,,ES,
-81105,Alcanadre,Alcanadre,,ES,
-81106,Féculas-Navarra,Lodosa,,ES,
-81108,Calahorra,Calahorra,,ES,
-81109,Rincón de Soto,Rincón de Soto,,ES,
-81110,Alfaro,Alfaro,,ES,
-81200,Castejón de Ebro,Castejón,,ES,
-81202,Tudela de Navarra,Tudela,,ES,
-81203,Ribaforada,Ribaforada,,ES,
-81205,Cortes de Navarra,Cortes,,ES,
-81206,Gallur,Gallur,,ES,
-81207,Luceni,Luceni,,ES,
-81208,Pedrola,Pedrola,,ES,
-81209,Cabañas de Ebro,Cabañas de Ebro,,ES,
-81210,Alagón,Alagón,,ES,
-82100,Soria,Soria,,ES,
-84101,Almazán-Villa,Almazán,,ES,
-84103,Tardelcuende,Tardelcuende,,ES,
-84104,Quintana Redonda,Quintana Redonda,,ES,
-87088,Narbonne,Narbonne,,FR,
-87089,Marseille St Charles,Marseille St Charles,,FR,
-87173,Montpellier Saint-Roch,Montpellier Saint-Roch,,FR,
-87302,Nimes,Nimes,,FR,
-87303,Lyon Part Dieu,Lyon Part Dieu,,FR,
-87374,Perpignan,Perpignan,,FR,
-87810,Valence TGV,Valence TGV,,FR,
-87814,Avignon TGV,Avignon TGV,,FR,
-87912,Aix en Provence TGV,Aix en Provence TGV,,FR,
-92102,Toledo,Toledo,,ES,
-94002,Daimiel,Daimiel,,PT,
-94004,Almagro,Almagro,,PT,
-94021,Nine,Nine,,PT,
-94033,Viana do Castelo,Viana do Castelo,,PT,
-94346,Porto Campanha - O Porto Campaña,Porto Campanha - O Porto Campaña,,PT,
-96122,Barcelos,Barcelos,,ES,
-97100,Pitis,Pitis,,ES,
-97200,Mirasierra-Paco de Lucía,Mirasierra-Paco de Lucía,,ES,
-97201,Madrid-Ramón y Cajal,Madrid,,ES,
-99117,Ourense Turístico,Ourense Turístico,,ES,
-99143,A Coruña-Turístico,A Coruña-Turístico,,ES,
-99159,Santiago-Turístico,Santiago-Turístico,,ES,
-99161,Pontevedra-Turístico,Pontevedra,,ES,
+code,name,city,city_code,country,keywords,lat,lon
+01003,Arahal,Arahal,,ES,,37.2681,-5.5485
+01005,Marchena,Marchena,,ES,,37.3343,-5.4255
+01007,Osuna,Osuna,,ES,,37.2339,-5.1150
+01009,Pedrera,Pedrera,,ES,,37.2224,-4.8935
+02002,Puente Genil-Herrera,Puente Genil,,ES,,37.3579,-4.8216
+02003,Antequera-Santa Ana,Antequera,,ES,,37.0699,-4.7190
+02030,Antequera AV,Antequera AV,,ES,,37.0334,-4.5613
+03001,Mengíbar-Artichuela,Mengíbar,,ES,,37.9782,-3.8033
+03100,Jaén,Jaén,,ES,,37.7798,-3.7908
+03208,Cuenca-Fernando Zóbel,Cuenca,,ES,,40.0352,-2.1444
+03213,Requena-Utiel,Requena,,ES,,39.5198,-1.1276
+03216,València-Joaquín Sorolla,Valencia,,ES,,39.4591,-0.3829
+03309,Villena Alta Velocidad,Villena,,ES,,38.5853,-0.8733
+03410,Elche/Elx AV,Elche/Elx,,ES,,38.2455,-0.7668
+03412,Callosa de Segura-Cox,Callosa de Segura-Cox,,ES,,38.1228,-0.8746
+04007,Guadalajara-Yebes,Guadalajara,,ES,,40.5873,-3.1243
+04040,Zaragoza Delicias,Zaragoza Delicias,,ES,,41.6587,-0.9113
+04104,Camp de Tarragona,Tarragona,,ES,,41.1921,1.2727
+04307,Figueres-Vilafant,Figueres,,ES,,42.2648,2.9435
+05000,Granada,Granada,,ES,,37.1840,-3.6092
+05012,Loja,Loja,,ES,,37.1754,-4.1348
+05102,San Xoán,San Xoán,,ES,,43.4946,-8.2143
+05103,Santa Icía,Santa Icía,,ES,,43.4998,-8.1999
+05104,Virxe Do Mar,Virxe Do Mar,,ES,,43.4965,-8.2049
+05105,Piñeiros,Piñeiros,,ES,,43.5095,-8.1840
+05106,O Ponto,O Ponto,,ES,,43.5148,-8.1778
+05107,Xuvia,Xuvia,,ES,,43.5172,-8.1613
+05108,O Alto Do Castiñeiro,O Alto Do Castiñeiro,,ES,,43.5032,-8.1955
+05109,Ferrerías,Ferrerías,,ES,,43.5280,-8.1504
+05111,Sedes,Sedes,,ES,,43.5426,-8.1402
+05113,Pedroso de Narón,Pedroso de Narón,,ES,,43.5367,-8.1092
+05115,San Sadurniño,San Sadurniño,,ES,,43.5461,-8.0781
+05117,Lamas,Lamas,,ES,,43.5473,-8.0490
+05119,Apalla,Apalla,,ES,,43.5505,-8.0186
+05121,Moeche,Moeche,,ES,,43.5621,-8.0028
+05123,Labacengos,Labacengos,,ES,,43.5653,-7.9802
+05125,Entrambarrías,Entrambarrías,,ES,,43.5771,-7.9543
+05127,Cerdido,Cerdido,,ES,,43.5873,-7.9343
+05129,A Cuqueira,A Cuqueira,,ES,,43.6078,-7.9219
+05131,Santa María de Mera,Santa María de Mera,,ES,,43.6409,-7.9162
+05133,Ponte Mera,Ponte Mera,,ES,,43.6660,-7.9026
+05135,San Clodio,San Clodio,,ES,,43.6609,-7.8735
+05137,Senra,Senra,,ES,,43.6688,-7.8546
+05139,Ortigueira,Ortigueira,,ES,,43.6862,-7.8496
+05141,Espasante,Espasante,,ES,,43.7089,-7.8049
+05143,Loiba,Loiba,,ES,,43.7304,-7.7500
+05145,O Barqueiro,O Barqueiro,,ES,,43.7356,-7.7029
+05147,O Vicedo,O Vicedo,,ES,,43.7310,-7.6732
+05149,Mosende,Mosende,,ES,,43.7062,-7.6355
+05151,Folgueiro,Folgueiro,,ES,,43.6928,-7.6350
+05153,Covas de Viveiro,Covas de Viveiro,,ES,,43.6703,-7.6146
+05155,Viveiro,Viveiro,,ES,,43.6569,-7.6003
+05156,Viveiro Apeadero,Viveiro Apeadero,,ES,,43.6614,-7.5945
+05157,Xuances,Xuances,,ES,,43.6880,-7.5539
+05159,Xove Pobo,Xove Pobo,,ES,,43.6836,-7.5109
+05161,Xove,Xove,,ES,,43.6811,-7.4953
+05163,Lago,Lago,,ES,,43.6871,-7.4819
+05165,Bidueiros,Bidueiros,,ES,,43.6967,-7.4688
+05167,San Cibrao,San Cibrao,,ES,,43.6923,-7.4418
+05169,Madeiro,Madeiro,,ES,,43.6862,-7.4129
+05171,Burela,Burela,,ES,,43.6606,-7.3612
+05173,Cangas de Foz,Cangas de Foz,,ES,,43.6261,-7.3333
+05175,Nois,Nois,,ES,,43.6103,-7.3122
+05177,Fazouro,Fazouro,,ES,,43.6005,-7.2998
+05179,Marzán,Marzán,,ES,,43.5748,-7.2694
+05181,Foz,Foz,,ES,,43.5609,-7.2722
+05183,Barreiros,Barreiros,,ES,,43.5474,-7.2253
+05185,Reinante,Reinante,,ES,,43.5499,-7.1743
+05187,Esteiro,Esteiro,,ES,,43.5517,-7.1461
+05189,Os Castros,Os Castros,,ES,,43.5516,-7.1309
+05191,Rinlo,Rinlo,,ES,,43.5498,-7.1086
+05193,Ribadeo,Ribadeo,,ES,,43.5361,-7.0556
+05197,Vegadeo Pueblo,Vegadeo Pueblo,,ES,,43.4797,-7.0573
+05199,Vilavedelle,Vilavedelle,,ES,,43.4905,-7.0384
+05239,Santianes,Santianes,,ES,,43.5038,-6.0918
+05241,Los Cabos,Los Cabos,,ES,,43.5124,-6.0975
+05243,Muros del Nalón,Muros del Nalón,,ES,,43.5430,-6.1111
+05244,El Pito Piñera,El Pito Piñera,,ES,,43.5469,-6.1433
+05245,Cudillero,Cudillero,,ES,,43.5509,-6.1519
+05247,Villademar,Villademar,,ES,,43.5571,-6.1555
+05249,La Magdalena,La Magdalena,,ES,,43.5593,-6.1849
+05251,San Martín de Luiña,San Martín de Luiña,,ES,,43.5448,-6.2287
+05253,San Cosme,San Cosme,,ES,,43.5441,-6.2481
+05255,Soto de Luiña,Soto de Luiña,,ES,,43.5596,-6.2344
+05257,Valdredo,Valdredo,,ES,,43.5664,-6.2632
+05259,Novellana,Novellana,,ES,,43.5578,-6.2896
+05261,Santa Marina,Santa Marina,,ES,,43.5527,-6.3052
+05263,Ballota,Ballota,,ES,,43.5507,-6.3228
+05265,Tablizo,Tablizo,,ES,,43.5473,-6.3512
+05267,Cadavedo,Cadavedo,,ES,,43.5430,-6.3916
+05269,San Cristóbal,San Cristóbal,,ES,,43.5472,-6.4153
+05271,Canero,Canero,,ES,,43.5419,-6.4459
+05273,Barcia,Barcia,,ES,,43.5468,-6.5083
+05275,Luarca,Luarca,,ES,,43.5379,-6.5366
+05277,Otur,Otur,,ES,,43.5405,-6.5936
+05279,Villapedre,Villapedre,,ES,,43.5467,-6.6459
+05281,Piñera-Villaoril,Piñera-Villaoril,,ES,,43.5357,-6.6854
+05283,Navia,Navia,,ES,,43.5368,-6.7194
+05285,Medal,Medal,,ES,,43.5457,-6.7530
+05287,Loza,Loza,,ES,,43.5513,-6.7717
+05289,Cartavio,Cartavio,,ES,,43.5507,-6.7896
+05291,La Caridad,La Caridad,,ES,,43.5471,-6.8275
+05293,Tapia,Tapia,,ES,,43.5350,-6.9093
+05295,Tol,Tol,,ES,,43.5272,-6.9521
+05297,Las Campas de Castropol,Las Campas de Castropol,,ES,,43.5203,-6.9771
+05299,Castropol,Castropol,,ES,,43.5096,-7.0148
+05300,Vallobín,Vallobín,,ES,,43.3652,-5.8648
+05301,Argañosa-Lavapiés,Argañosa-Lavapiés,,ES,,43.3658,-5.8700
+05302,Las Campas,Las Campas,,ES,,43.3639,-5.8834
+05303,Las Mazas,Las Mazas,,ES,,43.3587,-5.8976
+05304,San Claudio,San Claudio,,ES,,43.3554,-5.9178
+05306,San Pedro de Nora,San Pedro de Nora,,ES,,43.3687,-5.9586
+05308,Soto Udrión,Soto Udrión,,ES,,43.3564,-5.9650
+05311,Trubia,Trubia,,ES,,43.3486,-5.9678
+05313,Santa María de Grado,Santa María de Grado,,ES,,43.3842,-5.9827
+05315,Vega de Anzo,Vega de Anzo,,ES,,43.3893,-6.0057
+05316,Peñaflor de Grado,Peñaflor de Grado,,ES,,43.4029,-6.0454
+05317,Grado,Grado,,ES,,43.3945,-6.0637
+05319,Sandiche,Sandiche,,ES,,43.4256,-6.0599
+05320,Aces,Aces,,ES,,43.4399,-6.0658
+05321,San Román,San Román,,ES,,43.4489,-6.0772
+05323,Beifar,Beifar,,ES,,43.4701,-6.0989
+05325,Pravia,Pravia,,ES,,43.4909,-6.1105
+05451,Bilbao la Concordia,Bilbao la Concordia,,ES,,43.2602,-2.9264
+05455,Basurto Hospital,Basurto Hospital,,ES,,43.2598,-2.9538
+05457,Zorrotza Zorrozgoiti,Zorrotza Zorrozgoiti,,ES,,43.2740,-2.9740
+05459,Santa Águeda,Santa Águeda,,ES,,43.2619,-2.9730
+05460,Kastrexana,Kastrexana,,ES,,43.2555,-2.9721
+05461,Irauregui,Irauregui,,ES,,43.2484,-2.9901
+05463,Zaramillo,Zaramillo,,ES,,43.2333,-3.0159
+05465,La Quadra,La Quadra,,ES,,43.2227,-3.0250
+05467,Sodupe,Sodupe,,ES,,43.2020,-3.0505
+05469,Artxube,Artxube,,ES,,43.2010,-3.0715
+05470,Lambarri,Lambarri,,ES,,43.2061,-3.0825
+05471,Güeñes,Güeñes,,ES,,43.2090,-3.0952
+05473,Aranguren,Aranguren,,ES,,43.2105,-3.1084
+05474,Aranguren-Apeadero,Aranguren-Apeadero,,ES,,43.2104,-3.1141
+05475,Zalla,Zalla,,ES,,43.2129,-3.1333
+05477,Colegio,Colegio,,ES,,43.2113,-3.1381
+05479,Ibarra,Ibarra,,ES,,43.2040,-3.1448
+05481,La Herrera,La Herrera,,ES,,43.2035,-3.1706
+05483,Balmaseda,Balmaseda,,ES,,43.1964,-3.1900
+05484,Mimetiz,Mimetiz,,ES,,43.2158,-3.1313
+05487,Traslaviña,Traslaviña,,ES,,43.2333,-3.1983
+05489,Artzentales,Artzentales,,ES,,43.2355,-3.2134
+05493,Villaverde de Trucios,Villaverde de Trucios,,ES,,43.2413,-3.2505
+05497,Karrantza,Karrantza,,ES,,43.2389,-3.3578
+05504,Parque Principado,Parque Principado,,ES,,43.3866,-5.8088
+05505,Colloto,Colloto,,ES,,43.3795,-5.7924
+05507,Meres,Meres,,ES,,43.3810,-5.7487
+05508,Fonciello,Fonciello,,ES,,43.3818,-5.7297
+05509,El Berrón,El Berrón,,ES,,43.3827,-5.7027
+05511,La Carrera de Siero,La Carrera de Siero,,ES,,43.3869,-5.6753
+05513,Pola de Siero,Pola de Siero,,ES,,43.3882,-5.6648
+05515,Los Corros,Los Corros,,ES,,43.3768,-5.6014
+05517,Lieres,Lieres,,ES,,43.3806,-5.5826
+05521,El Remedio,El Remedio,,ES,,43.3751,-5.5462
+05522,Llames,Llames,,ES,,43.3688,-5.5252
+05523,Nava,Nava,,ES,,43.3612,-5.5091
+05525,Fuente Santa de Nava,Fuente Santa de Nava,,ES,,43.3556,-5.4784
+05527,Ceceda,Ceceda,,ES,,43.3562,-5.4511
+05529,Carancos,Carancos,,ES,,43.3556,-5.4344
+05531,Pintueles,Pintueles,,ES,,43.3599,-5.3841
+05533,Infiesto,Infiesto,,ES,,43.3518,-5.3692
+05534,Infiesto Apeadero,Infiesto Apeadero,,ES,,43.3440,-5.3606
+05535,Villamayor,Villamayor,,ES,,43.3631,-5.3029
+05537,Sebares,Sebares,,ES,,43.3624,-5.2574
+05539,Soto de Dueñas,Soto de Dueñas,,ES,,43.3583,-5.2269
+05541,Ozanes,Ozanes,,ES,,43.3684,-5.1852
+05542,Policlínico,Policlínico,,ES,,43.3786,-5.1860
+05543,Arriondas,Arriondas,,ES,,43.3875,-5.1883
+05545,Fuentes,Fuentes,,ES,,43.4014,-5.1431
+05547,Toraño,Toraño,,ES,,43.4123,-5.1180
+05549,Cuevas,Cuevas,,ES,,43.4311,-5.0733
+05551,Llovio,Llovio,,ES,,43.4406,-5.0556
+05553,Ribadesella,Ribadesella,,ES,,43.4594,-5.0545
+05555,Camango,Camango,,ES,,43.4482,-5.0188
+05557,Belmonte de Pría,Belmonte de Pría,,ES,,43.4398,-4.9823
+05559,Nueva,Nueva,,ES,,43.4406,-4.9355
+05561,Villahormes,Villahormes,,ES,,43.4420,-4.9038
+05563,Posada,Posada,,ES,,43.4248,-4.8650
+05565,Balmori,Balmori,,ES,,43.4215,-4.8358
+05567,Celorio,Celorio,,ES,,43.4250,-4.8113
+05569,Poo,Poo,,ES,,43.4243,-4.7819
+05571,Llanes,Llanes,,ES,,43.4209,-4.7587
+05573,San Roque del Acebal,San Roque del Acebal,,ES,,43.3947,-4.7301
+05575,Vidiago,Vidiago,,ES,,43.3965,-4.6730
+05577,Pendueles,Pendueles,,ES,,43.3928,-4.6304
+05579,Colombres,Colombres,,ES,,43.3827,-4.5571
+05602,Valdecilla la Marga,Valdecilla la Marga,,ES,,43.4529,-3.8282
+05621,Torrelavega-Centro,Torrelavega-Centro,,ES,,43.3510,-4.0512
+05623,Puente San Miguel,Puente San Miguel,,ES,,43.3587,-4.0878
+05637,Cabezón de la Sal,Cabezón de la Sal,,ES,,43.3079,-4.2319
+05641,Treceño,Treceño,,ES,,43.3183,-4.3090
+05643,Roiz,Roiz,,ES,,43.3282,-4.3493
+05644,El Barcenal,El Barcenal,,ES,,43.3403,-4.3833
+05645,San Vicente de la Barquera,San Vicente de la Barquera,,ES,,43.3678,-4.4045
+05647,Pesués,Pesués,,ES,,43.3703,-4.4802
+05649,Unquera,Unquera,,ES,,43.3748,-4.5143
+05651,Nueva Montaña,Nueva Montaña,,ES,,43.4402,-3.8494
+05652,Valle Real,Valle Real,,ES,,43.4275,-3.8405
+05655,Maliaño Vidriera,Maliaño Vidriera,,ES,,43.4160,-3.8411
+05657,Astillero,Astillero,,ES,,43.4037,-3.8207
+05661,Heras,Heras,,ES,,43.4009,-3.7666
+05663,Orejo,Orejo,,ES,,43.3995,-3.7384
+05672,Puente Agüero,Puente Agüero,,ES,,43.4065,-3.7193
+05673,Villaverde de Pontones,Villaverde de Pontones,,ES,,43.4113,-3.7036
+05675,Hoz de Anero,Hoz de Anero,,ES,,43.4049,-3.6669
+05677,Beranga,Beranga,,ES,,43.4137,-3.5771
+05679,Gama,Gama,,ES,,43.4231,-3.5247
+05681,Cicero,Cicero,,ES,,43.4171,-3.4905
+05683,Treto,Treto,,ES,,43.3941,-3.4692
+05685,Limpias,Limpias,,ES,,43.3588,-3.4333
+05687,Marrón,Marrón,,ES,,43.3466,-3.4209
+05689,Udalla,Udalla,,ES,,43.3137,-3.4455
+05691,Gibaja,Gibaja,,ES,,43.2822,-3.4383
+05721,Arla Berrón,Arla Berrón,,ES,,43.1667,-3.2276
+05722,Ungo Nava,Ungo Nava,,ES,,43.1429,-3.2647
+05724,Mercadillo Villasana,Mercadillo Villasana,,ES,,43.1052,-3.2645
+05727,Cadagua,Cadagua,,ES,,43.0682,-3.3473
+05730,Bercedo-Montija,Bercedo-Montija,,ES,,43.0885,-3.4560
+05731,Quintana de los Prados,Quintana de los Prados,,ES,,43.0800,-3.5100
+05732,Espinosa de los Monteros,Espinosa de los Monteros,,ES,,43.0743,-3.5371
+05733,Redondo,Redondo,,ES,,43.0630,-3.6079
+05734,Sotoscueva,Sotoscueva,,ES,,43.0453,-3.6883
+05735,Pedrosa,Pedrosa,,ES,,43.0124,-3.7379
+05736,Dosante Cidad,Dosante Cidad,,ES,,43.0012,-3.7452
+05737,Robredo Ahedo,Robredo Ahedo,,ES,,43.0191,-3.8092
+05738,Soncillo,Soncillo,,ES,,43.0058,-3.8449
+05739,Cabañas de Virtus,Cabañas de Virtus,,ES,,42.9964,-3.8585
+05740,Arija,Arija,,ES,,42.9913,-3.9450
+05741,Llano,Llano,,ES,,42.9881,-3.9824
+05742,Las Rozas de Valdearroyo,Las Rozas de Valdearroyo,,ES,,42.9736,-4.0299
+05743,Montes Claros,Montes Claros,,ES,,42.9343,-4.0501
+05744,Los Carabeos,Los Carabeos,,ES,,42.9103,-4.0752
+05747,Cillamayor,Cillamayor,,ES,,42.8578,-4.2792
+05748,Salinas de Pisuerga,Salinas de Pisuerga,,ES,,42.8513,-4.3862
+05749,Vado-Cervera,Vado-Cervera,,ES,,42.8394,-4.4948
+05750,Castrejón de la Peña,Castrejón de la Peña,,ES,,42.8120,-4.6016
+05751,Villaverde Tarilonte,Villaverde Tarilonte,,ES,,42.8184,-4.6854
+05752,Santibáñez de la Peña,Santibáñez de la Peña,,ES,,42.8020,-4.7415
+05753,Guardo Apeadero,Guardo Apeadero,,ES,,42.7877,-4.8451
+05754,Guardo,Guardo,,ES,,42.7910,-4.8519
+05755,La Llama de la Guzpeña,La Llama de la Guzpeña,,ES,,42.7702,-5.0412
+05756,La Espina,La Espina,,ES,,42.7869,-4.9052
+05757,Valcuende,Valcuende,,ES,,42.7656,-4.9293
+05758,Puente Almuhey,Puente Almuhey,,ES,,42.7876,-4.9719
+05759,Prado de la Guzpeña,Prado de la Guzpeña,,ES,,42.7832,-5.0271
+05760,Valle de las Casas,Valle de las Casas,,ES,,42.7678,-5.0714
+05761,Cistierna,Cistierna,,ES,,42.8032,-5.1308
+05763,La Ercina,La Ercina,,ES,,42.8088,-5.2139
+05766,Boñar,Boñar,,ES,,42.8628,-5.3285
+05767,La Vecilla,La Vecilla,,ES,,42.8551,-5.4121
+05770,Matallana,Matallana,,ES,,42.8411,-5.5219
+05776,San Feliz,San Feliz,,ES,,42.6823,-5.5379
+05778,Feve-León,Feve-León,,ES,,42.6025,-5.5749
+05790,Sorriba,Sorriba,,ES,,42.7863,-5.1275
+05799,Cerezal de la Guzpeña,Cerezal de la Guzpeña,,ES,,42.7798,-5.0056
+05803,La Asunción Universidad,La Asunción Universidad,,ES,,42.6161,-5.5661
+06002,Alhama de Murcia,Alhama de Murcia,,ES,,37.8494,-1.4145
+06003,Totana,Totana,,ES,,37.7635,-1.4956
+06006,Lorca-Sutullena,Lorca-Sutullena,,ES,,37.6721,-1.6962
+07004,Águilas,Águilas,,ES,,37.4099,-1.5725
+08004,Segovia-Guiomar,Segovia,,ES,,40.9106,-4.0946
+08223,Vigo Urzaiz,Vigo,,ES,,42.2342,-8.7137
+08224,Redondela AV,Redondela,,ES,,42.2845,-8.6036
+08240,Medina del Campo AV,Medina del Campo,,ES,,41.3175,-4.9101
+08247,Sanabria AV,Palacios de Sanabria,,ES,,42.0451,-6.5631
+08251,A Gudiña-Porta de Galicia,A Gudiña-Porta de Galicia,,ES,,42.0635,-7.1356
+10000,Madrid-Príncipe Pío,Madrid,,ES,,40.4215,-3.7190
+10001,Aravaca,Aravaca,,ES,,40.4485,-3.7856
+10002,Pozuelo,Pozuelo,,ES,,40.4475,-3.8003
+10005,Las Rozas,Las Rozas,,ES,,40.4943,-3.8682
+10100,Pinar de las Rozas,Pinar de las Rozas,,ES,,40.5223,-3.8822
+10101,Las Matas,Las Matas,,ES,,40.5524,-3.8968
+10103,Torrelodones,Torrelodones,,ES,,40.5746,-3.9566
+10104,Galapagar-La Navata,Galapagar-La Navata,,ES,,40.6003,-3.9823
+10200,Villalba de Guadarrama,Villalba de Guadarrama,,ES,,40.6265,-4.0080
+10201,San Yago,San Yago,,ES,,40.6179,-4.0311
+10202,Las Zorreras-Navalquejigo,Las Zorreras-Navalquejigo,,ES,,40.6093,-4.0464
+10203,El Escorial,El Escorial,,ES,,40.5854,-4.1324
+10204,Zarzalejo,Zarzalejo,,ES,,40.5389,-4.1581
+10205,Robledo de Chavela,Robledo de Chavela,,ES,,40.5208,-4.2468
+10206,Santa María de la Alameda-Peguerinos,Santa María de la Alameda,,ES,,40.5690,-4.2691
+10207,Las Navas del Marqués,"Navas del Marqués, Las",,ES,,40.5892,-4.3623
+10208,Navalperal,Navalperal de Pinares,,ES,,40.5912,-4.4084
+10209,El Pimpollar,Santa María de la Alameda,,ES,,40.5676,-4.2835
+10300,Herradón-La Cañada,Herradón de Pinares,,ES,,40.5993,-4.4950
+10302,Guimorcondo,Tornadizos de Ávila,,ES,,40.6491,-4.6150
+10400,Ávila,Ávila,,ES,,40.6573,-4.6833
+10409,Arévalo,Arévalo,,ES,,41.0471,-4.7020
+10500,Medina del Campo,Medina del Campo,,ES,,41.3176,-4.9099
+10501,Pozaldez,Pozaldez,,ES,,41.3679,-4.8360
+10502,Matapozuelos,Matapozuelos,,ES,,41.4228,-4.8010
+10503,Valdestillas,Valdestillas,,ES,,41.4887,-4.7729
+10504,Viana,Viana de Cega,,ES,,41.5241,-4.7545
+10600,Valladolid-Campo Grande,Valladolid,,ES,,41.6422,-4.7270
+10602,Cabezón del Pisuerga,Cabezón de Pisuerga,,ES,,41.7373,-4.6513
+10603,Corcos-Aguilarejo,Corcos,,ES,,41.7664,-4.6235
+10604,Cubillas de Santa Marta,Cubillas de Santa Marta,,ES,,41.8089,-4.5798
+10605,Dueñas,Dueñas,,ES,,41.8705,-4.5412
+10610,Valladolid Universidad,Valladolid,,ES,,41.6603,-4.7040
+11000,Venta de Baños,Venta de Baños,,ES,,41.9174,-4.4958
+11004,Magaz,Magaz de Pisuerga,,ES,,41.9766,-4.4321
+11006,Quintana del Puente,Quintana del Puente,,ES,,42.0800,-4.1986
+11009,Villaquirán,Villaquirán de los Infantes,,ES,,42.2157,-3.9994
+11014,Burgos-Rosa Manzano,Burgos,,ES,,42.3712,-3.6663
+11109,Briviesca,Briviesca,,ES,,42.5428,-3.3193
+11111,Pancorbo,Pancorbo,,ES,,42.6305,-3.1123
+11200,Miranda de Ebro,Miranda de Ebro,,ES,,42.6910,-2.9404
+11203,Manzanos,Ribera Baja/Erribera Beitia,,ES,,42.7429,-2.8675
+11204,La Puebla de Arganzón,Condado de Treviño,,ES,,42.7652,-2.8304
+11205,Nanclares-Langraiz,Iruña Oka/Iruña de Oca,,ES,,42.8162,-2.8049
+11208,Vitoria-Gasteiz,Vitoria-Gasteiz,,ES,,42.8415,-2.6726
+11210,Alegría-Dulantzi,Alegría-Dulantzi,,ES,,42.8487,-2.5147
+11212,Agurain-Salvatierra de Álava,Salvatierra/Agurain,,ES,,42.8464,-2.3892
+11213,Araia,Arraia-Maeztu,,ES,,42.8696,-2.3068
+11300,Altsasu,Altsasu/Alsasua,,ES,,42.8948,-2.1812
+11305,Brinkola,Brinkola,,ES,,43.0190,-2.3347
+11306,Legazpi,Legazpi,,ES,,43.0510,-2.3306
+11400,Zumarraga,Zumarraga,,ES,,43.0871,-2.3202
+11402,Ormáiztegui,Ormáiztegui,,ES,,43.0403,-2.2565
+11404,Beasain,Beasain,,ES,,43.0463,-2.2023
+11405,Ordizia,Ordizia,,ES,,43.0528,-2.1792
+11500,Tolosa,Tolosa,,ES,,43.1354,-2.0791
+11501,Tolosa-Centro,Tolosa-Centro,,ES,,43.1394,-2.0741
+11503,Billabona-Zizurkil,Billabona-Zizurkil,,ES,,43.1892,-2.0554
+11504,Andoain-Centro,Andoain-Centro,,ES,,43.2156,-2.0205
+11507,Hernani-Erdia,Hernani-Erdia,,ES,,43.2665,-1.9726
+11511,San Sebastián-Donostia,San Sebastián-Donostia,,ES,,43.3177,-1.9767
+11515,Pasaia,Pasaia,,ES,,43.3189,-1.9172
+11516,Lezo-Rentería,Lezo-Rentería,,ES,,43.3159,-1.8994
+11600,Irun,Irun,,ES,,43.3395,-1.8013
+12001,Los Negrales,Los Negrales,,ES,,40.6386,-4.0219
+12002,Alpedrete,Alpedrete,,ES,,40.6581,-4.0350
+12004,Collado Mediano,Collado Mediano,,ES,,40.6929,-4.0359
+12005,Los Molinos-Guadarrama,Los Molinos-Guadarrama,,ES,,40.7066,-4.0672
+12006,Cercedilla,Cercedilla,,ES,,40.7376,-4.0663
+12007,Tablada,Guadarrama,,ES,,40.7056,-4.1253
+12008,Gudillos,"Espinar, El",,ES,,40.7169,-4.1577
+12009,San Rafael,"Espinar, El",,ES,,40.7149,-4.1814
+12010,El Espinar,"Espinar, El",,ES,,40.7409,-4.1895
+12011,Los Ángeles de San Rafael,Otero de Herreros,,ES,,40.7779,-4.2069
+12012,Otero-Herreros,Otero de Herreros,,ES,,40.8010,-4.2035
+12013,Ortigosa del Monte,Ortigosa del Monte,,ES,,40.8328,-4.1681
+12014,Navas de Riofrío-La Losa,Navas de Riofrío,,ES,,40.8567,-4.1411
+12100,Segovia,Segovia,,ES,,40.9340,-4.1136
+13106,Llodio,Llodio,,ES,,43.1424,-2.9607
+13200,Bilbao-Intermod. Abando Indalecio Prieto,Bilbao-Intermod. Abando Indalecio Prieto,,ES,,43.2601,-2.9286
+13206,Ametzola,Ametzola,,ES,,43.2547,-2.9437
+14100,Palencia,Palencia,,ES,,42.0157,-4.5341
+14101,Monzón de Campos,Monzón de Campos,,ES,,42.1055,-4.5017
+14102,Amusco,Amusco,,ES,,42.1780,-4.4807
+14103,Piña,Piña de Campos,,ES,,42.2117,-4.4347
+14104,Frómista,Frómista,,ES,,42.2649,-4.4024
+14107,Osorno,Osorno la Mayor,,ES,,42.4151,-4.3574
+14108,Espinosa de Villagonzalo,Espinosa de Villagonzalo,,ES,,42.4524,-4.3678
+14111,Herrera de Pisuerga,Herrera de Pisuerga,,ES,,42.5985,-4.3167
+14112,Alar del Rey,Alar del Rey,,ES,,42.6568,-4.3114
+14113,Mave,Aguilar de Campoo,,ES,,42.7237,-4.2762
+14114,Aguilar de Campoo,Aguilar de Campoo,,ES,,42.7854,-4.2339
+14115,Quintanilla de las Torres,Pomar de Valdivia,,ES,,42.8190,-4.2028
+14117,El Carrión,Monzón de Campos,,ES,,42.1166,-4.5007
+14200,Mataporquera,Mataporquera,,ES,,42.8709,-4.1654
+14202,Reinosa,Reinosa,,ES,,42.9945,-4.1409
+14206,Bárcena,Bárcena,,ES,,43.1287,-4.0535
+14210,Los Corrales de Buelna,Los Corrales de Buelna,,ES,,43.2551,-4.0639
+14213,Torrelavega,Torrelavega,,ES,,43.3277,-4.0427
+14216,Renedo,Renedo,,ES,,43.3531,-3.9496
+14220,Maliaño,Maliaño,,ES,,43.4161,-3.8411
+14223,Santander,Santander,,ES,,43.4584,-3.8110
+14230,Valdecilla,Valdecilla,,ES,,43.4541,-3.8278
+15001,Grijota,Grijota,,ES,,42.0492,-4.5840
+15003,Becerril,Becerril de Campos,,ES,,42.1047,-4.6471
+15004,Paredes de Nava,Paredes de Nava,,ES,,42.1507,-4.6976
+15006,Cisneros,Cisneros,,ES,,42.1911,-4.8502
+15007,Villada,Villada,,ES,,42.2452,-4.9706
+15008,Grajal,Grajal de Campos,,ES,,42.3232,-5.0134
+15009,Sahagún,Sahagún,,ES,,42.3693,-5.0227
+15012,El Burgo Ranero,"Burgo Ranero, El",,ES,,42.4258,-5.2086
+15014,Santas Martas,Santas Martas,,ES,,42.4600,-5.3868
+15015,Palanquinos,Villanueva de las Manzanas,,ES,,42.4607,-5.4976
+15100,León,León,,ES,,42.5960,-5.5824
+15106,La Robla,"Robla, La",,ES,,42.8045,-5.6263
+15108,La Pola de Gordón,"Pola de Gordón, La",,ES,,42.8541,-5.6745
+15109,Santa Lucía,"Pola de Gordón, La",,ES,,42.8751,-5.6396
+15112,Villamanín,Villamanín,,ES,,42.9367,-5.6576
+15113,Busdongo,Villamanín,,ES,,42.9845,-5.7054
+15116,Linares-Congostinas,Lena,,ES,,43.1017,-5.7722
+15118,Puente de los Fierros,Puente de los Fierros,,ES,,43.0716,-5.7695
+15120,Campomanes,Campomanes,,ES,,43.1101,-5.8164
+15122,Pola de Lena,Pola de Lena,,ES,,43.1587,-5.8310
+15200,Ujo,Ujo,,ES,,43.2047,-5.7926
+15203,Mieres-Puente,Mieres-Puente,,ES,,43.2500,-5.7823
+15211,Oviedo,Oviedo,,ES,,43.3664,-5.8548
+15217,La Corredoria,La Corredoria,,ES,,43.3881,-5.8273
+15218,Llamaquique,Llamaquique,,ES,,43.3588,-5.8573
+15401,Calzada de Asturias,Calzada de Asturias,,ES,,43.5354,-5.6972
+15410,Gijón-Sanz Crespo,Gijón-Sanz Crespo,,ES,,43.5377,-5.6758
+16403,Avilés,Avilés,,ES,,43.5613,-5.9228
+17000,Madrid-Chamartín-Clara Campoamor,Madrid,,ES,,40.4712,-3.6830
+18000,Madrid-Atocha Cercanías,Madrid,,ES,,40.4066,-3.6894
+18001,Madrid-Recoletos,Madrid,,ES,,40.4234,-3.6909
+18002,Madrid-Nuevos Ministerios,Madrid,,ES,,40.4466,-3.6923
+20002,Quintana-Raneros,Santovenia de la Valdoncina,,ES,,42.5501,-5.6378
+20005,Veguellina,Villarejo de Órbigo,,ES,,42.4335,-5.8876
+20006,Barrientos,Valderrey,,ES,,42.4143,-5.9640
+20007,Nistal,San Justo de la Vega,,ES,,42.4245,-6.0080
+20008,Villavante,Santa Marina del Rey,,ES,,42.4646,-5.8389
+20100,Astorga,Astorga,,ES,,42.4595,-6.0472
+20102,Vega-Magaz,Magaz de Cepeda,,ES,,42.5538,-6.0683
+20103,Porqueros,Magaz de Cepeda,,ES,,42.5989,-6.1082
+20104,Brañuelas,Villagatón,,ES,,42.6326,-6.2010
+20106,La Granja,Torre del Bierzo,,ES,,42.6149,-6.2825
+20109,Torre del Bierzo,Torre del Bierzo,,ES,,42.5956,-6.3291
+20111,Bembibre,Bembibre,,ES,,42.6096,-6.4220
+20113,San Miguel de las Dueñas,Congosto,,ES,,42.5864,-6.5238
+20200,Ponferrada,Ponferrada,,ES,,42.5454,-6.6024
+20203,Villadepalos,Carracedelo,,ES,,42.5369,-6.7511
+20204,Toral de los Vados,Toral de los Vados,,ES,,42.5411,-6.7767
+20207,Covas,Rubiá,,ES,,42.4753,-6.8309
+20208,Quereño,Rubiá,,ES,,42.4207,-6.8295
+20210,Sobradelo,Carballeda de Valdeorras,,ES,,42.4149,-6.9120
+20211,O Barco de Valdeorras,"Barco de Valdeorras, O",,ES,,42.4183,-6.9850
+20212,Vilamartín de Valdeorras,Vilamartín de Valdeorras,,ES,,42.4118,-7.0612
+20213,A Rúa-Petín,"Rúa, A",,ES,,42.3928,-7.1133
+20214,Montefurado,Quiroga,,ES,,42.3940,-7.1984
+20216,San Clodio-Quiroga,Ribas de Sil,,ES,,42.4653,-7.2872
+20218,A Pobra Do Brollón,"Pobra do Brollón, A",,ES,,42.5337,-7.4001
+20300,Monforte de Lemos,Monforte de Lemos,,ES,,42.5297,-7.5036
+20305,Sarria,Sarria,,ES,,42.7840,-7.4188
+20306,Pedrelo-Céltigos,Sarria,,ES,,42.8329,-7.3933
+20309,Lugo,Lugo,,ES,,43.0152,-7.5522
+20310,Rábade,Rábade,,ES,,43.1214,-7.6248
+20312,Baamonde,Begonte,,ES,,43.1734,-7.7561
+20313,Parga,Guitiriz,,ES,,43.1636,-7.8374
+20314,Guitiriz,Guitiriz,,ES,,43.1791,-7.8950
+20316,Teixeiro,Curtis,,ES,,43.1414,-8.0377
+20317,Curtis,Curtis,,ES,,43.1272,-8.1432
+20318,Piñoi,Oza-Cesuras,,ES,,43.1279,-8.1635
+20319,Cesuras,Oza-Cesuras,,ES,,43.1731,-8.2005
+20320,Oza Dos Ríos,Oza-Cesuras,,ES,,43.2188,-8.1871
+20400,Betanzos-Infesta,Betanzos,,ES,,43.2707,-8.2258
+20402,Cecebre,Cambre,,ES,,43.2879,-8.3078
+20403,Cambre,Cambre,,ES,,43.2905,-8.3521
+20404,O Burgo-Santiago,Culleredo,,ES,,43.3178,-8.3688
+20410,Elviña-Universidade,"Coruña, A",,ES,,43.3352,-8.4131
+21001,Betanzos-Cidade,Betanzos,,ES,,43.2841,-8.2159
+21002,Miño,Miño,,ES,,43.3494,-8.2073
+21003,Perbes,Miño,,ES,,43.3782,-8.2011
+21004,Pontedeume,Pontedeume,,ES,,43.4118,-8.1804
+21005,Cabanas,Cabanas,,ES,,43.4156,-8.1688
+21007,Barallobre,Fene,,ES,,43.4629,-8.1886
+21008,Perlío,Fene,,ES,,43.4723,-8.1748
+21009,Neda,Neda,,ES,,43.4954,-8.1610
+21010,Ferrol,Ferrol,,ES,,43.4880,-8.2311
+22001,Canaval,Sober,,ES,,42.4829,-7.5877
+22002,Areas,Sober,,ES,,42.4578,-7.6288
+22003,Santo Estevo Do Sil,Pantón,,ES,,42.4269,-7.6617
+22004,San Pedro Do Sil,Pantón,,ES,,42.4414,-7.7041
+22005,Os Peares,"Peroxa, A",,ES,,42.4514,-7.7355
+22006,Barra de Miño,Coles,,ES,,42.4011,-7.8026
+22100,Ourense,Ourense,,ES,,42.3504,-7.8728
+22101,Barbantes,Cenlle,,ES,,42.3384,-8.0117
+22102,Ribadavia,Ribadavia,,ES,,42.2931,-8.1393
+22103,Filgueira,Crecente,,ES,,42.2199,-8.1848
+22104,Frieira,Crecente,,ES,,42.1549,-8.2010
+22105,Pousa-Crecente,Crecente,,ES,,42.1367,-8.2349
+22106,Arbo,Arbo,,ES,,42.1071,-8.3002
+22107,Sela,Arbo,,ES,,42.0921,-8.3560
+22108,As Neves,"Neves, As",,ES,,42.0755,-8.4201
+22109,Salvaterra,Salvaterra de Miño,,ES,,42.0816,-8.4951
+22110,Caldelas,Tui,,ES,,42.0558,-8.5663
+22200,Guillarei,Tui,,ES,,42.0657,-8.6225
+22201,O Porriño,"Porriño, O",,ES,,42.1642,-8.6220
+22300,Redondela,Redondela,,ES,,42.2860,-8.6194
+22308,Vigo-Guixar,Vigo,,ES,,42.2393,-8.7146
+22402,Valença do Minho,VALENÇA DO MINHO,,ES,,42.0247,-8.6397
+23000,Redondela-Picota,Redondela,,ES,,42.2869,-8.6071
+23001,Cesantes,Redondela,,ES,,42.3103,-8.6165
+23002,Arcade,Soutomaior,,ES,,42.3405,-8.6112
+23004,Pontevedra,Pontevedra,,ES,,42.4220,-8.6355
+23005,Portela,Barro,,ES,,42.5178,-8.6546
+23008,Vilagarcía de Arousa,Vilagarcía de Arousa,,ES,,42.6022,-8.7625
+23009,Catoira,Catoira,,ES,,42.6722,-8.7253
+23010,Pontecesures,Pontecesures,,ES,,42.7230,-8.6521
+23011,Padrón,Padrón,,ES,,42.7390,-8.6526
+23013,Osebe,Teo,,ES,,42.8253,-8.6158
+23018,Pontevedra Universidad,Pontevedra,,ES,,42.4387,-8.6305
+23021,Padrón Barbanza,Padrón,,ES,,42.7390,-8.6526
+30000,Monfragüe,Malpartida de Plasencia,,ES,,39.9375,-6.1009
+30002,Plasencia,Plasencia,,ES,,40.0223,-6.0994
+30100,Salamanca,Salamanca,,ES,,40.9722,-5.6490
+30110,Salamanca-La Alamedilla,Salamanca,,ES,,40.9668,-5.6564
+30200,Zamora,Zamora,,ES,,41.5159,-5.7397
+31002,Nava del Rey,Nava del Rey,,ES,,41.3347,-5.0768
+31006,Toro,Toro,,ES,,41.5122,-5.3850
+31104,Carbajales de Alba,Carbajales de Alba,,ES,,41.6815,-5.9719
+31106,Ferreruela de Tábara,Ferreruela,,ES,,41.7641,-6.0739
+31107,Abejera,Riofrío de Aliste,,ES,,41.8094,-6.1419
+31108,Sarracín de Aliste,Riofrío de Aliste,,ES,,41.8485,-6.2051
+31109,Cabañas de Aliste,Riofrío de Aliste,,ES,,41.8546,-6.2463
+31112,Linarejos-Pedroso,Manzanal de Arriba,,ES,,41.9470,-6.4845
+31200,Puebla de Sanabria,Puebla de Sanabria,,ES,,42.0458,-6.6268
+31303,A Friela-Maside,Maside,,ES,,42.4114,-8.0290
+31304,O Carballiño,"Carballiño, O",,ES,,42.4313,-8.0689
+31306,O Irixo,"Irixo, O",,ES,,42.5197,-8.1052
+31308,Lalín,Lalín,,ES,,42.6325,-8.1427
+31400,Santiago de Compostela-Daniel Castelao,Santiago de Compostela,,ES,,42.8708,-8.5447
+31411,Uxes,Arteixo,,ES,,43.2974,-8.4444
+31412,A Coruña,"Coruña, A",,ES,,43.3497,-8.4156
+31415,Ordes,Ordes,,ES,,43.0375,-8.4484
+31416,Cerceda-Meirama,Cerceda,,ES,,43.2079,-8.4468
+32001,Campillo,"Campillo, El",,ES,,41.2595,-5.0178
+32002,El Carpio,Carpio,,ES,,41.2155,-5.1145
+32003,Fresno el Viejo,Fresno el Viejo,,ES,,41.1914,-5.1381
+32004,Cantalapiedra,Cantalapiedra,,ES,,41.1336,-5.1830
+32006,El Pedroso de la Armuña,"Pedroso de la Armuña, El",,ES,,41.0799,-5.4060
+32007,Pitiegua,Pitiegua,,ES,,41.0637,-5.4742
+32008,Gomecello,Gomecello,,ES,,41.0419,-5.5416
+32009,Moriscos,Moriscos,,ES,,41.0116,-5.5847
+34002,Cardeñosa de Ávila,Cardeñosa,,ES,,40.7391,-4.7508
+34005,San Pedro del Arroyo,San Pedro del Arroyo,,ES,,40.8038,-4.8714
+34007,Crespos,Crespos,,ES,,40.8701,-4.9680
+34008,Narros del Castillo,Narros del Castillo,,ES,,40.8666,-5.0529
+34010,Peñaranda de Bracamonte,Peñaranda de Bracamonte,,ES,,40.8981,-5.2064
+34011,Villar de Gallimazo,Villar de Gallimazo,,ES,,40.9520,-5.2962
+34012,Babilafuente,Babilafuente,,ES,,40.9724,-5.4306
+34013,San Morales,San Morales,,ES,,40.9842,-5.4930
+34014,Aldealengua,Aldealengua,,ES,,40.9799,-5.5530
+35001,Leganés,Leganés,,ES,,40.3286,-3.7713
+35002,Fuenlabrada,Fuenlabrada,,ES,,40.2834,-3.7994
+35005,Illescas,Illescas,,ES,,40.1209,-3.8423
+35012,Humanes,Humanes,,ES,,40.2558,-3.8287
+35105,Torrijos,Torrijos,,ES,,39.9790,-4.2830
+35109,Montearagón,Montearagón,,ES,,39.9610,-4.6471
+35200,Talavera de la Reina,Talavera de la Reina,,ES,,39.9707,-4.8265
+35203,Oropesa de Toledo,Oropesa,,ES,,39.9217,-5.1861
+35206,Navalmoral de la Mata,Navalmoral de la Mata,,ES,,39.8949,-5.5456
+35207,Casatejada,Casatejada,,ES,,39.8919,-5.6777
+35301,Mirabel,Mirabel,,ES,,39.8662,-6.2290
+35302,Casas de Millán,Casas de Millán,,ES,,39.8119,-6.3260
+35303,Cañaveral,Cañaveral,,ES,,39.7891,-6.3750
+35400,Cáceres,Cáceres,,ES,,39.4611,-6.3857
+35402,Arroyo de Malpartida,Cáceres,,ES,,39.4681,-6.5336
+35405,San Vicente de Alcántara,San Vicente de Alcántara,,ES,,39.3816,-7.1171
+35406,Valencia de Alcántara,Valencia de Alcántara,,ES,,39.4269,-7.2307
+37200,Ciudad Real,Ciudad Real,,ES,,38.9853,-3.9136
+37300,Puertollano,Puertollano,,ES,,38.6913,-4.1117
+37302,Brazatortas-Veredas,Brazatortas,,ES,,38.6688,-4.3165
+37305,Almadenejos-Almadén,Almadén,,ES,,38.7406,-4.7304
+37308,Guadalmez-Los Pedroches,Guadalmez,,ES,,38.6992,-4.9298
+37311,Cabeza del Buey,Cabeza del Buey,,ES,,38.7239,-5.2271
+37400,Almorchón,Cabeza del Buey,,ES,,38.6966,-5.2905
+37402,Castuera,Castuera,,ES,,38.7350,-5.5416
+37404,Campanario,Campanario,,ES,,38.8534,-5.6414
+37406,Villanueva de la Serena,Villanueva de la Serena,,ES,,38.9689,-5.7965
+37407,Don Benito,Don Benito,,ES,,38.9669,-5.8629
+37409,Valdetorres,Valdetorres,,ES,,38.9133,-6.0694
+37410,Guareña,Guareña,,ES,,38.8967,-6.1288
+37500,Mérida,Mérida,,ES,,38.9215,-6.3438
+37603,Montijo,Montijo,,ES,,38.9135,-6.5986
+37604,Guadiana,Guadiana del Caudillo,,ES,,38.9221,-6.6900
+37606,Badajoz,Badajoz,,ES,,38.8907,-6.9818
+37608,Montijo-El Molino,Montijo,,ES,,38.9140,-6.6183
+37611,Garrovilla-Las Vegas,"Garrovilla, La",,ES,,38.9158,-6.4741
+37704,Villanueva de Córdoba,Villanueva de Córdoba,,ES,,38.2554,-4.5710
+40002,Calamonte,Calamonte,,ES,,38.8869,-6.3830
+40004,Almendralejo,Almendralejo,,ES,,38.6847,-6.3998
+40005,Villafranca de los Barros,Villafranca de los Barros,,ES,,38.5644,-6.3520
+40006,Los Santos de Maimona,"Santos de Maimona, Los",,ES,,38.4497,-6.3617
+40008,Zafra Feria,Zafra,,ES,,38.4244,-6.4101
+40100,Zafra,Zafra,,ES,,38.4136,-6.4051
+40105,Llerena,Llerena,,ES,,38.2370,-6.0090
+40107,Fuente del Arco,Fuente del Arco,,ES,,38.1635,-5.9005
+40108,Guadalcanal,Guadalcanal,,ES,,38.0902,-5.8034
+40113,Cazalla-Constantina,Cazalla-Constantina,,ES,,37.9329,-5.7044
+40115,Pedroso,Pedroso,,ES,,37.8374,-5.7625
+40119,Villanueva del Río-Minas,Villanueva del Río-Minas,,ES,,37.6617,-5.7122
+40122,Tocina,Tocina,,ES,,37.6093,-5.7317
+42005,Fregenal de la Sierra,Fregenal de la Sierra,,ES,,38.1676,-6.6379
+42006,Cumbres Mayores,Cumbres Mayores,,ES,,38.0531,-6.6316
+42008,Jabugo-Galaroza,Jabugo,,ES,,37.9282,-6.7739
+42009,Almonaster-Cortegana,Almonaster la Real,,ES,,37.9012,-6.7974
+42012,Valdelamusa,Cortegana,,ES,,37.7871,-6.8737
+42013,El Tamujoso,"Cerro de Andévalo, El",,ES,,37.7203,-6.9006
+42015,Calañas,Calañas,,ES,,37.6520,-6.8758
+42016,Los Milanos,Calañas,,ES,,37.5862,-6.9199
+42018,El Cobujón,Calañas,,ES,,37.5165,-6.9534
+42019,Belmonte,San Bartolomé de la Torre,,ES,,37.4619,-6.9475
+42020,Gibraleón,Gibraleón,,ES,,37.3685,-6.9621
+43005,Benacazón,Benacazón,,ES,,37.3569,-6.2082
+43008,Carrión de los Céspedes,Carrión de los Céspedes,,ES,,37.3690,-6.3351
+43009,Escacena,Escacena del Campo,,ES,,37.3978,-6.3920
+43011,La Palma del Condado,"Palma del Condado, La",,ES,,37.3907,-6.5544
+43012,Villarrasa,Villarrasa,,ES,,37.3870,-6.5988
+43015,Niebla-Puerta del Buey,Niebla,,ES,,37.3588,-6.6813
+43019,Huelva,Huelva,,ES,,37.2526,-6.9448
+43021,San Juan del Puerto,San Juan del Puerto,,ES,,37.3119,-6.8411
+50002,Cinco Casas,Alcázar de San Juan,,ES,,39.1693,-3.2327
+50100,Manzanares,Manzanares,,ES,,39.0058,-3.3705
+50102,Valdepeñas,Valdepeñas,,ES,,38.7629,-3.3957
+50200,Santa Cruz de Mudela,Santa Cruz de Mudela,,ES,,38.6444,-3.4515
+50202,Almuradiel-Viso del Marqués,Almuradiel,,ES,,38.5143,-3.5019
+50207,Vilches,Vilches,,ES,,38.2157,-3.5176
+50300,Linares-Baeza,Linares,,ES,,38.0689,-3.5894
+50400,Espelúy,Espelúy,,ES,,38.0102,-3.8327
+50403,Andújar,Andújar,,ES,,38.0282,-4.0660
+50407,Villa del Río,Villa del Río,,ES,,37.9813,-4.2838
+50413,Alcolea de Córdoba,Alcolea de Córdoba,,ES,,37.9223,-4.6948
+50417,Campus Universitario de Rabanales,Córdoba,,ES,,37.9126,-4.7209
+50500,Córdoba-Julio Anguita,Córdoba,,ES,,37.8883,-4.7895
+50501,El Higuerón,El Higuerón,,ES,,37.8703,-4.8389
+50502,Villarrubia de Córdoba,Villarrubia de Córdoba,,ES,,37.8476,-4.9153
+50504,Posadas,Posadas,,ES,,37.8040,-5.1063
+50506,Palma del Río,Palma del Río,,ES,,37.7181,-5.2928
+50507,Peñaflor,Peñaflor,,ES,,37.7075,-5.3416
+50600,Lora del Río,Lora del Río,,ES,,37.6613,-5.5296
+50700,Los Rosales,Los Rosales,,ES,,37.5900,-5.7261
+51003,Sevilla-Santa Justa,Sevilla,,ES,,37.3925,-5.9749
+51100,San Bernardo,San Bernardo,,ES,,37.3778,-5.9796
+51103,Dos Hermanas,Dos Hermanas,,ES,,37.2872,-5.9235
+51110,Virgen del Rocío,Virgen del Rocío,,ES,,37.3628,-5.9760
+51111,Bellavista,Bellavista,,ES,,37.3215,-5.9642
+51200,Utrera,Utrera,,ES,,37.1848,-5.7908
+51202,Las Cabezas de San Juan,Las Cabezas de San Juan,,ES,,37.0195,-5.9466
+51203,Lebrija,Lebrija,,ES,,36.9116,-6.0948
+51205,Aeropuerto de Jerez,Aeropuerto de Jerez,,ES,,36.7516,-6.0659
+51300,Jerez de la Frontera,Jerez de la Frontera,,ES,,36.6800,-6.1266
+51400,Puerto de Santa María,Puerto de Santa María,,ES,,36.6041,-6.2179
+51401,Puerto Real,Puerto Real,,ES,,36.5309,-6.1853
+51404,Segunda Aguada,Segunda Aguada,,ES,,36.5135,-6.2770
+51405,Cádiz,Cádiz,,ES,,36.5289,-6.2880
+51406,San Fernando-Bahía Sur,San Fernando-Bahía Sur,,ES,,36.4681,-6.2068
+51409,Cádiz-Estadio,Cádiz,,ES,,36.5029,-6.2721
+54400,Bobadilla,Antequera,,ES,,37.0371,-4.7279
+54403,El Chorro-Caminito del Rey,Álora,,ES,,36.9073,-4.7593
+54404,Las Mellizas,Álora,,ES,,36.8733,-4.7194
+54405,Álora,Álora,,ES,,36.8199,-4.6996
+54413,Málaga María Zambrano,Málaga María Zambrano,,ES,,36.7113,-4.4314
+55001,Campillos,Campillos,,ES,,37.0322,-4.8635
+55003,Almargen-Cañete la Real,Almargen,,ES,,37.0010,-5.0201
+55005,Setenil,Setenil de las Bodegas,,ES,,36.8634,-5.1214
+55007,Ronda,Ronda,,ES,,36.7484,-5.1620
+55008,Arriate,Arriate,,ES,,36.7906,-5.1408
+55010,Benaoján-Montejaque,Benaoján,,ES,,36.7138,-5.2464
+55011,Jimera de Líbar,Jimera de Líbar,,ES,,36.6607,-5.2815
+55012,Cortes de la Frontera,Cortes de la Frontera,,ES,,36.5974,-5.3328
+55013,Gaucín,Gaucín,,ES,,36.5404,-5.3868
+55014,San Pablo,Jimena de la Frontera,,ES,,36.4680,-5.4189
+55015,Jimena de la Frontera,Jimena de la Frontera,,ES,,36.4242,-5.4341
+55017,Almoraima,Castellar de la Frontera,,ES,,36.2775,-5.4305
+55018,San Roque-La Línea,San Roque,,ES,,36.2145,-5.4324
+55019,Los Barrios,"Barrios, Los",,ES,,36.1740,-5.4608
+55020,Algeciras,Algeciras,,ES,,36.1268,-5.4511
+56004,Jódar-Úbeda,Jódar,,ES,,37.9133,-3.3489
+56009,Cabra del Santo Cristo y Alicún,Cabra del Santo Cristo,,ES,,37.6567,-3.2626
+56100,Moreda,Morelábor,,ES,,37.4312,-3.3105
+56103,Benalúa de Guadix,Benalúa,,ES,,37.3453,-3.1632
+56200,Guadix,Guadix,,ES,,37.3169,-3.1272
+56301,Fiñana,Fiñana,,ES,,37.1846,-2.8398
+56305,Gérgal,Gérgal,,ES,,37.1088,-2.5916
+56308,Gádor,Gádor,,ES,,36.9516,-2.4877
+56310,Huercal-Viator,Huercal de Almería,,ES,,36.8852,-2.4367
+56312,Almería,Almería,,ES,,36.8350,-2.4555
+57003,Iznalloz,Iznalloz,,ES,,37.3959,-3.5279
+60000,Madrid-Puerta de Atocha-Almudena Grandes,Madrid,,ES,,40.4064,-3.6909
+60200,Aranjuez,Aranjuez,,ES,,40.0350,-3.6183
+60202,Castillejo-Añover,Aranjuez,,ES,,39.9496,-3.7388
+60203,Villasequilla,Villasequilla,,ES,,39.8795,-3.7285
+60206,Tembleque,Tembleque,,ES,,39.7230,-3.4974
+60207,El Romeral,"Romeral, El",,ES,,39.6945,-3.4305
+60300,Villacañas,Villacañas,,ES,,39.6227,-3.3305
+60301,Quero,Quero,,ES,,39.5042,-3.2661
+60400,Alcázar de San Juan,Alcázar de San Juan,,ES,,39.3956,-3.2057
+60402,Campo de Criptana,Campo de Criptana,,ES,,39.3943,-3.1177
+60406,Socuéllamos,Socuéllamos,,ES,,39.2788,-2.7756
+60500,Villarrobledo,Villarrobledo,,ES,,39.2609,-2.5986
+60503,Minaya,Minaya,,ES,,39.2407,-2.3484
+60505,La Roda de Albacete,"Roda, La",,ES,,39.1996,-2.1625
+60507,La Gineta,"Gineta, La",,ES,,39.1117,-2.0002
+60600,Albacete-Los Llanos,Albacete,,ES,,38.9994,-1.8484
+60800,Almansa,Almansa,,ES,,38.8678,-1.1054
+60900,La Encina,Villena,,ES,,38.7653,-0.9542
+60901,Caudete,Caudete,,ES,,38.7162,-0.9597
+60902,Villena,Villena,,ES,,38.6317,-0.8677
+60904,Sax,Sax,,ES,,38.5443,-0.8137
+60905,Elda-Petrer,Elda,,ES,,38.4849,-0.8011
+60907,Novelda-Aspe,Novelda,,ES,,38.4071,-0.7777
+60911,Alicante/Alacant-Terminal,Alicante/Alacant,,ES,,38.3447,-0.4955
+60913,Sant Vicent Centre,Sant Vicent Centre,,ES,,38.3947,-0.5287
+60914,Universidad de Alicante,Universidad de Alicante,,ES,,38.3842,-0.5284
+61005,Hellín,Hellín,,ES,,38.5088,-1.6884
+61012,Cieza,Cieza,,ES,,38.2466,-1.4217
+61015,Archena-Fortuna,Archena,,ES,,38.1313,-1.2360
+61200,Murcia del Carmen,Murcia del Carmen,,ES,,37.9748,-1.1315
+61303,Balsicas-Mar Menor,Torre-Pacheco,,ES,,37.8188,-0.9509
+61304,Torre-Pacheco,Torre-Pacheco,,ES,,37.7469,-0.9671
+61307,Cartagena,Cartagena,,ES,,37.6050,-0.9751
+62001,Beniel,Beniel,,ES,,38.0449,-0.9995
+62002,Orihuela-Miguel Hernández,Orihuela-Miguel Hernández,,ES,,38.0779,-0.9446
+62003,Callosa de Segura,Callosa de Segura,,ES,,38.1228,-0.8746
+62100,San Isidro-Albatera-Catral,San Isidro-Albatera-Catral,,ES,,38.1670,-0.8381
+62101,Crevillente,Crevillente,,ES,,38.2246,-0.7815
+62102,Elche/Elx-Carrús,Elche/Elx-Carrús,,ES,,38.2690,-0.7064
+62103,Elche/Elx-Parc,Elche/Elx-Parc,,ES,,38.2718,-0.6952
+62104,Torrellano,Torrellano,,ES,,38.2896,-0.5825
+62109,Sant Gabriel,Sant Gabriel,,ES,,38.3291,-0.5087
+64007,Lenova-Manuel,Lenova-Manuel,,ES,,39.0501,-0.4776
+64100,Xàtiva,Xàtiva,,ES,,38.9921,-0.5245
+64102,La Pobla Llarga,La Pobla Llarga,,ES,,39.0833,-0.4697
+64103,Carcaixent,Carcaixent,,ES,,39.1205,-0.4544
+64104,Alzira,Alzira,,ES,,39.1531,-0.4506
+64105,Algemesí,Algemesí,,ES,,39.1931,-0.4409
+64107,Benifaió,Benifaió,,ES,,39.2843,-0.4300
+64200,Silla,Silla,,ES,,39.3620,-0.4150
+64201,Catarroja,Catarroja,,ES,,39.4000,-0.3992
+64202,Massanassa,Massanassa,,ES,,39.4092,-0.3953
+64203,Alfafar-Benetússer,Alfafar-Benetússer,,ES,,39.4224,-0.3926
+65000,València-Estació del Nord,València-Estació del Nord,,ES,,39.4669,-0.3772
+65001,Roca-Cúper,Roca-Cúper,,ES,,39.5262,-0.3238
+65002,València-La Font de Sant Lluís,València-La Font de Sant Lluís,,ES,,39.4416,-0.3714
+65003,València-Cabanyal,València-Cabanyal,,ES,,39.4702,-0.3347
+65005,Albuixech,Albuixech,,ES,,39.5435,-0.3206
+65006,Massalfassar,Massalfassar,,ES,,39.5558,-0.3183
+65007,El Puig,El Puig,,ES,,39.5883,-0.3117
+65008,Puçol,Puçol,,ES,,39.6205,-0.3031
+65200,Sagunt,Sagunt,,ES,,39.6758,-0.2715
+65201,Les Valls,Les Valls,,ES,,39.7193,-0.2398
+65202,Almenara,Almenara,,ES,,39.7488,-0.2184
+65203,La Llosa,La Llosa,,ES,,39.7678,-0.2029
+65204,Chilches/Xilxes,Chilches/Xilxes,,ES,,39.7827,-0.1903
+65205,Moncofa,Moncofa,,ES,,39.8209,-0.1627
+65206,Nules la Villavella,Nules la Villavella,,ES,,39.8532,-0.1527
+65207,Burriana-Alquerías Niño Perdido,Burriana-Alquerías Niño Perdido,,ES,,39.8965,-0.1039
+65208,Vila-Real,Vila-Real,,ES,,39.9331,-0.0968
+65209,Almassora,Almassora,,ES,,39.9549,-0.0768
+65300,Castelló de la Plana,Castelló de la Plana,,ES,,39.9885,-0.0523
+65304,Orpesa,Oropesa del Mar/Orpesa,,ES,,40.0923,0.1399
+65306,Torreblanca,Torreblanca,,ES,,40.2122,0.1988
+65308,Alcalá de Chivert,Alcalà de Xivert,,ES,,40.3047,0.2287
+65311,Benicarló-Peñíscola,Benicarló,,ES,,40.4276,0.4152
+65312,Vinaròs,Vinaròs,,ES,,40.4717,0.4557
+65314,Ulldecona-Alcanar-La Sénia,Ulldecona,,ES,,40.5959,0.4493
+65318,Benicàssim,Benicasim/Benicàssim,,ES,,40.0579,0.0578
+65400,Tortosa,Tortosa,,ES,,40.8073,0.5230
+65401,Camp-redó,Tortosa,,ES,,40.7592,0.5558
+65402,L'Aldea-Amposta-Tortosa,"Aldea, L'",,ES,,40.7536,0.6143
+65403,Camarles-Deltebre,Camarles,,ES,,40.7748,0.6718
+65404,L'Ampolla-El Perelló-Deltebre,"Ampolla, L'",,ES,,40.8120,0.7083
+65405,L'Ametlla de Mar,"Ametlla de Mar, L'",,ES,,40.8862,0.8005
+65411,Salou-Port Aventura,Salou,,ES,,41.0885,1.1461
+65420,L'Hospitalet de l'Infant,L'Hospitalet de l'Infant,,ES,,40.9994,0.9125
+65422,Cambrils,Cambrils,,ES,,41.0816,1.0460
+67004,María de Huerva,María de Huerva,,ES,,41.5398,-0.9981
+67007,Arañales de Muel,Muel,,ES,,41.4689,-1.0864
+67009,Longares,Longares,,ES,,41.4048,-1.1588
+67010,Cariñena,Cariñena,,ES,,41.3356,-1.2284
+67011,Encinacorba,Encinacorba,,ES,,41.2886,-1.2785
+67013,Villarreal de Huerva,Villarreal de Huerva,,ES,,41.1965,-1.2871
+67014,Villadoz,Villadoz,,ES,,41.1655,-1.2793
+67015,Badules,Badules,,ES,,41.1395,-1.2516
+67016,Villahermosa,Villahermosa del Campo,,ES,,41.1085,-1.2398
+67017,Ferreruela,Ferreruela de Huerva,,ES,,41.0639,-1.2394
+67018,Cuencabuena,Calamocha,,ES,,41.0093,-1.2546
+67019,Lechago,Calamocha,,ES,,40.9577,-1.2691
+67020,Navarrete,Calamocha,,ES,,40.9367,-1.2617
+67021,Calamocha,Calamocha,,ES,,40.9039,-1.2998
+67100,Caminreal-Fuentes Claras,Caminreal,,ES,,40.8511,-1.3377
+67101,Torrijo del Campo,Torrijo del Campo,,ES,,40.8260,-1.3405
+67103,Villafranca del Campo,Villafranca del Campo,,ES,,40.6838,-1.3579
+67105,Santa Eulalia del Campo,Santa Eulalia,,ES,,40.5729,-1.3130
+67107,Cella,Cella,,ES,,40.4553,-1.2443
+67113,Monreal del Campo,Monreal del Campo,,ES,,40.7823,-1.3608
+67200,Teruel,Teruel,,ES,,40.3410,-1.1103
+67203,Puebla de Valverde,"Puebla de Valverde, La",,ES,,40.2134,-0.9447
+67205,Sarrión,Sarrión,,ES,,40.1463,-0.8236
+67206,Mora de Rubielos,Mora de Rubielos,,ES,,40.1231,-0.7861
+67207,Rubielos de Mora,Rubielos de Mora,,ES,,40.1180,-0.7735
+67208,Barracas,Barracas,,ES,,40.0117,-0.6962
+67215,Segorbe-Ciudad,Segorbe-Ciudad,,ES,,39.8472,-0.4824
+69001,Genovés,Genovés,,ES,,38.9877,-0.4799
+69002,Benigànim,Benigànim,,ES,,38.9385,-0.4534
+69003,La Pobla del Duc,"Pobla del Duc, la",,ES,,38.9076,-0.4534
+69004,Montaberner,Montaverner,,ES,,38.8841,-0.4916
+69005,Bufalí,Bufali,,ES,,38.8674,-0.5105
+69006,Albaida,Albaida,,ES,,38.8456,-0.5181
+69007,Agullent,Agullent,,ES,,38.8306,-0.5512
+69008,Ontinyent,Ontinyent,,ES,,38.8097,-0.6025
+69009,Agres,Agres,,ES,,38.7968,-0.5217
+69010,Cocentaina,Cocentaina,,ES,,38.7406,-0.4468
+69011,Alcoi,Alcoy/Alcoi,,ES,,38.7093,-0.4702
+70002,Asamblea de Madrid-Entrevías,Asamblea de Madrid-Entrevías,,ES,,40.3819,-3.6680
+70003,El Pozo,El Pozo,,ES,,40.3760,-3.6561
+70005,Vallecas,Vallecas,,ES,,40.3824,-3.6230
+70100,Vicálvaro,Vicálvaro,,ES,,40.4013,-3.5959
+70101,San Fernando de Henares,San Fernando de Henares,,ES,,40.4428,-3.5340
+70102,Torrejón de Ardoz,Torrejón de Ardoz,,ES,,40.4548,-3.4797
+70103,Alcalá de Henares,Alcalá de Henares,,ES,,40.4891,-3.3662
+70104,Meco,Meco,,ES,,40.5347,-3.2987
+70105,Azuqueca,Azuqueca,,ES,,40.5611,-3.2654
+70107,Alcalá de Henares-Universidad,Alcalá de Henares-Universidad,,ES,,40.5054,-3.3353
+70108,Coslada,Coslada,,ES,,40.4232,-3.5611
+70109,Santa Eugenia,Santa Eugenia,,ES,,40.3870,-3.6090
+70111,La Garena,La Garena,,ES,,40.4805,-3.3930
+70112,Soto del Henares,Soto del Henares,,ES,,40.4640,-3.4414
+70200,Guadalajara,Guadalajara,,ES,,40.6442,-3.1823
+70202,Yunquera de Henares,Yunquera de Henares,,ES,,40.7470,-3.1632
+70204,Humanes de Mohernando,Humanes,,ES,,40.8313,-3.1389
+70207,Espinosa de Henares,Espinosa de Henares,,ES,,40.9097,-3.0732
+70208,Carrascosa de Henares,Espinosa de Henares,,ES,,40.9060,-3.0144
+70209,Jadraque,Jadraque,,ES,,40.9302,-2.9359
+70210,Matillas,Matillas,,ES,,40.9538,-2.8433
+70300,Baides,Baides,,ES,,41.0049,-2.7856
+70302,Sigüenza,Sigüenza,,ES,,41.0714,-2.6464
+70400,Torralba,Medinaceli,,ES,,41.1366,-2.4930
+70401,Medinaceli,Medinaceli,,ES,,41.1652,-2.4212
+70403,Arcos de Jalón,Arcos de Jalón,,ES,,41.2159,-2.2790
+70404,Santa María de Huerta,Santa María de Huerta,,ES,,41.2644,-2.1775
+70405,Monreal de Ariza,Monreal de Ariza,,ES,,41.2988,-2.1104
+70500,Ariza,Ariza,,ES,,41.3098,-2.0594
+70501,Cetina,Cetina,,ES,,41.2960,-1.9618
+70502,Alhama de Aragón,Alhama de Aragón,,ES,,41.2944,-1.9045
+70503,Bubierca,Bubierca,,ES,,41.3172,-1.8552
+70504,Ateca,Ateca,,ES,,41.3247,-1.7853
+70505,Terrer,Terrer,,ES,,41.3222,-1.7093
+70600,Calatayud,Calatayud,,ES,,41.3467,-1.6387
+70602,Embid de Jalón,Calatayud,,ES,,41.4217,-1.5921
+70603,Paracuellos-Sabiñán,Paracuellos de la Ribera,,ES,,41.4293,-1.5675
+70604,Sabiñán,Sabiñán,,ES,,41.4440,-1.5715
+70605,Morés,Morés,,ES,,41.4787,-1.5662
+70606,Purroy,Morés,,ES,,41.4772,-1.5404
+70607,Morata de Jalón,Morata de Jalón,,ES,,41.4755,-1.4797
+70700,Ricla-La Almunia,Ricla,,ES,,41.5014,-1.4035
+70701,Calatorao,Calatorao,,ES,,41.5287,-1.3605
+70702,Salillas de Jalón,Salillas de Jalón,,ES,,41.5679,-1.3258
+70703,Épila,Épila,,ES,,41.6093,-1.3010
+70704,Rueda de Jalón-Lumpiaque,Rueda de Jalón,,ES,,41.6389,-1.2817
+70705,Plasencia de Jalón,Plasencia de Jalón,,ES,,41.6893,-1.2342
+70706,Grisén,Grisén,,ES,,41.7453,-1.1659
+70800,Casetas,Casetas,,ES,,41.7226,-1.0202
+70801,Utebo,Utebo,,ES,,41.7109,-0.9986
+70806,Zaragoza-Portillo,Zaragoza,,ES,,41.6527,-0.8959
+70807,Zaragoza-Goya,Zaragoza,,ES,,41.6439,-0.8913
+71100,Zaragoza-Miraflores,Zaragoza,,ES,,41.6334,-0.8682
+71103,Fuentes de Ebro,Fuentes de Ebro,,ES,,41.5151,-0.6186
+71105,Quinto,Quinto,,ES,,41.4195,-0.4907
+71108,La Zaida-Sástago,"Zaida, La",,ES,,41.3205,-0.4271
+71200,La Puebla de Híjar,"Puebla de Híjar, La",,ES,,41.2244,-0.4386
+71201,Samper,Samper de Calanda,,ES,,41.1822,-0.3688
+71204,Caspe,Caspe,,ES,,41.2397,-0.0427
+71205,Val de Pilas,Caspe,,ES,,41.2301,0.0701
+71206,Fabara,Fabara,,ES,,41.2344,0.1433
+71207,Nonaspe,Nonaspe,,ES,,41.2138,0.2425
+71208,Faió-La Pobla de Massaluca,"Pobla de Massaluca, La",,ES,,41.2251,0.3511
+71209,Riba-roja d'Ebre,Riba-roja d'Ebre,,ES,,41.2486,0.4810
+71210,Flix,Flix,,ES,,41.2294,0.5401
+71211,Ascó,Ascó,,ES,,41.1824,0.5690
+71300,Móra la Nova,Móra la Nova,,ES,,41.1066,0.6532
+71302,Capçanes,Capçanes,,ES,,41.1021,0.7804
+71303,Marçà-Falset,Marçà,,ES,,41.1309,0.8104
+71304,Pradell,Pradell de la Teixeta,,ES,,41.1334,0.8587
+71305,Duesaigües-L'Argentera,"Argentera, L'",,ES,,41.1437,0.9209
+71306,Riudecanyes-Botarell,Riudecanyes,,ES,,41.1401,0.9757
+71307,Les Borges del Camp,"Borges del Camp, Les",,ES,,41.1665,1.0221
+71400,Reus,Reus,,ES,,41.1605,1.1001
+71401,Vila-seca,Vila-seca,,ES,,41.1128,1.1504
+71500,Tarragona,Tarragona,,ES,,41.1116,1.2532
+71502,Altafulla-Tamarit,Altafulla,,ES,,41.1366,1.3734
+71503,Torredembarra,Torredembarra,,ES,,41.1428,1.4058
+71600,Sant Vicenç de Calders,Sant Vicenç de Calders,,ES,,41.1862,1.5248
+71700,Vilanova i la Geltrú,Vilanova i la Geltrú,,ES,,41.2203,1.7308
+71801,Barcelona-Sants,Barcelona,,ES,,41.3799,2.1410
+71802,Barcelona-Passeig de Gràcia,Barcelona,,ES,,41.3921,2.1653
+72101,Roda de Mar,Roda de Berà,,ES,,41.1864,1.4552
+73001,Puigverd de Lleida-Artesa de Lleida,Puigverd de Lleida,,ES,,41.5537,0.7334
+73002,Juneda,Juneda,,ES,,41.5439,0.8255
+73003,Les Borges Blanques,"Borges Blanques, Les",,ES,,41.5214,0.8779
+73004,La Floresta,"Floresta, La",,ES,,41.5042,0.9244
+73005,Vinaixa,Vinaixa,,ES,,41.4251,0.9704
+73006,Vimbodí i Poblet,Vimbodí i Poblet,,ES,,41.4027,1.0460
+73007,L'Espluga de Francolí,"Espluga de Francolí, L'",,ES,,41.4007,1.1034
+73008,Montblanc,Montblanc,,ES,,41.3766,1.1655
+73009,Vilaverd,Vilaverd,,ES,,41.3377,1.1765
+73010,La Riba,"Riba, La",,ES,,41.3185,1.1813
+73100,La Plana-Picamoixons,Valls,,ES,,41.3062,1.1949
+73101,Alcover,Alcover,,ES,,41.2616,1.1742
+73102,La Selva del Camp,"Selva del Camp, La",,ES,,41.2112,1.1440
+74200,Huesca,Huesca,,ES,,42.1336,-0.4097
+74204,Ayerbe,Ayerbe,,ES,,42.2756,-0.6826
+74206,Riglos,"Peñas de Riglos, Las",,ES,,42.3448,-0.7316
+74207,Santa María y la Peña,"Peñas de Riglos, Las",,ES,,42.3804,-0.6956
+74208,Anzánigo,Caldearenas,,ES,,42.4033,-0.6433
+74209,Caldearenas-Aquilué,Caldearenas,,ES,,42.3980,-0.4993
+74211,Sabiñánigo,Sabiñánigo,,ES,,42.5204,-0.3731
+74213,Jaca,Jaca,,ES,,42.5783,-0.5392
+74214,Castiello-Pueblo,Castiello de Jaca,,ES,,42.6281,-0.5463
+74216,Villanúa,Villanúa,,ES,,42.6887,-0.5235
+74217,Canfranc,Canfranc,,ES,,42.7515,-0.5146
+76001,Salomó,Salomó,,ES,,41.2234,1.3766
+76002,Vilabella,Vilabella,,ES,,41.2395,1.3175
+76003,Nulles-Bràfim,Nulles,,ES,,41.2503,1.2975
+76004,Valls,Valls,,ES,,41.2896,1.2587
+78005,Villanueva de Gállego,Villanueva de Gállego,,ES,,41.7655,-0.8222
+78200,Tardienta,Tardienta,,ES,,41.9757,-0.5382
+78201,Grañén,Grañén,,ES,,41.9380,-0.3693
+78203,Sariñena,Sariñena,,ES,,41.8175,-0.1708
+78301,Monzón-Río Cinca,Monzón,,ES,,41.9137,0.1969
+78302,Binéfar,Binéfar,,ES,,41.8498,0.2915
+78400,Lleida-Pirineus,Lleida,,ES,,41.6201,0.6337
+78402,Bell-lloc d'Urgell,Bell-lloc d'Urgell,,ES,,41.6316,0.7815
+78403,Mollerussa,Mollerussa,,ES,,41.6318,0.8968
+78404,Golmés,Golmés,,ES,,41.6359,0.9309
+78405,Castellnou de Seana,Castellnou de Seana,,ES,,41.6375,0.9677
+78406,Bellpuig,Bellpuig,,ES,,41.6325,1.0130
+78407,Anglesola,Anglesola,,ES,,41.6464,1.0792
+78408,Tàrrega,Tàrrega,,ES,,41.6504,1.1390
+78500,Cervera,Cervera,,ES,,41.6736,1.2748
+78501,Sant Guim de Freixenet,Sant Guim de Freixenet,,ES,,41.6559,1.4205
+78502,Sant Martí Sesgueioles,Sant Martí Sesgueioles,,ES,,41.7012,1.4862
+78503,Calaf,Calaf,,ES,,41.7303,1.5151
+78504,Seguers-Sant Pere Sallavinera,Calaf,,ES,,41.7480,1.5742
+78505,Aguilar de Segarra,Aguilar de Segarra,,ES,,41.7389,1.6237
+78506,Rajadell,Rajadell,,ES,,41.7332,1.6963
+78600,Manresa,Manresa,,ES,,41.7204,1.8265
+78604,Sant Vicenç de Castellet,Sant Vicenç de Castellet,,ES,,41.6688,1.8626
+78700,Terrassa Estació del Nord,Terrassa Estació del Nord,,ES,,41.5698,2.0144
+79004,Barcelona Sant Andreu,Barcelona Sant Andreu,,ES,,41.4361,2.1932
+79009,Barcelona El Clot,Barcelona El Clot,,ES,,41.4093,2.1872
+79100,Granollers Centre,Granollers Centre,,ES,,41.5997,2.2913
+79104,Sant Celoni,Sant Celoni,,ES,,41.6858,2.4907
+79105,Gualba,Gualba,,ES,,41.7182,2.5388
+79106,Riells i Viabrea-Breda,Riells i Viabrea-Breda,,ES,,41.7264,2.5689
+79107,Hostalric,Hostalric,,ES,,41.7478,2.6317
+79200,Maçanet-Massanes,Maçanet-Massanes,,ES,,41.7724,2.6739
+79202,Sils,Sils,,ES,,41.8076,2.7450
+79203,Caldes de Malavella,Caldes de Malavella,,ES,,41.8411,2.8008
+79204,Riudellots,Riudellots de la Selva,,ES,,41.8963,2.8116
+79205,Fornells de la Selva,Fornells de la Selva,,ES,,41.9350,2.8098
+79300,Girona,Girona,,ES,,41.9794,2.8169
+79301,Celrà,Celrà,,ES,,42.0272,2.8749
+79302,Bordils-Juià,Bordils,,ES,,42.0371,2.9153
+79303,Flaçà,Flaçà,,ES,,42.0475,2.9574
+79304,Sant Jordi Desvalls,Sant Jordi Desvalls,,ES,,42.0683,2.9645
+79305,Camallera,"Saus, Camallera i Llampaies",,ES,,42.1223,2.9654
+79306,Sant Miquel de Fluvià,Sant Miquel de Fluvià,,ES,,42.1721,2.9896
+79308,Vilamalla,Vilamalla,,ES,,42.2164,2.9778
+79309,Figueres,Figueres,,ES,,42.2651,2.9688
+79311,Vilajuïga,Vilajuïga,,ES,,42.3257,3.0875
+79312,Llançà,Llançà,,ES,,42.3666,3.1490
+79314,Colera,Colera,,ES,,42.4069,3.1543
+79315,Portbou,Portbou,,ES,,42.4246,3.1580
+79316,Cerbère,CERBERE,,ES,,42.4417,3.1631
+79400,Barcelona Estació de França,Barcelona Estació de França,,ES,,41.3845,2.1853
+80001,Altsasu-Pueblo,Altsasu/Alsasua,,ES,,42.8933,-2.1674
+80003,Etxarri-Aranatz,Etxarri Aranatz,,ES,,42.9111,-2.0712
+80005,Uharte-Arakil,Uharte Arakil,,ES,,42.9206,-1.9748
+80100,Pamplona/Iruña,Pamplona/Iruña,,ES,,42.8249,-1.6614
+80108,Tafalla,Tafalla,,ES,,42.5258,-1.6715
+80109,Olite-Erriberri,Olite/Erriberri,,ES,,42.4850,-1.6500
+80114,Marcilla de Navarra,Marcilla,,ES,,42.3349,-1.7174
+80115,Villafranca de Navarra,Villafranca,,ES,,42.2807,-1.7457
+81002,Haro,Haro,,ES,,42.5836,-2.8494
+81100,Logroño,Logroño,,ES,,42.4575,-2.4422
+81102,Agoncillo,Agoncillo,,ES,,42.4436,-2.2917
+81105,Alcanadre,Alcanadre,,ES,,42.4074,-2.1221
+81106,Féculas-Navarra,Lodosa,,ES,,42.4111,-2.0982
+81108,Calahorra,Calahorra,,ES,,42.3105,-1.9578
+81109,Rincón de Soto,Rincón de Soto,,ES,,42.2300,-1.8475
+81110,Alfaro,Alfaro,,ES,,42.1865,-1.7480
+81200,Castejón de Ebro,Castejón,,ES,,42.1727,-1.6921
+81202,Tudela de Navarra,Tudela,,ES,,42.0594,-1.5979
+81203,Ribaforada,Ribaforada,,ES,,41.9970,-1.5151
+81205,Cortes de Navarra,Cortes,,ES,,41.9151,-1.4204
+81206,Gallur,Gallur,,ES,,41.8672,-1.3213
+81207,Luceni,Luceni,,ES,,41.8261,-1.2435
+81208,Pedrola,Pedrola,,ES,,41.8052,-1.2017
+81209,Cabañas de Ebro,Cabañas de Ebro,,ES,,41.7881,-1.1675
+81210,Alagón,Alagón,,ES,,41.7714,-1.1128
+82100,Soria,Soria,,ES,,41.7548,-2.4765
+84101,Almazán-Villa,Almazán,,ES,,41.4890,-2.5254
+84103,Tardelcuende,Tardelcuende,,ES,,41.5935,-2.6393
+84104,Quintana Redonda,Quintana Redonda,,ES,,41.6397,-2.6097
+87088,Narbonne,Narbonne,,FR,,43.1903,3.0057
+87089,Marseille St Charles,Marseille St Charles,,FR,,43.3035,5.3822
+87173,Montpellier Saint-Roch,Montpellier Saint-Roch,,FR,,43.6049,3.8805
+87302,Nimes,Nimes,,FR,,43.8323,4.3658
+87303,Lyon Part Dieu,Lyon Part Dieu,,FR,,45.7603,4.8598
+87374,Perpignan,Perpignan,,FR,,42.6964,2.8804
+87810,Valence TGV,Valence TGV,,FR,,44.9915,4.9787
+87814,Avignon TGV,Avignon TGV,,FR,,43.9219,4.7858
+87912,Aix en Provence TGV,Aix en Provence TGV,,FR,,43.4553,5.3172
+92102,Toledo,Toledo,,ES,,39.8623,-4.0112
+94002,Daimiel,Daimiel,,PT,,39.0616,-3.6042
+94004,Almagro,Almagro,,PT,,38.8953,-3.7098
+94021,Nine,Nine,,PT,,41.4553,-8.5451
+94033,Viana do Castelo,Viana do Castelo,,PT,,41.6952,-8.8313
+94346,Porto Campanha - O Porto Campaña,Porto Campanha - O Porto Campaña,,PT,,41.1489,-8.5854
+96122,Barcelos,Barcelos,,ES,,41.5367,-8.6091
+97100,Pitis,Pitis,,ES,,40.4954,-3.7262
+97200,Mirasierra-Paco de Lucía,Mirasierra-Paco de Lucía,,ES,,40.4998,-3.7093
+97201,Madrid-Ramón y Cajal,Madrid,,ES,,40.4881,-3.6948
+99117,Ourense Turístico,Ourense Turístico,,ES,,42.3504,-7.8728
+99143,A Coruña-Turístico,A Coruña-Turístico,,ES,,43.3528,-8.4098
+99159,Santiago-Turístico,Santiago-Turístico,,ES,,42.8708,-8.5447
+99161,Pontevedra-Turístico,Pontevedra,,ES,,42.4220,-8.6355

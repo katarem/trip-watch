@@ -10,7 +10,7 @@ import json
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta
 
-from app import checker, db, fx, notify, places
+from app import checker, db, fx, geocode, notify, places
 from app.providers import PROVIDERS, CalendarProvider, DayPrice, bundle, scripted
 
 TODAY = date.today()
@@ -133,6 +133,20 @@ def fake_download(url):
     raise bundle.BundleError("El enlace no existe (HTTP 404).")
 
 
+#: Peticiones al buscador de direcciones (la ruta de Nominatim y sus parámetros).
+GEOCODED: list = []
+
+
+def fake_geocode(path, params):
+    """Nominatim simulado: solo conoce la plaza de España de Sevilla; en el mar no hay nada."""
+    GEOCODED.append((path, params))
+    row = {"name": "Plaza de España", "lat": "37.3772", "lon": "-5.9869",
+           "display_name": "Plaza de España, El Prado, Sevilla, Andalucía, España"}
+    if path == "/reverse":
+        return row if 36 < params["lat"] < 44 else {"error": "Unable to geocode"}
+    return [row] if "plaza" in params["q"].lower() else []
+
+
 def fake_fx_fetch():
     return {**RATES, "fetched_at": datetime.now().isoformat(timespec="seconds")}
 
@@ -246,5 +260,6 @@ def install():
             self.min_interval = self.jitter = 0
     scripted.ScriptedProvider.__init__ = init
     fx.fetch = fake_fx_fetch
+    geocode.fetch, geocode.INTERVAL = fake_geocode, 0
     bundle.download = fake_download
     notify.send = fake_send

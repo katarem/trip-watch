@@ -28,6 +28,17 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 
 log = logging.getLogger("main")
 
+
+def without_query(record: logging.LogRecord) -> bool:
+    """Quita la consulta de la URL en el log de accesos de uvicorn: lleva direcciones y puntos del mapa."""
+    if isinstance(record.args, tuple) and len(record.args) == 5:
+        client, method, path, *rest = record.args
+        record.args = (client, method, str(path).split("?")[0], *rest)
+    return True
+
+
+logging.getLogger("uvicorn.access").addFilter(without_query)
+
 #: Cabecera que el panel manda en toda petición que cambia algo. Un formulario de otra web no puede
 #: ponerla (ni mandar JSON sin permiso CORS), así que sirve de protección CSRF junto a SameSite=Lax.
 CSRF_HEADER = "X-Requested-With"

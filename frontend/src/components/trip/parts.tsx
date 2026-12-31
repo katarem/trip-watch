@@ -1,20 +1,37 @@
-import { ArrowUpRight, Hotel, Sparkles } from 'lucide-react'
+import { ArrowLeftRight, ArrowRight, ArrowUpRight, Hotel, Sparkles } from 'lucide-react'
 import { Link } from 'react-router'
 import { useProviders } from '@/api/queries'
-import type { Trip, TripCombo, TripPrice } from '@/api/types'
+import type { Trip, TripCombo, TripPrice, TripRoute } from '@/api/types'
 import { Badge } from '@/components/ui/card'
 import { RoutePill } from '@/components/watch/rules'
 import { cn } from '@/lib/cn'
 import { fmtDay, fmtNights, fmtNightsRange, fmtPrice } from '@/lib/format'
-import { usePriceExtras } from '@/lib/kinds'
+import { KIND_ICONS, usePriceExtras } from '@/lib/kinds'
 import { legPath } from '@/lib/paths'
 import { useOfferText } from '@/lib/stays'
+
+/** «Sevilla ⇄ Agaete» con los iconos de sus transportes: un viaje creado desde el mapa. */
+function DoorToDoorPill({ trip, route }: { trip: Trip; route: TripRoute }) {
+  const kinds = [trip.outbound, trip.outbound2].flatMap((l) => (l ? [l] : []))
+  const Arrow = trip.return ? ArrowLeftRight : ArrowRight
+  return (
+    <span className="inline-flex flex-wrap items-center gap-1.5 rounded-lg bg-surface-2 px-2 py-0.5 text-xs font-semibold">
+      {kinds.map((l) => {
+        const Icon = KIND_ICONS[l.kind]
+        return <Icon key={l.id} className="size-3 shrink-0 text-muted" aria-hidden="true" />
+      })}
+      {route.from.label}
+      <Arrow className="size-3 shrink-0 text-muted" aria-label={trip.return ? 'ida y vuelta' : 'solo ida'} />
+      {route.to.label}
+    </span>
+  )
+}
 
 /** «SVQ ⇄ TCI» (ida y vuelta), «SVQ → TCI» (solo ida) y, con alojamiento, su destino; con aspecto de billete. */
 export function TripPill({ trip }: { trip: Trip }) {
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5">
-      {trip.outbound && <RoutePill leg={trip.outbound} roundTrip={!!trip.return} />}
+      {trip.route ? <DoorToDoorPill trip={trip} route={trip.route} /> : trip.outbound && <RoutePill leg={trip.outbound} roundTrip={!!trip.return} />}
       {trip.stay && (
         <span className="inline-flex items-center gap-1.5 rounded-lg bg-surface-2 px-2 py-0.5 text-xs font-semibold">
           <Hotel className="size-3 text-muted" aria-label="alojamiento en" />
@@ -32,7 +49,7 @@ export const hasNights = (t: Trip) => !!(t.return || t.stay)
 export function tripRulesText(t: Trip): string {
   const parts = [hasNights(t) ? fmtNightsRange(t.min_nights, t.max_nights) : 'solo ida']
   if (t.party.size > 1 || t.party.label.includes('·')) parts.push(t.party.label)
-  const what = hasNights(t) || !t.outbound ? 'el total' : 'el precio'
+  const what = t.route ? 'el total puerta a puerta' : hasNights(t) || !t.outbound ? 'el total' : 'el precio'
   if (t.max_total != null) parts.push(`avisa si ${what} ≤ ${fmtPrice(t.max_total)}`)
   if (t.max_per_person != null) parts.push(`${t.max_total != null ? 'o' : 'avisa si'} ≤ ${fmtPrice(t.max_per_person)}/persona`)
   if (t.max_total == null && t.max_per_person == null) parts.push('sin precio máximo')
@@ -47,8 +64,10 @@ export function tripRulesText(t: Trip): string {
  *  cada tramo. */
 export function TripLegs({ trip, className }: { trip: Trip; className?: string }) {
   const legs = [
-    trip.outbound && { label: 'Ida', id: trip.outbound.id, name: trip.outbound.name },
-    trip.return && { label: 'Vuelta', id: trip.return.id, name: trip.return.name },
+    trip.outbound && { label: trip.outbound2 ? 'Ida 1' : 'Ida', id: trip.outbound.id, name: trip.outbound.name },
+    trip.outbound2 && { label: 'Ida 2', id: trip.outbound2.id, name: trip.outbound2.name },
+    trip.return && { label: trip.return2 ? 'Vuelta 1' : 'Vuelta', id: trip.return.id, name: trip.return.name },
+    trip.return2 && { label: 'Vuelta 2', id: trip.return2.id, name: trip.return2.name },
     trip.stay && { label: 'Alojamiento', id: trip.stay.id, name: trip.stay.name },
   ].filter((l): l is { label: string; id: number; name: string } => !!l)
   return (
@@ -82,6 +101,26 @@ export function LegLink({ leg }: { leg: TripPrice }) {
   )
 }
 
+/** Lo que cuesta un sentido: un enlace por billete y, si no se sabe si se llega al segundo, un aviso. */
+export function WayLinks({ way }: { way: TripPrice }) {
+  if (!way.segments?.length) return <LegLink leg={way} />
+  return (
+    <>
+      <ol className="space-y-1">
+        {way.segments.map((s, i) => <li key={`${s.provider}-${s.route}-${i}`} className="whitespace-nowrap">{i + 1}. <LegLink leg={s} /></li>)}
+      </ol>
+      {way.connection && !way.connection.confirmed && <p className="mt-0.5 text-xs text-warn">enlace sin confirmar</p>}
+    </>
+  )
+}
+
+/** Accesos estimados de una combinación (ida y vuelta); 0 si el viaje no tiene ruta. */
+export const comboAccess = (c: TripCombo) => (c.out?.access ?? 0) + (c.ret?.access ?? 0)
+
+/** Los billetes de un sentido con su etiqueta: «Ida» o «Ida 1» e «Ida 2», cada uno con su enlace. */
+const wayParts = (label: string, way: TripPrice | null) =>
+  !way ? [] : way.segments?.length ? way.segments.map((leg, i) => ({ label: `${label} ${i + 1}`, leg })) : [{ label, leg: way }]
+
 export const DealBadge = () => (
   <Badge tone="deal"><Sparkles aria-hidden="true" /> chollo</Badge>
 )
@@ -92,16 +131,16 @@ export const comboDates = (c: TripCombo) =>
 
 /** Los tramos de una combinación con su etiqueta (sin etiqueta si solo hay uno). */
 export function ComboParts({ combo }: { combo: TripCombo }) {
-  const parts = [
-    combo.out && { label: 'Ida', leg: combo.out },
-    combo.ret && { label: 'Vuelta', leg: combo.ret },
-    combo.stay && { label: 'Alojamiento', leg: combo.stay },
-  ].filter((p): p is { label: string; leg: TripPrice } => !!p)
+  const parts = [...wayParts('Ida', combo.out), ...wayParts('Vuelta', combo.ret), ...wayParts('Alojamiento', combo.stay)]
+  const access = comboAccess(combo)
+  const unconfirmed = [combo.out, combo.ret].some((w) => w?.connection && !w.connection.confirmed)
   return (
     <ul className="space-y-1 text-sm">
       {parts.map((p) => (
         <li key={p.label}>{parts.length > 1 && `${p.label}: `}<LegLink leg={p.leg} /></li>
       ))}
+      {access > 0 && <li className="text-muted">Accesos ≈ {fmtPrice(access)} (estimado)</li>}
+      {unconfirmed && <li className="text-xs text-warn">Enlace sin confirmar: comprueba las horas antes de comprar.</li>}
     </ul>
   )
 }
@@ -126,6 +165,7 @@ export function BestCombo({ combo, base, nDates, trip, className }: {
           <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">
             {fmtPrice(combo.total)}
             {many && <span className="ml-2 text-sm font-normal text-muted">{fmtPrice(combo.per_person)}/persona</span>}
+            {trip.route && <span className="ml-2 text-sm font-normal text-muted">de puerta a puerta</span>}
           </p>
           <p className="text-sm text-muted">{comboDates(combo)}</p>
           <ComboParts combo={combo} />

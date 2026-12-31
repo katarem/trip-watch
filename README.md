@@ -213,6 +213,18 @@ Todos los tramos se crean, editan y borran desde el formulario del viaje. El via
 
 En cada ronda se consultan las webs de los tramos y, con esos precios, se recalcula el viaje: para cada fecha de ida y cada número de noches permitido, el total es la ida más barata de ese día, más la vuelta más barata del día de regreso y el alojamiento más barato con entrada ese día y esas noches (los tramos que tenga, entre todas las webs de cada uno, en euros y para todos los viajeros); en un solo ida, el de la ida. Para no llenarte de mensajes, cada ronda avisa solo de las **5 fechas de ida más baratas** que cumplen una regla, con las fechas, las noches y un enlace por tramo, y de cada fecha una sola vez (salvo que baje más).
 
+### Buscar la ruta en el mapa
+
+**Nuevo viaje** abre el buscador: toca el mapa (o escribe un sitio) para decir de dónde sales y a dónde vas, elige fechas, noches y viajeros y, si quieres, qué transportes admites. La app busca los aeropuertos, estaciones, puertos y paradas de los dos lados, pregunta a las webs qué trayectos operan y propone:
+
+- **El más barato**, **el más rápido** y **el más equilibrado** (entre los que ningún otro mejora en precio y en tiempo a la vez, el que mejor queda sumando los dos). Si uno gana en varias cosas, sale una vez con todas sus etiquetas.
+- Rutas directas o con **un transbordo**, también entre transportes distintos. Son **billetes independientes**: si pierdes un enlace, el siguiente no se recupera. Con las horas de las dos webs se exige un margen; si alguna no las da, el enlace sale **sin confirmar**.
+- El total es **de puerta a puerta**: billetes más accesos **estimados** por distancia (transporte público: 1,50 € + 0,10 €/km por plaza).
+
+**Vigilar** guarda esa ruta como un viaje, con los precios ya encontrados. Una búsqueda tarda unos minutos (las webs se consultan de una en una y con pausas, como mucho 85 peticiones a cada una) y sigue aunque bloquees el móvil. Para elegir tú los aeropuertos, llevar coche o moto o ir por un sitio y volver por otro, usa el formulario manual.
+
+El mapa y el buscador de direcciones son de [OpenStreetMap](https://www.openstreetmap.org/copyright) (© colaboradores de OpenStreetMap): tu navegador le pide las imágenes del mapa y el servidor le envía a Nominatim el texto que buscas o el punto que tocas, nada más.
+
 ### Viajeros
 
 Cada viajero es un adulto o un menor con su edad, y puede tener el **descuento de residente** (Canarias, Baleares, Ceuta o Melilla); el viaje puede ser de **familia numerosa** (general o especial). Los transportes se buscan para todos: una web que admite varios viajeros da el precio de todos con sus descuentos; si no, se usa el de un adulto multiplicado por las plazas (los bebés no ocupan plaza) y se marca como **estimado** (sin descuentos). El alojamiento se busca para el grupo (adultos y edades de los menores).

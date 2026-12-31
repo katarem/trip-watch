@@ -4,5 +4,8 @@
 /** Página de un viaje: «/trips/3», «/trips/3/edit». */
 export const tripPath = (id: number | string, suffix = '') => `/trips/${id}${suffix}`
 
+/** Buscador de rutas en el mapa: la forma principal de crear un viaje. */
+export const TRIP_SEARCH_PATH = '/trips/search'
+
 /** Detalle de un tramo dentro de su viaje: «/trips/3/legs/7». */
 export const legPath = (tripId: number | string, legId: number | string) => `/trips/${tripId}/legs/${legId}`
