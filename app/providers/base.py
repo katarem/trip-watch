@@ -18,6 +18,7 @@ import threading
 import time
 from abc import ABC, abstractmethod
 from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from datetime import date, datetime, time as dtime, timedelta
 from pathlib import Path
@@ -52,6 +53,31 @@ class ProviderBlocked(ProviderError):
     def __init__(self, message: str, status: int | None = None):
         super().__init__(message)
         self.status = status
+
+
+class BudgetExhausted(ProviderError):
+    """La búsqueda ha gastado sus peticiones a esta web, o se ha cancelado."""
+
+
+class Budget:
+    """Tope de peticiones a una web de una búsqueda del mapa (`finder.py`), con su botón de parar."""
+
+    def __init__(self, limit: int, stop: threading.Event | None = None):
+        self.limit, self.spent, self.stop = limit, 0, stop or threading.Event()
+
+    @property
+    def left(self) -> int:
+        return max(0, self.limit - self.spent)
+
+    def check(self):
+        if self.stop.is_set():
+            raise BudgetExhausted("La búsqueda se ha detenido.")
+        if not self.left:
+            raise BudgetExhausted(f"La búsqueda ha llegado a su máximo de {self.limit} peticiones a esta web.")
+
+
+#: Tope del hilo en curso. Solo lo ponen las búsquedas: las rondas no lo tienen.
+BUDGET: ContextVar[Budget | None] = ContextVar("budget", default=None)
 
 
 @dataclass
@@ -184,11 +210,18 @@ class Provider(ABC):
         with _locks_guard:
             lock = _locks.setdefault(self.key, threading.Lock())
         self.pulse()
+        budget = BUDGET.get()
+        if budget:
+            budget.check()
         with lock:
+            if budget:  # pudo cancelarse mientras esperaba su turno
+                budget.check()
             wait = _last_request.get(self.key, 0.0) + self.min_interval + random.uniform(0, self.jitter) - time.monotonic()
             if wait > 0:
                 time.sleep(wait)
             self.pulse()
+            if budget:
+                budget.spent += 1
             try:
                 yield
             finally:
@@ -406,10 +439,11 @@ class ApiProvider(Provider):
         except ValueError as exc:
             raise ProviderError(f"{self.label}: la API no devolvió JSON (¿ha cambiado?)") from exc
 
-    def fetch_prices(self, page, origin, destination, max_months, debug_dir=None, **kw):
-        """{fecha: precio} (en euros) o {fecha: DayPrice} (con moneda o escalas) desde `fetch_route`."""
+    def fetch_prices(self, page, origin, destination, max_months, debug_dir=None, start: date | None = None, **kw):
+        """{fecha: precio} (en euros) o {fecha: DayPrice} (con moneda o escalas) desde `fetch_route`, a partir de
+        `start` (hoy, si no se dice)."""
         with self.new_session() as session:
-            found = self.fetch_route(session, origin, destination, date.today(), max_months, debug_dir, **kw)
+            found = self.fetch_route(session, origin, destination, start or date.today(), max_months, debug_dir, **kw)
         out = []
         for d, p in sorted(found.items()):
             if isinstance(p, DayPrice):

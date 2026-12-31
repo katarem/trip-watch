@@ -3,6 +3,8 @@ o la estancia), sus viajeros, combinaciones actuales, histórico y avisos. Un vi
 internas)."""
 from __future__ import annotations
 
+import json
+
 from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, Field
 
@@ -32,9 +34,14 @@ def _stay_view(w: dict | None) -> dict | None:
             "providers": ordered(w["providers"]), "enabled": bool(w["enabled"]), "filters": f.view(), "filters_label": f.describe()}
 
 
-def _warnings(out_w: dict, ret_w: dict) -> list[str]:
-    """Avisos que no impiden guardar: tramos que no encajan (p. ej. ida a TFN y vuelta desde TFS)."""
-    out = []
+def _warnings(legs: dict[str, dict], routed: bool) -> list[str]:
+    """Avisos que no impiden guardar: tramos que no encajan (p. ej. ida a TFN y vuelta desde TFS) o billetes que no se
+    protegen entre sí (una ruta con transbordo)."""
+    out = [trips.SEPARATE_TICKETS] if "outbound2" in legs or "return2" in legs else []
+    there, back = trips.way_legs(legs, "outbound"), trips.way_legs(legs, "return")
+    if not there or not back or routed:  # la vuelta de una ruta del mapa es la ida al revés: encaja siempre
+        return out
+    out_w, ret_w = there[0], back[0]
     if out_w["kind"] != ret_w["kind"]:
         out.append("La ida y la vuelta son de transportes distintos.")
 
@@ -50,23 +57,41 @@ def _warnings(out_w: dict, ret_w: dict) -> list[str]:
     return out
 
 
-def trip_view(t: dict, out_w: dict | None, ret_w: dict | None, stay_w: dict | None = None) -> dict:
-    """El viaje con sus tramos (None el que no tenga) y sus viajeros. El transporte (`kind`) se deriva del tramo de
-    ida (en uno de solo estancia, el del alojamiento)."""
+def _route_view(t: dict, legs: dict[str, dict]) -> dict | None:
+    """Los puntos del mapa y, por sentido, sus pasos con lo estimado (None en un viaje hecho a mano)."""
+    points = trips.route_points(t)
+    if not points:
+        return None
+
+    def view(direction: str) -> dict | None:
+        way = trips.way_of(t, legs, direction)
+        return way and {"minutes": way.minutes(), "cost": way.cost, "steps": way.steps()}
+
+    return {"from": points[0].view(), "to": points[1].view(), "out": view("outbound"), "ret": view("return")}
+
+
+def trip_view(t: dict, legs: dict[str, dict]) -> dict:
+    """El viaje con sus tramos (`legs`, por papel; None el que no tenga) y sus viajeros. El transporte (`kind`) se deriva
+    del tramo de ida (en uno de solo estancia, el del alojamiento). `route`, solo en los del buscador del mapa."""
     return {k: t[k] for k in ("id", "name", "min_nights", "max_nights", "date_from", "date_to", "max_total",
                               "discount_pct", "channel_ids", "created_at")} | {
-        "enabled": bool(t["enabled"]), "kind": out_w["kind"] if out_w else kinds.STAY,
-        "outbound": _leg_view(out_w), "return": _leg_view(ret_w), "stay": _stay_view(stay_w),
+        "enabled": bool(t["enabled"]), "kind": legs["outbound"]["kind"] if "outbound" in legs else kinds.STAY,
+        **{role: _leg_view(legs.get(role)) for role in ("outbound", "outbound2", "return", "return2")},
+        "stay": _stay_view(legs.get("stay")), "route": _route_view(t, legs),
         "party": party.load(t.get("party")).view(), "max_per_person": t.get("max_per_person"),
-        "warnings": _warnings(out_w, ret_w) if out_w and ret_w else [],
+        "warnings": _warnings(legs, bool(t.get("route"))),
     }
 
 
 def _price_view(r: dict | None) -> dict | None:
+    """Lo más barato de un sentido o de la estancia. Con transbordo, `segments` lleva cada billete y `price` su suma;
+    `access` es el coste estimado de los accesos (0 en un viaje hecho a mano), que va aparte."""
     if r is None:
         return None
     return {k: r.get(k) for k in ("flight_date", "price", "provider", "route", "link", "checked_at", "nights",
-                                  "offer")} | price_extras(r)
+                                  "offer")} | price_extras(r) | {
+        "segments": [_price_view(x) for x in r["segments"]] if r.get("segments") else None,
+        "connection": r.get("connection"), "access": r.get("access") or 0}
 
 
 def combo_view(c: dict, trip: dict, base: float | None) -> dict:
@@ -95,7 +120,7 @@ def list_trips(user: dict = Depends(current_user)):
         for t in db.list_trips(con, user["id"]):
             combos, base = _current(con, s, t)
             best = min(combos, key=lambda c: (c["total"], c["out_date"], c["nights"] or 0), default=None)
-            out.append({**trip_view(t, *trips.legs(con, t)), "base": base, "best": best and combo_view(best, t, base),
+            out.append({**trip_view(t, db.trip_legs(con, t["id"])), "base": base, "best": best and combo_view(best, t, base),
                         "n_dates": len({c["out_date"] for c in combos}), "trend": db.trip_trend(con, t["id"])[-30:],
                         "channels": [names[i] for i in t["channel_ids"] if i in names]})
     return {"trips": out}
@@ -129,10 +154,12 @@ class TripIn(BaseModel):
     channel_ids: list[int] = []
 
 
-def parse_trip(body: TripIn, current_legs: dict | None = None) -> dict:
+def parse_trip(body: TripIn, current_legs: dict | None = None, route: str | None = None) -> dict:
     """Datos listos para guardar (con la cobertura de cada tramo) o `Invalid` con todos los errores.
 
-    `current_legs` ({role: vigilancia}) al editar: conserva la cobertura de un tramo si no cambia su ruta."""
+    `current_legs` ({role: vigilancia}) al editar: conserva la cobertura de un tramo si no cambia su ruta.
+    `route` (`trips.route`): el viaje es del buscador del mapa y su transporte no se edita. Los tramos del cuerpo se
+    ignoran y se quedan los que tiene, con sus webs y su histórico (para otra ruta, otra búsqueda)."""
     errors: list[str] = []
 
     def nights(value, label, default):
@@ -153,7 +180,9 @@ def parse_trip(body: TripIn, current_legs: dict | None = None) -> dict:
     disc = parse_number(body.discount_pct, "El descuento", errors, default=30.0, lo=-1.0, hi=95.0)
     d_from, d_to = parse_dates(body.date_from, body.date_to, errors)
     group = party.parse(body.party, errors)
-    if body.outbound is None and body.stay is None:
+    if route:
+        body = body.model_copy(update={"outbound": None, "inbound": None})
+    if not route and body.outbound is None and body.stay is None:
         errors.append("Un viaje necesita el tramo de ida, la estancia o los dos.")
         raise Invalid(errors)
     if body.outbound is None and body.inbound is not None:
@@ -161,7 +190,9 @@ def parse_trip(body: TripIn, current_legs: dict | None = None) -> dict:
     out_data = parse_leg(body.outbound, errors, body.enabled) if body.outbound is not None else None
     ret_data = parse_leg(body.inbound, errors, body.enabled) if body.inbound is not None else None
     stay_data = parse_stay(body.stay, errors, body.enabled) if body.stay is not None else None
-    if group.vehicle and not any(leg and kinds.get(leg["kind"]).vehicle for leg in (out_data, ret_data)):
+    if route and group.vehicle:
+        errors.append("Para llevar coche o moto, crea el viaje a mano.")
+    elif group.vehicle and not any(leg and kinds.get(leg["kind"]).vehicle for leg in (out_data, ret_data)):
         errors.append("Solo se puede llevar vehículo en los barcos.")
     if errors:
         raise Invalid(errors)
@@ -173,7 +204,12 @@ def parse_trip(body: TripIn, current_legs: dict | None = None) -> dict:
         keep = (current_legs.get("stay") or {}).get("coverage", {})
         stay_data["coverage"] = {k: {"routes": [], "active": True, "checked_at": None} for k in stay_data["providers"]}
         stay_data["coverage"] |= {k: c for k, c in keep.items() if k not in PROVIDERS}
-    if out_data:
+    routed = {}
+    if route:
+        routed = {role: {**current_legs[role], "enabled": body.enabled}
+                  for role in ("outbound", "outbound2", "return", "return2") if role in current_legs}
+        name = route_name(route, "return" in routed)
+    elif out_data:
         name = places.route_label(out_data["origin"], out_data["destination"], out_data["kind"],
                                   " ⇄ " if ret_data else " → ")
         name += f" · {stay_data['destination']}" if stay_data else ""
@@ -184,8 +220,14 @@ def parse_trip(body: TripIn, current_legs: dict | None = None) -> dict:
         "min_nights": lo, "max_nights": hi, "date_from": d_from, "date_to": d_to, "max_total": max_total,
         "max_per_person": per_person, "party": group.to_json(),
         "discount_pct": disc if disc is not None else 30.0, "enabled": body.enabled,
-        "outbound": out_cov, "return": ret_cov, "stay": stay_data,
+        "outbound": out_cov, "return": ret_cov, "stay": stay_data, "route": route, **routed,
     }
+
+
+def route_name(route: str, both_ways: bool) -> str:
+    """«Sevilla ⇄ Agaete»: el nombre por defecto de un viaje del mapa."""
+    points = json.loads(route)
+    return f"{points['from']['label']} {'⇄' if both_ways else '→'} {points['to']['label']}"
 
 
 def parse_stay(body: StayIn, errors: list[str], enabled: bool) -> dict:
@@ -213,7 +255,7 @@ def parse_stay(body: StayIn, errors: list[str], enabled: bool) -> dict:
 
 def _saved(con, tid: int) -> dict:
     t = db.get_trip(con, tid)
-    return {"trip": trip_view(t, *trips.legs(con, t))}
+    return {"trip": trip_view(t, db.trip_legs(con, t["id"]))}
 
 
 @router.post("/trips", status_code=201)
@@ -253,9 +295,9 @@ def trip_options(tid: int, date: str, user: dict = Depends(current_user)):
 @router.put("/trips/{tid}")
 def update_trip(tid: int, body: TripIn, user: dict = Depends(current_user)):
     with db.connect() as con:
-        own_trip(con, tid, user)
+        t = own_trip(con, tid, user)
         current_legs = db.trip_legs(con, tid)
-    data = parse_trip(body, current_legs)
+    data = parse_trip(body, current_legs, t.get("route"))
     channel_ids = own_channel_ids(user, body.channel_ids)
     with db.connect() as con:
         db.update_trip(con, tid, data)

@@ -354,15 +354,21 @@ def _stay_text(stay: dict) -> str:
     return text + (f" · {offer_text(stay['offer'])}" if stay.get("offer") else "")
 
 
-def trip_message(trip: dict, outbound: dict | None, ret: dict | None, deals: list[dict], base: float | None,
-                 panel_url: str = "", day_totals: dict | None = None, stay: dict | None = None) -> Message:
+def trip_message(trip: dict, legs: dict[str, dict], deals: list[dict], base: float | None, panel_url: str = "",
+                 day_totals: dict | None = None) -> Message:
     """Un mensaje por viaje: cada combinación (fecha de ida o de entrada) con su total, el desglose por tramo
-    (transporte y alojamiento) y un enlace por tramo. Sin vuelta (`ret` None) es de solo ida; sin ida (`outbound`
-    None), de solo estancia. `day_totals` ({fecha: total más barato}) da el calendario resumen de la imagen."""
+    (transporte y alojamiento) y un enlace por billete. `legs` son los tramos por papel (`db.trip_legs`): sin vuelta es
+    de solo ida; sin ida, de solo estancia; un viaje del buscador del mapa (`trip["route"]`) va de un punto a otro, puede
+    llevar dos billetes por sentido y su total incluye los accesos estimados. `day_totals` ({fecha: total más barato})
+    da el calendario resumen de la imagen."""
+    outbound, ret, stay = legs.get("outbound"), legs.get("return"), legs.get("stay")
     group = load_party(trip.get("party"))
     nights_on = bool(ret or stay)
+    arrow = "⇄" if ret else "→"
+    points = json.loads(trip["route"]) if trip.get("route") else None
     if outbound:
-        route = places.route_label(outbound["origin"], outbound["destination"], outbound["kind"], "⇄" if ret else "→")
+        route = (f"{points['from']['label']}{arrow}{points['to']['label']}" if points else
+                 places.route_label(outbound["origin"], outbound["destination"], outbound["kind"], arrow))
         if stay:
             route += f" · 🏨 {stay['destination']}"
     else:
@@ -382,10 +388,11 @@ def trip_message(trip: dict, outbound: dict | None, ret: dict | None, deals: lis
     for q in sorted(deals, key=lambda q: q["total"]):
         o, r, st = q["out"], q.get("ret"), q.get("stay")
         parts: list[tuple[str, dict, str, str]] = []  # (etiqueta, precio, texto, fecha del botón)
-        if o:
-            parts.append(("Ida", o, _leg_text(o) + (f" ({_times(o)})" if _times(o) else ""), q["out_date"]))
-        if r:
-            parts.append(("Vuelta", r, _leg_text(r) + (f" ({_times(r)})" if _times(r) else ""), q["ret_date"]))
+        for label, way, day in (("Ida", o, q["out_date"]), ("Vuelta", r, q["ret_date"])):
+            tickets = way.get("segments") or [way] if way else []
+            for n, x in enumerate(tickets, 1):
+                parts.append((f"{label} {n}" if len(tickets) > 1 else label, x,
+                              _leg_text(x) + (f" ({_times(x)})" if _times(x) else ""), x.get("flight_date") or day))
         if st:
             parts.append(("Alojamiento", st, _stay_text(st), q["out_date"]))
         if q.get("nights"):
@@ -410,8 +417,15 @@ def trip_message(trip: dict, outbound: dict | None, ret: dict | None, deals: lis
             buttons = [f"{label} {fmt_short_day(d)} · "
                        f"{fmt_price(x['price']) if label == 'Alojamiento' else _leg_text(x)}"
                        for label, x, _t, d in parts if x["link"]]
+        access = sum(x.get("access") or 0 for x in (o, r) if x)
+        if points:
+            detail += f" · accesos ≈ {fmt_price(access)}"
+        if any((x.get("connection") or {}).get("confirmed") is False for x in (o, r) if x):
+            detail += " · enlace sin confirmar"
         sec.items.append(Item(item_title, price, detail, links, buttons))
     msg.sections.append(sec)
+    if "outbound2" in legs or "return2" in legs:
+        msg.lines.append("⚠️ Billetes independientes: si pierdes un enlace, el siguiente no se recupera.")
     if url:
         msg.links.append(("📊 Todas las combinaciones", url))
     if day_totals:
@@ -423,10 +437,9 @@ def trip_message(trip: dict, outbound: dict | None, ret: dict | None, deals: lis
     return msg
 
 
-def send_trip_deals(channels: list[dict], trip: dict, outbound: dict | None, ret: dict | None, deals: list[dict],
-                    base: float | None, panel_url: str = "", day_totals: dict | None = None,
-                    stay: dict | None = None) -> tuple[list[str], list[str]]:
-    return send(channels, trip_message(trip, outbound, ret, deals, base, panel_url, day_totals, stay))
+def send_trip_deals(channels: list[dict], trip: dict, legs: dict[str, dict], deals: list[dict], base: float | None,
+                    panel_url: str = "", day_totals: dict | None = None) -> tuple[list[str], list[str]]:
+    return send(channels, trip_message(trip, legs, deals, base, panel_url, day_totals))
 
 
 def sample_message(panel_url: str = "") -> Message:

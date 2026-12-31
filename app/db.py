@@ -104,7 +104,7 @@ watches = Table(
     # Viaje al que pertenece el tramo. Nullable solo durante la migración 0009; después, NOT NULL.
     Column("trip_id", Integer, ForeignKey("trips.id", ondelete="CASCADE", name="fk_watches_trip_id"),
            nullable=False),
-    Column("role", String(10), nullable=False, server_default="outbound"),  # outbound | return | stay
+    Column("role", String(10), nullable=False, server_default="outbound"),  # ver ROLES
     Column("name", String(200), nullable=False),
     Column("origin", PLACE, nullable=False),
     Column("destination", String(stays.PLACE_MAX), nullable=False),  # código de lugar o, en una estancia, texto
@@ -268,6 +268,9 @@ trips = Table(
     Column("created_at", ISO, nullable=False),
     Column("party", Text),            # viajeros (JSON, ver app/party.py); NULL = un adulto sin descuentos
     Column("max_per_person", Double),  # o, si no, precio máximo por viajero (total / viajeros)
+    # Puntos del mapa de un viaje creado con el buscador (JSON {"from": {label, lat, lon}, "to": {…}}); NULL = a mano.
+    # Con ruta, `max_total` y los totales son de puerta a puerta (con los accesos estimados, ver trips.ways).
+    Column("route", Text),
     Index("idx_trips_user", "user_id"),
     **_TABLE_OPTS,
 )
@@ -818,15 +821,16 @@ def checks_summary(con, watch_id, limit=60):
 # ------------------------------------------------------------------------ viajes
 def _trip_values(data: dict) -> dict:
     return {k: data.get(k) for k in ("name", "min_nights", "max_nights", "date_from", "date_to", "max_total",
-                                     "discount_pct", "party", "max_per_person")} | {"enabled": int(data["enabled"])}
+                                     "discount_pct", "party", "max_per_person", "route")} | {"enabled": int(data["enabled"])}
 
 
-#: Papeles de los tramos de un viaje, en el orden en que se comprueban (la estancia, después del transporte).
-ROLES = ("outbound", "return", "stay")
+#: Papeles de los tramos de un viaje, en orden. `outbound2` y `return2` son el segundo billete de una ruta con
+#: transbordo (solo en los viajes del buscador del mapa, con `route`).
+ROLES = ("outbound", "outbound2", "return", "return2", "stay")
 
 
 def trip_legs(con, trip_id: int) -> dict[str, dict]:
-    """Tramos del viaje por su papel: {"outbound"?, "return"?, "stay"?} (solo ida = sin "return"; solo estancia =
+    """Tramos del viaje por su papel (`ROLES`): {"outbound"?, "return"?, "stay"?…} (solo ida = sin "return"; solo estancia =
     solo "stay")."""
     ws = _with_extras(con, _all(con, select(watches).where(watches.c.trip_id == trip_id).order_by(watches.c.id)))
     return {w["role"]: w for w in ws}
