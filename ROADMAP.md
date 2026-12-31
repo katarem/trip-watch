@@ -126,9 +126,9 @@ Los tres transportes salieron juntos: con lo que generalizaron la 1.9 y la 2.0 s
 - [x] Proveedor de bus: FlixBus
 
 ### Webs pendientes (estudiadas el 2026-12-30)
-- [ ] Naviera Armas: su API de calendario y salidas (`/api/calendar`, `/api/departures`) respondía con errores; las rutas, bien
-- [ ] Baleària: tras Cloudflare; da fechas y horarios, pero no se ha encontrado un calendario de precios
-- [ ] Iryo: API tras Cloudflare y con inicio de sesión (403)
+- [ ] Naviera Armas: reserva en el embudo de Baleària Canarias (`baleariacanarias.com`); la petición de búsqueda responde 403 fuera de una sesión válida, falta la respuesta para escribir el proveedor
+- [ ] Baleària: tras Cloudflare; da fechas y horarios, pero no se ha encontrado un calendario de precios (el embudo de búsqueda también responde 403 fuera del navegador)
+- [x] Iryo: en el catálogo; su buscador no necesita sesión (Cloudflare con «Huella de Chrome»), verificado el 2026-12-31
 - [ ] ALSA: reto de Imperva; solo con «Siempre Chrome»
 - [ ] BlaBlaCar Bus: tras DataDome
 - [ ] Enlace directo a cada fecha en las webs nuevas (hoy llevan a su portada: sus buscadores no admiten nuestros códigos en la dirección)

@@ -1,5 +1,5 @@
 #flight-watcher:proveedores v1 separador=%%fw%%
-# 11 proveedores exportados el 2026-12-30 desde Trip Watch 3.0.0.
+# 12 proveedores exportados el 2026-12-31 desde Trip Watch 3.1.0.
 # Cada bloque: una línea con el separador y los datos en JSON, y debajo el script de Python tal cual.
 %%fw%% {"key": "vueling", "kind": "flight", "label": "Vueling", "color": "#e8a800", "coverage": "probe", "max_routes": null, "health_origin": "SVQ", "health_destination": "TFN", "link_template": "https://tickets.vueling.com/booking?o={origin}&d={destination}&dd={date}&adt=1&chd=0&inf=0&c=es-ES&cur=EUR", "notes": "Calendario de ~1 año en una petición. Verificado contra la web real el 2026-09-30. Bloquea las IP de centros de datos: ejecutar desde una IP residencial. Residentes en islas/Ceuta: añade &dt=1 a la plantilla de enlace.", "min_interval": 1.5, "stealth": 0}
 """Vueling.
@@ -1411,4 +1411,152 @@ def fetch_route(api, origin, destination, start, max_months, max_stops=None, pas
                 if lo not in out or price < out[lo].price:
                     out[lo] = DayPrice(lo, float(price), stops=changes, departure=leaves, arrival=arrives)
         lo += timedelta(days=1)
+    return out
+%%fw%% {"key": "iryo", "kind": "train", "label": "Iryo", "color": "#6b2fbf", "coverage": "network", "max_routes": null, "health_origin": "03208", "health_destination": "17000", "link_template": "https://iryo.eu/es/home", "notes": "Búsqueda pública de su web, sin sesión: un día por petición (`MAX_DAYS`=45 por ronda), sin escalas. Verificado contra la web real el 2026-12-31 (Cuenca→Madrid-Chamartín). Detrás de Cloudflare: «Huella de Chrome».", "min_interval": 0.3, "stealth": 1}
+"""Iryo (trenes de alta velocidad; verificado contra la web real el 2026-12-31, Cuenca→Madrid-Chamartín).
+
+Las APIs JSON de su buscador (iryo.eu), sin sesión ni navegador:
+
+- `GET /assets/properties/config.json` da la clave pública de suscripción que la propia web envía a cualquier
+  visitante (`apiManager`); el script la lee en cada arranque, no va en el código.
+- `GET /b2c/config/sales-channel` da el `cfgToken` (público, lo pide la web para cada búsqueda).
+- `GET /b2c/support/routes` da qué pares de estaciones operan (cobertura «network»).
+- `POST /b2c/availability/search` busca **un día** entre dos estaciones y devuelve las ofertas con su precio y sus horas.
+
+Los códigos de estación son los UIC (`uicStationCode`, p. ej. 17000 Madrid-Chamartín). Las cabeceras y la consulta
+de idioma son las de su web: sin `x-client-version` la búsqueda da «Wrong or missing parameter».
+
+Como es una petición por día, solo consulta los primeros MAX_DAYS días de la ventana de fechas del viaje.
+"""
+import threading
+import time
+import uuid
+from datetime import date, timedelta
+
+SITE = "https://iryo.eu"
+API = "https://api.iryo.eu/b2c"
+CLIENT_VERSION = "1.106.15"
+COMPONENT_VERSION = "1.0.6"
+#: Días que se consultan como mucho en cada ronda.
+MAX_DAYS = 45
+CACHE_SECONDS = 3600
+
+_lock = threading.Lock()
+_cache = {}
+_session_id = str(uuid.uuid4())
+
+
+def cached(name, max_age, load):
+    with _lock:
+        hit = _cache.get(name)
+        if hit and time.monotonic() - hit[0] < max_age:
+            return hit[1]
+    value = load()
+    with _lock:
+        _cache[name] = (time.monotonic(), value)
+    return value
+
+
+def headers(api):
+    """Las cabeceras que manda su web en cada petición a la API (la clave de suscripción va aquí)."""
+    return {
+        "accept": "application/json, text/plain, */*",
+        "accept-language": "es-ES",
+        "ocp-apim-subscription-key": subscription_key(api),
+        "request-channel": "WEB",
+        "x-client-version": CLIENT_VERSION,
+        "x-component-version": COMPONENT_VERSION,
+        "x-meta-origin": "BROWSER",
+        "x-pwa-sessid": _session_id,
+        "x-request-id": str(uuid.uuid4()),
+        "x-version": "v2",
+        "origin": SITE,
+        "referer": SITE + "/",
+    }
+
+
+def subscription_key(api):
+    def load():
+        data = api.get_json(SITE + "/assets/properties/config.json")
+        key = data.get("apiManager") if isinstance(data, dict) else None
+        if not key:
+            raise ProviderError("Iryo: no encuentro la clave de su web (¿ha cambiado?)")
+        return key
+    return cached("subscription_key", 24 * 3600, load)
+
+
+def cfg_token(api):
+    def load():
+        data = api.get_json(API + "/config/sales-channel", headers=headers(api))
+        token = data.get("cfgToken") if isinstance(data, dict) else None
+        if not token:
+            raise ProviderError("Iryo: la configuración de ventas no trae cfgToken (¿ha cambiado?)")
+        return token
+    return cached("cfg_token", CACHE_SECONDS, load)
+
+
+def routes(api):
+    """Pares de estaciones (UIC) que operan hoy: {origen: [destinos]}."""
+    def load():
+        data = api.get_json(API + "/support/routes", headers=headers(api))
+        if not isinstance(data, dict) or not isinstance(data.get("data"), list):
+            raise ProviderError("Iryo: la lista de rutas tiene un formato inesperado (¿ha cambiado?)")
+        today = date.today().isoformat()
+        out = {}
+        for route in data["data"]:
+            periods = route.get("salesPeriods") or []
+            if not any(p.get("endDate", "")[:10] >= today for p in periods):
+                continue
+            out.setdefault(route["originUicStationCode"], []).append(route["destinationUicStationCode"])
+        return out
+    return cached("routes", CACHE_SECONDS, load)
+
+
+def network(api, origin):
+    return routes(api).get(origin, [])
+
+
+def probe(api, origin, destination):
+    return destination in network(api, origin)
+
+
+def search(api, origin, destination, day):
+    body = {
+        "currency": "EUR",
+        "cfgToken": cfg_token(api),
+        "passengers": [{"id": "passenger_1", "type": "AD"}],
+        "travels": [{"origin": origin, "destination": destination, "direction": "outbound",
+                     "departure": day.isoformat()}],
+    }
+    data = api.post_json(API + "/availability/search", body, headers=headers(api), timeout=60)
+    if not isinstance(data, dict):
+        raise ProviderError("Iryo: la búsqueda da una respuesta con un formato inesperado (¿ha cambiado?)")
+    if data.get("code") and not data.get("data"):
+        raise ProviderError(f"Iryo: {data.get('message') or data['code']}")
+    return (((data.get("data") or {}).get("offer") or {}).get("travels") or [{}])[0].get("routes") or []
+
+
+def fetch_route(api, origin, destination, start, max_months, max_stops=None, window=None):
+    since, until = window or (None, None)
+    lo = max(start, since) if since else start
+    hi = min(add_months(start, max_months) - timedelta(days=1), until or date.max, lo + timedelta(days=MAX_DAYS - 1))
+    out = {}
+    day = lo
+    while day <= hi:
+        for route in search(api, origin, destination, day):
+            if not route.get("bundle_availability", {}).get("availability"):
+                continue
+            stops = len(route.get("transfers") or [])
+            if max_stops is not None and stops > max_stops:
+                continue
+            legs = route.get("legs") or []
+            prices = [float(b["price"]) for b in route.get("bundles") or [] if b.get("price") is not None]
+            if not legs or not prices:
+                continue
+            price = min(prices)
+            departs = legs[0]["departure_station"]["departure_timestamp"][:16]
+            arrives = legs[-1]["arrival_station"]["arrival_timestamp"][:16]
+            if day not in out or price < out[day].price:
+                out[day] = DayPrice(day, price, stops=stops, departure=departs, arrival=arrives)
+        day += timedelta(days=1)
     return out

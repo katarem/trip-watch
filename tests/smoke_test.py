@@ -1108,7 +1108,7 @@ def bundle_flow(admin: Api):
         loaded.append(p["key"])
     offered = [c["url"] for c in admin.get("/providers").json()["catalogs"]]
     check(loaded == ["vueling", "ryanair", "wizzair", "aireuropa", "iberiaexpress", "binter", "airbnb",
-                     "fredolsen", "renfe", "ouigo", "flixbus"]
+                     "fredolsen", "renfe", "ouigo", "flixbus", "iryo"]
           and offered == [bundle.CATALOG_URL + "providers.fwp"] and sorted(p.name for p in bundle.CATALOG_DIR.glob("*.fwp")) == ["providers.fwp"],
           "catálogo: providers.fwp tiene todos los proveedores, sus scripts cargan y el panel lo ofrece")
     check(bundle.raw_url("https://github.com/katarem/flight-watcher/blob/main/app/providers/catalog/sin-verificar.fwp")
@@ -1135,7 +1135,8 @@ def bundle_flow(admin: Api):
           and [(p["key"], p["status"], p["errors"]) for p in prev["providers"]]
           == [("vueling", "same", []), ("ryanair", "same", []), ("wizzair", "new", []), ("aireuropa", "new", []),
               ("iberiaexpress", "new", []), ("binter", "new", []), ("airbnb", "new", []),
-              ("fredolsen", "new", []), ("renfe", "new", []), ("ouigo", "new", []), ("flixbus", "new", [])]
+              ("fredolsen", "new", []), ("renfe", "new", []), ("ouigo", "new", []), ("flixbus", "new", []),
+              ("iryo", "new", [])]
           and "def fetch_route" in prev["providers"][2]["code"], "vista previa de un enlace: qué trae y qué haría")
     bad = admin.post("/providers/import/preview", {"url": "https://ejemplo.test/nada.fwp"})
     check(bad.status_code == 422 and "no existe" in errors(bad), "un enlace que no existe")
