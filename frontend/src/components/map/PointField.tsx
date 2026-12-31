@@ -130,7 +130,8 @@ export function PointField({ label, value, onChange, onFocus, placeholder }: {
                 aria-selected={i === active}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => choose(o)}
-                onMouseEnter={() => setActive(i)}
+                // Solo si el ratón se mueve: con `mouseenter`, la lista que se abre bajo un ratón quieto cambiaba lo que elige Intro.
+                onMouseMove={() => setActive(i)}
                 className={cn('flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm', i === active && 'bg-surface-2')}
               >
                 {o.search ? <Search className="size-4 shrink-0 text-accent" aria-hidden="true" />

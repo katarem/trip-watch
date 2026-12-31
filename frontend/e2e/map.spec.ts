@@ -59,6 +59,9 @@ test.describe('buscador del mapa', () => {
 
     // 2. Buscando el texto con Intro: si solo hay un sitio, queda marcado; si hay varios, se elige.
     await from.fill('Calle Sierpes')
+    // El ratón sigue donde estaba la opción de antes: la lista se abre debajo y no debe cambiar lo que elige Intro.
+    await page.waitForTimeout(100)
+    await expect(page.getByRole('option', { name: 'Buscar «Calle Sierpes» en el mapa' })).toHaveAttribute('aria-selected', 'true')
     await from.press('Enter')
     await expect(from).toHaveValue('Calle Sierpes')
     await expect(page.getByText('Punto marcado en el mapa.')).toBeVisible()
