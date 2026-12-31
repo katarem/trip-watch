@@ -1,10 +1,11 @@
 import { Building2, Bus, Globe2, MapPin, Plane, Ship, TrainFront } from 'lucide-react'
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { usePlaces } from '@/api/queries'
 import type { KindKey, Place } from '@/api/types'
 import { Badge } from '@/components/ui/card'
 import { Spinner } from '@/components/ui/feedback'
 import { cn } from '@/lib/cn'
+import { useDebounced } from '@/lib/hooks'
 import { useKind } from '@/lib/kinds'
 
 const KIND_ICON = { airport: Plane, station: TrainFront, port: Ship, stop: Bus, city: Building2, country: Globe2, group: MapPin }
@@ -16,15 +17,6 @@ const NODES = new Set(['airport', 'station', 'port', 'stop'])
 export const cleanCode = (text: string) => {
   const t = text.trim()
   return t.length <= 3 ? t.toUpperCase() : t.toLowerCase()
-}
-
-function useDebounced<T>(value: T, ms = 150): T {
-  const [v, setV] = useState(value)
-  useEffect(() => {
-    const t = setTimeout(() => setV(value), ms)
-    return () => clearTimeout(t)
-  }, [value, ms])
-  return v
 }
 
 /** Origen o destino con autocompletado: lugares del transporte `kind` (aeropuertos en los vuelos) y las ciudades,

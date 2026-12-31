@@ -1,0 +1,57 @@
+/* Mapa de Leaflet con los colores del tema. Leaflet no usa capas de CSS: esto va también sin capa para poder ganarle. */
+.fw-map.leaflet-container {
+  background: var(--fw-surface-2);
+  color: var(--fw-fg);
+  font: inherit;
+}
+.fw-map-pick .leaflet-container {
+  cursor: crosshair;
+}
+[data-theme='dark'] .fw-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+}
+.fw-map .leaflet-control-attribution {
+  background: var(--fw-surface);
+  color: var(--fw-fg);
+  padding: 2px 8px;
+  font-size: 0.75rem;
+}
+.fw-map .leaflet-control-attribution a {
+  color: var(--fw-accent);
+  text-decoration: underline;
+}
+/* Botones de acercar y alejar de 44 px, para el dedo. */
+.fw-map .leaflet-control-zoom a,
+.fw-map .leaflet-control-zoom a.leaflet-disabled {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  background: var(--fw-surface);
+  border-color: var(--fw-line);
+  color: var(--fw-fg);
+}
+.fw-map .leaflet-control-zoom a.leaflet-disabled {
+  color: var(--fw-muted);
+}
+.fw-map .leaflet-control-zoom a:focus-visible {
+  outline: 2px solid var(--fw-accent);
+  outline-offset: -4px;
+}
+.fw-map-point {
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--fw-surface);
+  border-radius: 9999px;
+  background: var(--fw-accent);
+  color: var(--fw-accent-fg);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.45);
+}
+.fw-map-line {
+  stroke: var(--fw-accent);
+}
+.fw-map-node {
+  stroke: var(--fw-accent);
+  fill: var(--fw-surface);
+}

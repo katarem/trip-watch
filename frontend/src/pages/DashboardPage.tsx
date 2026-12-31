@@ -9,7 +9,7 @@ import { ComboParts, comboDates as datesOf, TripPill } from '@/components/trip/p
 import { AlertsTable, RunsTable } from '@/components/watch/tables'
 import { fmtPrice } from '@/lib/format'
 import { useTitle } from '@/lib/hooks'
-import { tripPath } from '@/lib/paths'
+import { TRIP_SEARCH_PATH, tripPath } from '@/lib/paths'
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
@@ -83,14 +83,14 @@ export function DashboardPage() {
       <PageHeader
         title="Panel"
         description="Resumen de tus viajes: el más barato, los chollos de ahora y los últimos avisos."
-        actions={<Link to="/trips/new" className={buttonClass()}><Plus /> Nuevo viaje</Link>}
+        actions={<Link to={TRIP_SEARCH_PATH} className={buttonClass()}><Plus /> Nuevo viaje</Link>}
       />
 
       {list.length === 0 ? (
         <EmptyState
           icon={<Luggage />}
           title="Aún no vigilas ningún viaje"
-          action={<Link to="/trips/new" className={buttonClass()}><Plus /> Crear el primero</Link>}
+          action={<Link to={TRIP_SEARCH_PATH} className={buttonClass()}><Plus /> Crear el primero</Link>}
         >
           Elige la ida (y la vuelta), el alojamiento o los dos, y te avisamos cuando el viaje baje de lo que marques o
           de lo habitual.

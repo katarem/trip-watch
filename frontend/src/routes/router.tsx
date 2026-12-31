@@ -39,6 +39,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <DashboardPage /> },
       { path: 'trips', element: <TripsPage /> },
+      { path: 'trips/search', ...page(() => import('@/pages/TripSearchPage'), 'TripSearchPage') },
       { path: 'trips/new', element: <TripFormPage /> },
       { path: 'trips/:id', ...page(() => import('@/pages/TripDetailPage'), 'TripDetailPage') },
       { path: 'trips/:id/edit', element: <TripFormPage /> },

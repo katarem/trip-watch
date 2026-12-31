@@ -130,7 +130,10 @@ test.describe('viajes', () => {
 
   test('crear, validar, editar y eliminar un viaje con sus tramos', async ({ page }) => {
     await page.goto('/trips')
+    // «Nuevo viaje» abre el buscador del mapa; el formulario de siempre está a un enlace.
     await page.getByRole('link', { name: 'Nuevo viaje' }).click()
+    await expect(page).toHaveURL(/\/trips\/search$/)
+    await page.getByRole('link', { name: 'Crearlo a mano' }).click()
     await expect(page).toHaveURL(/\/trips\/new$/)
     await expect(page.getByRole('heading', { level: 1, name: 'Nuevo viaje' })).toBeVisible()
     await expectAccessible(page)
@@ -480,7 +483,7 @@ test.describe('proveedores', () => {
 test('en el móvil el menú lleva a todas las secciones y nada se sale de la pantalla @movil', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'solo en móvil')
   await login(page)
-  for (const path of ['/', '/trips', '/trips/1', '/trips/1/legs/1', '/trips/new', '/trips/1/edit', '/profile', '/admin/users', '/admin/providers', '/admin/providers/new', '/admin/providers/import', '/settings', '/runs']) {
+  for (const path of ['/', '/trips', '/trips/1', '/trips/1/legs/1', '/trips/new', '/trips/search', '/trips/1/edit', '/profile', '/admin/users', '/admin/providers', '/admin/providers/new', '/admin/providers/import', '/settings', '/runs']) {
     await page.goto(path)
     await page.waitForLoadState('networkidle')
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

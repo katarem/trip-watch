@@ -222,7 +222,7 @@ export function AppShell() {
       <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
           <MobileNav />
-          <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
+          <Link to="/" aria-label="Trip Watch" className="flex items-center gap-2 font-semibold tracking-tight">
             <span className="grid size-8 place-items-center rounded-xl bg-accent text-accent-fg shadow-sm">
               <Route className="size-4" aria-hidden="true" />
             </span>

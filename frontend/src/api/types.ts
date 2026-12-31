@@ -66,6 +66,9 @@ export interface Place {
   /** Lugares reales por transporte. */
   nodes: Record<string, string[]>
   airports: string[]
+  /** Coordenadas (solo los lugares de un transporte; null si el catálogo no las trae). */
+  lat?: number | null
+  lon?: number | null
 }
 
 export interface ChannelField {
@@ -461,7 +464,7 @@ export interface ImportPreview {
 }
 
 /** Papel de un tramo en su viaje. */
-export type LegRole = 'outbound' | 'return' | 'stay'
+export type LegRole = 'outbound' | 'outbound2' | 'return' | 'return2' | 'stay'
 
 /** Tramo de un viaje (una vigilancia interna), con lo necesario para pintarlo y editarlo dentro del viaje. */
 export interface TripLeg {
@@ -543,6 +546,11 @@ export interface Trip {
   outbound: TripLeg | null
   /** null = viaje de solo ida (o sin transporte). */
   return: TripLeg | null
+  /** Segundo billete de cada sentido, en los viajes creados desde el mapa con un transbordo. */
+  outbound2: TripLeg | null
+  return2: TripLeg | null
+  /** Ruta de puerta a puerta elegida en el mapa (null = viaje hecho a mano). */
+  route: TripRoute | null
   /** null = sin alojamiento. */
   stay: TripStay | null
   party: Party
@@ -561,6 +569,11 @@ export interface TripPrice extends PriceExtras {
   route: string | null
   link: string
   checked_at: string
+  /** Con dos billetes en el mismo sentido: cada uno (`price` es la suma). */
+  segments?: TripPrice[] | null
+  connection?: RouteConnection | null
+  /** Coste estimado de los accesos y del traslado de este sentido (va en el total, no en `price`). */
+  access?: number
 }
 
 /** Una combinación de un viaje: fecha de ida (o de entrada, sin transporte) y total. Sin vuelta ni estancia (solo
@@ -612,4 +625,114 @@ export interface TripDetail {
   quotes: TripCombo[]
   trend: TripTrend[]
   alerts: TripAlert[]
+}
+
+/** Un punto del mapa con su nombre. */
+export interface MapPoint {
+  label: string
+  lat: number
+  lon: number
+}
+
+/** Un sitio encontrado en OpenStreetMap (`/geocode`). */
+export interface GeocodedPlace extends MapPoint {
+  detail: string
+}
+
+/** Enlace entre dos billetes: `confirmed` = las horas conocidas dejan margen; `wait`, los minutos entre los dos. */
+export interface RouteConnection {
+  confirmed: boolean
+  wait: number | null
+}
+
+/** Un paso de una ruta: acceso (hasta la primera salida o desde la última llegada), billete o traslado. */
+export interface RouteStep {
+  type: 'access' | 'segment' | 'transfer'
+  /** Cómo se hace un acceso o un traslado; null en un billete. */
+  mode: 'walk' | 'local' | null
+  /** Transporte de un billete; null en el resto. */
+  kind: KindKey | null
+  from: MapPoint
+  to: MapPoint
+  km: number | null
+  minutes: number | null
+  price: number | null
+  estimated: boolean
+  minutes_estimated: boolean
+  provider: string | null
+  link: string | null
+  departs_at: string | null
+  arrives_at: string | null
+}
+
+/** Un sentido de un resultado: `price` son los billetes y `access`, los accesos estimados. */
+export interface RouteWay {
+  date: string
+  minutes: number
+  price: number
+  access: number
+  /** Minutos de esperas, embarques y márgenes: los de los pasos más estos suman `minutes`. */
+  buffer: number
+  connection: RouteConnection | null
+  steps: RouteStep[]
+}
+
+export type RouteLabel = 'cheapest' | 'fastest' | 'balanced'
+
+export interface RouteResult {
+  id: string
+  labels: RouteLabel[]
+  /** Billetes + accesos, para todos los viajeros. */
+  total: number
+  tickets: number
+  access: number
+  per_person: number
+  /** De puerta a puerta, ida y vuelta juntas. */
+  minutes: number
+  minutes_estimated: boolean
+  nights: number | null
+  warnings: string[]
+  out: RouteWay
+  ret: RouteWay | null
+}
+
+/** Lo que se pide al buscador (`POST /route-search`); el servidor lo devuelve en `RouteSearch.query`. */
+export interface RouteQuery {
+  from: MapPoint
+  to: MapPoint
+  /** Vacío = todos los transportes. */
+  kinds: KindKey[]
+  date_from: string
+  date_to: string
+  one_way: boolean
+  min_nights: number
+  max_nights: number
+  party: { travelers: Traveler[]; large_family: string }
+}
+
+export interface RouteSearch {
+  id: string
+  status: 'running' | 'done' | 'cancelled' | 'error'
+  phase: 'coverage' | 'prices' | 'done'
+  progress: { done: number; total: number }
+  reason: 'near' | 'no_nodes' | 'no_routes' | 'no_prices' | null
+  message: string | null
+  notes: string[]
+  query: RouteQuery
+  results: RouteResult[]
+}
+
+export interface TripRouteWay {
+  minutes: number
+  /** Coste estimado de los accesos y del traslado. */
+  cost: number
+  steps: RouteStep[]
+}
+
+/** La ruta de un viaje creado desde el mapa. */
+export interface TripRoute {
+  from: MapPoint
+  to: MapPoint
+  out: TripRouteWay
+  ret: TripRouteWay | null
 }
