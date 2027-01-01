@@ -1,0 +1,4 @@
+# Runtime state written by Claude Code, not configuration
+.cc-writes/
+worktrees/
+settings.local.json
