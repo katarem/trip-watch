@@ -1946,6 +1946,10 @@ def catalog_transports_flow():
     ship.fetch_prices(None, "ESTCI", "ESAGA", 3, None, max_stops=0, passengers=mixed, window=window)
     check(not next(c for c in CALLS if c[1].endswith("/save"))[3]["SearchInfo"]["bonificaciones"]["residente"],
           "Fred. Olsen: tarifa de residente solo si todos lo son")
+    # The probe only looks at next month's sailings, and `day` may still fall in the current one.
+    next_month = (fakes.TODAY.replace(day=1) + timedelta(days=32)).replace(day=10)
+    HTTP[fred + "/api2/search/availabilityDates"] = (
+        200, {"result": {"dates": [{"date": next_month.isoformat(), "hasDepartures": True}]}})
     check(ship.probe(FakeHttp(), "ESTCI", "ESAGA") and not ship.probe(FakeHttp(), "ESTCI", "ESLPA")
           and not ship.probe(FakeHttp(), "ESLPA", "ESAGA"), "Fred. Olsen: cobertura por puerto, no por isla")
 
